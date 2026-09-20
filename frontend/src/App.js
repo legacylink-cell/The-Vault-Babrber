@@ -12,6 +12,7 @@ import { Locations } from "@/components/Locations";
 import { Footer } from "@/components/Footer";
 import { MobileBookBar } from "@/components/MobileBookBar";
 import { BookingDialog } from "@/components/BookingDialog";
+import { OfferFlyer } from "@/components/OfferFlyer";
 
 export default function App() {
   const [booking, setBooking] = useState(false);
@@ -33,7 +34,8 @@ export default function App() {
         <Locations />
       </main>
       <Footer onBook={open} />
-      <MobileBookBar onBook={open} />
+      <MobileBookBar />
+      <OfferFlyer />
       <BookingDialog open={booking} onClose={() => setBooking(false)} />
     </div>
   );

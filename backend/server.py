@@ -5,7 +5,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List
 import uuid
 from datetime import datetime, timezone
@@ -37,10 +37,38 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+class OfferLeadCreate(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    full_name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(min_length=7, max_length=25)
+    email: EmailStr
+    location: str = Field(default="argyle", max_length=40)
+    consent: bool = True
+
+
+class OfferLead(OfferLeadCreate):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    code: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
     return {"message": "Hello World"}
+
+
+@api_router.post("/offer-leads", response_model=OfferLead)
+async def create_offer_lead(payload: OfferLeadCreate):
+    code = f"VAULT15-{uuid.uuid4().hex[:5].upper()}"
+    lead = OfferLead(**payload.model_dump(), code=code)
+
+    doc = lead.model_dump()
+    doc["created_at"] = doc["created_at"].isoformat()
+    await db.offer_leads.insert_one(doc)
+
+    return lead
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):

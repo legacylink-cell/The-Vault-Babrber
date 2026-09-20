@@ -23,7 +23,7 @@ export const Footer = ({ onBook }) => (
       }}
     />
 
-    <div className="relative mx-auto max-w-[1400px] px-5 py-20 lg:px-10 lg:py-28">
+    <div className="relative mx-auto max-w-[1400px] px-5 pb-36 pt-20 lg:px-10 lg:py-28">
       <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <img

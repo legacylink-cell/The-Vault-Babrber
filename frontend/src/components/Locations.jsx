@@ -66,19 +66,26 @@ export const Locations = () => (
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`location-book-${l.id}`}
-                  className="sheen bg-[#c5a059] px-6 py-3.5 font-cond text-[12px] font-bold uppercase tracking-[0.2em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b]"
+                  className="sheen flex min-h-[54px] flex-1 items-center justify-center gap-1 bg-[#c5a059] px-6 font-cond text-[12px] font-bold uppercase tracking-[0.18em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b] sm:flex-none"
                 >
                   <span className="sheen-bar" />
-                  Book {l.label} <ArrowUpRight size={12} className="inline" />
+                  Book {l.label} <ArrowUpRight size={12} />
                 </a>
                 <a
                   href={l.maps}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`location-directions-${l.id}`}
-                  className="border border-white/15 px-6 py-3.5 font-cond text-[12px] font-bold uppercase tracking-[0.2em] text-slate-200 transition-colors duration-300 hover:border-[#c5a059] hover:text-[#d8b46b]"
+                  className="flex min-h-[54px] flex-1 items-center justify-center border border-white/15 px-6 font-cond text-[12px] font-bold uppercase tracking-[0.18em] text-slate-200 transition-colors duration-300 hover:border-[#c5a059] hover:text-[#d8b46b] sm:flex-none"
                 >
                   Directions
+                </a>
+                <a
+                  href={`tel:${l.tel}`}
+                  data-testid={`location-call-btn-${l.id}`}
+                  className="flex min-h-[54px] flex-1 items-center justify-center border border-white/15 px-6 font-cond text-[12px] font-bold uppercase tracking-[0.18em] text-slate-200 transition-colors duration-300 hover:border-[#c5a059] hover:text-[#d8b46b] sm:flex-none"
+                >
+                  Call
                 </a>
               </div>
             </article>

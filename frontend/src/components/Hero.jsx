@@ -65,7 +65,7 @@ export const Hero = ({ onBook }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.8 }}
-          className="mb-7 flex flex-wrap items-center gap-x-5 gap-y-3"
+          className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3"
         >
           <span className="flex items-center gap-2 border border-[#c5a059]/35 bg-[#c5a059]/10 px-3 py-1.5">
             <Star size={12} className="fill-[#c5a059] text-[#c5a059]" />
@@ -134,7 +134,7 @@ export const Hero = ({ onBook }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`hero-book-${l.id}`}
-                  className={`sheen group flex-1 whitespace-nowrap px-6 py-4 text-center font-cond text-[13px] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:-translate-y-0.5 ${
+                  className={`sheen group flex min-h-[56px] flex-1 items-center justify-center whitespace-nowrap px-5 text-center font-cond text-[13px] font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5 sm:px-6 sm:tracking-[0.2em] ${
                     l.id === "argyle"
                       ? "bg-[#c5a059] text-[#0a0d12] hover:bg-[#d8b46b] hover:shadow-[0_14px_40px_-10px_rgba(197,160,89,0.65)]"
                       : "border border-white/20 text-slate-100 hover:border-[#c5a059] hover:text-[#d8b46b]"

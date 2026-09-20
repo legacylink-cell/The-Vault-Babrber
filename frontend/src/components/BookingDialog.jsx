@@ -22,7 +22,7 @@ export const BookingDialog = ({ open, onClose }) => (
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 20, opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="steel-panel grain relative z-10 w-full max-w-xl overflow-hidden p-7 sm:p-10"
+          className="steel-panel grain relative z-10 max-h-[88svh] w-full max-w-xl overflow-y-auto overscroll-contain p-6 sm:p-10"
         >
           <button
             type="button"
@@ -49,7 +49,7 @@ export const BookingDialog = ({ open, onClose }) => (
                 transition={{ delay: 0.12 + i * 0.09, duration: 0.5 }}
                 className="group border border-white/[0.08] bg-white/[0.02] p-5 transition-colors duration-300 hover:border-[#c5a059]/45"
               >
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
                   <div>
                     <p className="font-cond text-xl font-bold uppercase tracking-wide text-[#f3ece0]">
                       {l.city}
@@ -71,9 +71,9 @@ export const BookingDialog = ({ open, onClose }) => (
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid={`dialog-book-${l.id}`}
-                    className="shrink-0 bg-[#c5a059] px-4 py-3 font-cond text-[12px] font-bold uppercase tracking-[0.18em] text-[#0a0d12] transition-all duration-300 group-hover:bg-[#d8b46b]"
+                    className="flex min-h-[48px] w-full shrink-0 items-center justify-center bg-[#c5a059] px-5 font-cond text-[12px] font-bold uppercase tracking-[0.18em] text-[#0a0d12] transition-all duration-300 group-hover:bg-[#d8b46b] sm:w-auto"
                   >
-                    Book <ArrowUpRight size={12} className="inline" />
+                    Book <ArrowUpRight size={12} className="ml-1 inline" />
                   </a>
                 </div>
               </motion.div>

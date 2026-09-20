@@ -38,18 +38,18 @@ export const Header = ({ onBook }) => {
         <a
           href="#top"
           data-testid="header-logo"
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-2.5 group"
         >
           <img
             src={BRAND.logo}
             alt="The Vault Barber Co. logo"
-            width="40"
-            height="40"
-            className="h-9 w-9 object-contain lg:h-11 lg:w-11"
+            width="56"
+            height="56"
+            className="h-11 w-11 object-contain lg:h-14 lg:w-14"
           />
-          <span className="hidden font-display text-[13px] leading-none tracking-[0.22em] text-[#e9e2d3] sm:block">
+          <span className="font-display text-[11px] leading-none tracking-[0.2em] text-[#e9e2d3] sm:text-[13px] sm:tracking-[0.22em]">
             THE VAULT
-            <span className="mt-1 block text-[9px] tracking-[0.42em] text-[#c5a059]">
+            <span className="mt-1 block text-[8px] tracking-[0.38em] text-[#c5a059] sm:text-[9px] sm:tracking-[0.42em]">
               BARBER CO.
             </span>
           </span>
@@ -79,25 +79,25 @@ export const Header = ({ onBook }) => {
             href={`tel:${LOCATIONS[0].tel}`}
             data-testid="header-call-link"
             aria-label="Call the Argyle shop"
-            className="hidden h-10 w-10 items-center justify-center border border-white/12 text-slate-300 transition-colors duration-300 hover:border-[#c5a059] hover:text-[#d8b46b] sm:flex"
+            className="flex h-11 w-11 items-center justify-center border border-white/12 text-slate-300 transition-colors duration-300 hover:border-[#c5a059] hover:text-[#d8b46b]"
           >
-            <Phone size={15} />
+            <Phone size={16} />
           </a>
           <button
             type="button"
             onClick={onBook}
             data-testid="header-book-button"
-            className="sheen hidden bg-[#c5a059] px-6 py-3 font-cond text-[13px] font-bold uppercase tracking-[0.2em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b] hover:shadow-[0_10px_30px_-8px_rgba(197,160,89,0.6)] sm:block"
+            className="sheen bg-[#c5a059] px-4 py-3 font-cond text-[12px] font-bold uppercase tracking-[0.14em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b] hover:shadow-[0_10px_30px_-8px_rgba(197,160,89,0.6)] sm:px-6 sm:text-[13px] sm:tracking-[0.2em]"
           >
             <span className="sheen-bar" />
-            Book a Chair
+            Book<span className="hidden sm:inline"> a Chair</span>
           </button>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             data-testid="mobile-menu-toggle"
             aria-label="Toggle menu"
-            className="flex h-10 w-10 items-center justify-center border border-white/12 text-slate-200 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center border border-white/12 text-slate-200 lg:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -115,6 +115,21 @@ export const Header = ({ onBook }) => {
             className="overflow-hidden border-t border-white/[0.07] bg-[#0a0d12]/97 backdrop-blur-xl lg:hidden"
           >
             <div className="px-5 py-6">
+              <div className="mb-5 grid grid-cols-2 gap-2">
+                {LOCATIONS.map((l) => (
+                  <a
+                    key={l.id}
+                    href={l.booking}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    data-testid={`mobile-menu-book-${l.id}`}
+                    className="bg-[#c5a059] py-3.5 text-center font-cond text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0d12]"
+                  >
+                    Book {l.label}
+                  </a>
+                ))}
+              </div>
               {NAV.map((n, i) => (
                 <a
                   key={n.href}
@@ -136,10 +151,18 @@ export const Header = ({ onBook }) => {
                   onBook();
                 }}
                 data-testid="mobile-menu-book-button"
-                className="mt-6 w-full bg-[#c5a059] py-4 font-cond text-sm font-bold uppercase tracking-[0.22em] text-[#0a0d12]"
+                className="mt-6 w-full border border-[#c5a059]/50 py-4 font-cond text-sm font-bold uppercase tracking-[0.22em] text-[#e2cf9e]"
               >
-                Book a Chair
+                Compare both shops
               </button>
+              <a
+                href={`tel:${LOCATIONS[0].tel}`}
+                data-testid="mobile-menu-call"
+                className="mt-3 flex w-full items-center justify-center gap-2 border border-white/12 py-4 font-cond text-sm font-bold uppercase tracking-[0.18em] text-slate-200"
+              >
+                <Phone size={15} className="text-[#c5a059]" />
+                Call {LOCATIONS[0].phone}
+              </a>
             </div>
           </motion.div>
         )}

@@ -66,8 +66,8 @@ export const Services = ({ onBook }) => (
                 </p>
               </div>
 
-              <div className="flex items-center gap-4">
-                <span className="font-cond text-2xl font-extrabold text-[#c5a059] sm:text-3xl">
+              <div className="flex items-center gap-3">
+                <span className="text-right font-cond text-xl font-extrabold leading-none text-[#c5a059] sm:text-3xl">
                   {s.price}
                 </span>
                 <ArrowUpRight
