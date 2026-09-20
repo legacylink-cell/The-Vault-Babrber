@@ -35,7 +35,7 @@ export const Hero = ({ onBook }) => {
       >
         <img
           src={HERO_IMG}
-          alt="A guest at The Vault Barber Co. in Argyle, Texas after a precision beard shape and cut"
+          alt="Dark western barbershop interior with leather chairs and a Texas sunset through the storefront window"
           className="h-full w-full object-cover object-center"
           fetchPriority="high"
           decoding="async"

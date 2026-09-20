@@ -146,7 +146,8 @@ export const GALLERY = [
   },
 ];
 
-export const HERO_IMG = GALLERY[8].url;
+export const HERO_IMG =
+  "https://static.prod-images.emergentagent.com/jobs/1b83035c-ffaa-4f19-be4b-0bf542c2c359/images/75d4832d9e40577ed704ddf094ddbd5787d9e3e36807b7fb9b29301c92c3382d.jpeg";
 
 export const CHAPTERS = [
   {
