@@ -37,7 +37,7 @@ export const Hero = ({ onBook }) => {
           src={HERO_IMG}
           alt="A guest at The Vault Barber Co. in Argyle, Texas after a precision beard shape and cut"
           className="h-full w-full object-cover object-center"
-          fetchpriority="high"
+          fetchPriority="high"
           decoding="async"
         />
       </motion.div>

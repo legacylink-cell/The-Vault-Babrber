@@ -4,8 +4,8 @@ import { SERVICES } from "../data/site";
 
 export const Services = ({ onBook }) => (
   <section
-    id="services"
-    data-testid="services-pricing-section"
+      id="services"
+      data-testid="services-pricing-section"
     className="relative bg-[#0a0d12] py-24 lg:py-36"
   >
     <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
