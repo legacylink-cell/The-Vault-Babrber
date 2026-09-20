@@ -1,0 +1,23 @@
+{
+  "summary": "Iteration 2 testing complete. All primary items verified: (1) duplicate-logo bug fix confirmed on both desktop (1920x900) and mobile (390x844) - exactly 1 logo image visible in top 500px on both. (2) Mobile ergonomics all pass: header shows logo+wordmark+call+book+hamburger with no horizontal scroll at 390/768/1920. Hamburger menu shows both direct booking links (hrefs correct), compare-both, and call. Sticky bottom bar appears after ~300px scroll, all 3 buttons (call, book-argyle, book-lantana) at 52px height with correct external hrefs. (3) OfferFlyer: hidden on initial paint, reveals after scroll >500px, dismiss hides it and localStorage 'vault_offer_state=done' persists after reload. Form submit hits real backend /api/offer-leads, returns VAULT15-XXXXX code, book-now href correctly points to Lantana booking URL. (4) Backend: 6/6 pytest tests passed for /api/offer-leads (200 success + code pattern + persistence, invalid email 422, missing fields 422, short name 422). Footer designed-by-mo-studio link resolves to https://mozeid.com/. No Emergent badge found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/test_reports/pytest/offer_leads.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "OfferFlyer.jsx: code regex on frontend not enforced - fine, but backend generates uppercase hex uuid[:5] which is always [A-F0-9]. Consider validating consent server-side (currently accepted as bool with default True).",
+    "server.py: offer_leads document stores email as EmailStr; MongoDB _id is auto-added but not returned since response_model=OfferLead - good pattern.",
+    "MobileBookBar reveals at scrollY>260 but requirement said ~300px - close enough, no action needed."
+  ],
+  "updated_files": ["/app/backend/tests/test_offer_leads.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A - public landing page",
+  "seed_data_creation": "Created test offer_leads documents in MongoDB (prefixed TEST_ names) during backend/frontend flyer submit tests.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Duplicate-logo bug is fixed. Hero.jsx no longer renders a logo <img> - only Header.jsx and Footer render logo images. OfferFlyer reveal is intentional (scrollY>500 OR 9s timeout). Remember to clear localStorage.removeItem('vault_offer_state') between flyer visibility tests; localStorage is set to 'done' after dismiss or successful submit. Backend endpoint POST /api/offer-leads accepts {full_name(>=2), phone, email(EmailStr), location, consent} and returns {id, code=VAULT15-XXXXX, ...}.",
+  "rca of the issue": "N/A - all tests passed on this iteration"
+}

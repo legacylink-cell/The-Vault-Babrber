@@ -101,7 +101,6 @@ export const GALLERY = [
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/692372142e932be329864b1e.png",
     title: "Marty B",
     tag: "Local legend",
-    span: "tall",
   },
   {
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a7e3cdac0662ee5c42e4a82.png",
@@ -122,12 +121,6 @@ export const GALLERY = [
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6923715a2e932b7dd1863300.png",
     title: "Beard sculpt & crop",
     tag: "Full grooming",
-    span: "tall",
-  },
-  {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6896a06f03d449c7fbd.png",
-    title: "Mid fade & pomp",
-    tag: "Modern",
   },
   {
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6a149e55f85199fd8ae.png",

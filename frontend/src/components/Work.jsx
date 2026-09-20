@@ -24,30 +24,24 @@ export const Work = () => {
 
         <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {GALLERY.map((g, i) => (
-            <Reveal
-              key={g.url}
-              delay={Math.min(i * 0.055, 0.35)}
-              className={g.span === "tall" ? "row-span-2" : ""}
-            >
+            <Reveal key={g.url} delay={Math.min(i * 0.055, 0.35)}>
               <button
                 type="button"
                 onClick={() => setActive(g)}
                 data-testid={`gallery-item-${i}`}
-                className="group relative block h-full w-full overflow-hidden border border-white/[0.07] bg-[#0a0d12]"
+                className="group relative block w-full overflow-hidden border border-white/[0.07] bg-[#0a0d12]"
               >
                 <img
                   src={g.url}
                   alt={`${g.title} — ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`}
                   loading="lazy"
                   decoding="async"
-                  className={`w-full object-cover grayscale-[0.35] transition-all duration-[900ms] ease-out group-hover:scale-[1.07] group-hover:grayscale-0 ${
-                    g.span === "tall" ? "h-full min-h-[300px]" : "aspect-square"
-                  }`}
+                  className="aspect-[4/5] w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
                 />
-                <div className="absolute inset-0 bg-[#0a0d12]/35 transition-opacity duration-700 group-hover:opacity-0" />
-                <div className="absolute inset-x-0 bottom-0 translate-y-3 bg-gradient-to-t from-[#0a0d12] to-transparent p-4 pt-10 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-[#0a0d12]/30 transition-opacity duration-700 group-hover:opacity-0" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0d12] via-[#0a0d12]/70 to-transparent p-3 pt-10 sm:p-4">
                   <span className="label text-[9px]">{g.tag}</span>
-                  <p className="mt-1 font-cond text-base font-bold uppercase tracking-wide text-[#f2ece0]">
+                  <p className="mt-1 font-cond text-sm font-bold uppercase leading-tight tracking-wide text-[#f2ece0] sm:text-base">
                     {g.title}
                   </p>
                 </div>

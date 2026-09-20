@@ -61,9 +61,7 @@ export const Proof = () => (
           {[GALLERY[0], GALLERY[1]].map((g, i) => (
             <Reveal key={g.title} delay={0.12 + i * 0.12}>
               <figure
-                className={`group relative overflow-hidden border border-white/[0.08] ${
-                  i === 1 ? "mt-10" : ""
-                }`}
+                className="group relative overflow-hidden border border-white/[0.08]"
                 data-testid={`proof-photo-${i}`}
               >
                 <img
@@ -71,7 +69,7 @@ export const Proof = () => (
                   alt={`${g.title} — ${g.tag} at The Vault Barber Co.`}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[3/4] w-full object-cover grayscale-[0.25] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
+                  className="aspect-[4/5] w-full object-cover object-center grayscale-[0.25] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d12] via-transparent to-transparent opacity-85" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-4">

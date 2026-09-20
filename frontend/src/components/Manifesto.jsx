@@ -64,7 +64,7 @@ export const Manifesto = () => {
               className="sticky top-28 overflow-hidden border border-white/[0.08]"
             >
               <img
-                src={GALLERY[7].url}
+                src={GALLERY[6].url}
                 alt="The Vault Barber Co. Argyle shop — the historic old bank building on Highway 377"
                 loading="lazy"
                 decoding="async"
