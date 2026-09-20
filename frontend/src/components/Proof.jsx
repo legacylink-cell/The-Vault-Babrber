@@ -1,0 +1,91 @@
+import { Star, BadgeCheck, Users, Clock3 } from "lucide-react";
+import { Reveal, MaskLine, SectionLabel } from "./Reveal";
+import { BRAND, GALLERY } from "../data/site";
+
+const STATS = [
+  { icon: Star, k: `${BRAND.rating}★`, v: `${BRAND.reviewCount}+ Google reviews` },
+  { icon: Users, k: "2", v: "Shops · Argyle & Lantana" },
+  { icon: Clock3, k: "9–9", v: "Open every single day" },
+  { icon: BadgeCheck, k: "MLB", v: "Pro athlete clientele" },
+];
+
+export const Proof = () => (
+  <section
+    id="proof"
+    data-testid="celebrity-proof-section"
+    className="relative bg-[#0a0d12] py-24 lg:py-36"
+  >
+    <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
+      <SectionLabel testId="proof-label">Chapter 01 — The Proof</SectionLabel>
+
+      <div className="mt-8 grid gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+        <div>
+          <h2 className="font-cond text-4xl font-extrabold uppercase leading-[0.92] sm:text-5xl lg:text-6xl">
+            <MaskLine>Celebrity barbers.</MaskLine>
+            <MaskLine delay={0.1} className="brass-text">
+              Neighborhood prices.
+            </MaskLine>
+          </h2>
+          <Reveal delay={0.18}>
+            <p className="mt-7 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
+              Some of our barbers have earned "celebrity barber" status cutting
+              local celebrities, professional athletes and some of the biggest
+              names in North Texas. Texas Rangers{" "}
+              <strong className="font-semibold text-[#e2cf9e]">Josh Jung</strong> and{" "}
+              <strong className="font-semibold text-[#e2cf9e]">Kevin Pillar</strong> sit in
+              these chairs. So does{" "}
+              <strong className="font-semibold text-[#e2cf9e]">Marty B</strong> himself —
+              we're right next door in Bartonville.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+            {STATS.map((s, i) => (
+              <Reveal key={s.k} delay={0.05 * i}>
+                <div className="border-t border-[#c5a059]/25 pt-4">
+                  <s.icon size={15} className="mb-3 text-[#c5a059]" />
+                  <p className="font-cond text-3xl font-extrabold leading-none text-[#f2ece0]">
+                    {s.k}
+                  </p>
+                  <p className="mt-2 text-[11px] uppercase leading-tight tracking-[0.14em] text-slate-500">
+                    {s.v}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* clipped editorial frames — real client photos */}
+        <div className="grid grid-cols-2 gap-4">
+          {[GALLERY[0], GALLERY[1]].map((g, i) => (
+            <Reveal key={g.title} delay={0.12 + i * 0.12}>
+              <figure
+                className={`group relative overflow-hidden border border-white/[0.08] ${
+                  i === 1 ? "mt-10" : ""
+                }`}
+                data-testid={`proof-photo-${i}`}
+              >
+                <img
+                  src={g.url}
+                  alt={`${g.title} — ${g.tag} at The Vault Barber Co.`}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/4] w-full object-cover grayscale-[0.25] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d12] via-transparent to-transparent opacity-85" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-4">
+                  <span className="label text-[10px]">{g.tag}</span>
+                  <p className="mt-1 font-cond text-lg font-bold uppercase tracking-wide text-[#f2ece0]">
+                    {g.title}
+                  </p>
+                </figcaption>
+                <span className="absolute right-3 top-3 h-6 w-6 border-r border-t border-[#c5a059]/60" />
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+);

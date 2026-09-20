@@ -1,0 +1,255 @@
+{
+  "project_name": "The Vault Barber Co.",
+  "archetype": "LUXURY & PERFORMANCE PRO (Dark Vault Steel + Warm Brass)",
+  "design_philosophy": "Cinematic, tactile, heavy steel and warm antique brass. Designed to position The Vault Barber Co. as the undisputed #1 luxury barbershop in Argyle, Bartonville, and Lantana, TX. Emphasizes local authority, celebrity client trust (Texas Rangers Josh Jung & Kevin Pillar, Marty B), 4.9-star review dominance, and instant friction-free booking.",
+  "colors": {
+    "background_primary": "#0A0D12",
+    "background_secondary": "#121722",
+    "background_card": "#161C28",
+    "background_card_hover": "#1D2536",
+    "vault_steel": "#1E2634",
+    "vault_steel_border": "rgba(255, 255, 255, 0.08)",
+    "vault_brass": "#C5A059",
+    "vault_brass_hover": "#D8B46B",
+    "vault_brass_light": "rgba(197, 160, 89, 0.15)",
+    "vault_brass_glow": "rgba(197, 160, 89, 0.35)",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "accent_star": "#F59E0B",
+    "accent_red": "#EF4444",
+    "accent_green": "#10B981"
+  },
+  "typography": {
+    "header_font": "'Barlow Condensed', 'Cabinet Grotesk', sans-serif",
+    "display_font": "'Cinzel', 'Playfair Display', serif",
+    "body_font": "'Plus Jakarta Sans', 'Outfit', sans-serif",
+    "mono_font": "'JetBrains Mono', monospace",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[0.95]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight uppercase leading-[1.05]",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-normal",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base sm:text-lg text-slate-300 leading-relaxed",
+      "subtitle": "text-sm sm:text-base font-medium tracking-widest uppercase text-amber-400/90",
+      "badge": "text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300"
+    }
+  },
+  "layout_and_spacing": {
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-20 sm:py-28 lg:py-36",
+    "card_padding": "p-6 sm:p-8",
+    "grid_gap": "gap-6 sm:gap-8 lg:gap-12",
+    "border_radius": "rounded-none md:rounded-lg (sharp-edged industrial luxury feel)"
+  },
+  "components": {
+    "navigation_header": {
+      "type": "Floating Glassmorphism Bar with Dual Location Switcher",
+      "description": "Sticky top bar with backdrop-blur-xl bg-slate-950/80 border-b border-white/10. Features brand logo, quick navigation links (Cuts, Services, Why Us, Testimonials, Locations), live status badge ('OPEN TODAY 9AM-9PM'), and prominent Argyle & Bartonville/Lantana quick booking buttons.",
+      "data_testid": "main-header"
+    },
+    "hero_section": {
+      "type": "Kinetic Steel & Brass Vault Reveal",
+      "description": "Full-height cinematic hero section with subtle ambient particle animation, dark textured steel overlay, bold headline reveal ('THE VAULT BARBER CO.'), badge highlighting '4.9★ (403+ GOOGLE REVIEWS) • ARGYLE & BARTONVILLE, TX', local celebrity ticker (Josh Jung, Kevin Pillar, Marty B), and high-impact dual location booking CTAs.",
+      "data_testid": "hero-section"
+    },
+    "celebrity_social_proof": {
+      "type": "High-Impact Endorsement Strip",
+      "description": "Dedicated spotlight featuring Texas Rangers stars Josh Jung & Kevin Pillar alongside Marty B (owner of Marty B's next door in Bartonville). Features quote cards, verified badge overlays, and real haircut photos.",
+      "data_testid": "celebrity-proof-section"
+    },
+    "location_selector": {
+      "type": "Dual Vault Location Cards (Argyle vs Bartonville/Lantana)",
+      "description": "Interactive side-by-side cards comparing locations with directions, phone numbers, proximity highlights ('5 Mins from Flower Mound', 'Next to Marty B's'), interactive Google Maps embed links, and direct 1-click booking CTAs.",
+      "data_testid": "location-selector-section"
+    },
+    "services_pricing_grid": {
+      "type": "Swiss Grid Price Menu with Interactive Detail Modals",
+      "description": "Dense, crisp pricing grid displaying Men's Cut ($45), Beard Trim ($30 / $20 w/ cut), Eyebrow Shave ($10), Women's Cut & Style (Case by case), Shampoo & Style ($45+), Kid's Cut ($40). Includes duration, service features, and instant location booking popup.",
+      "data_testid": "services-pricing-section"
+    },
+    "gallery_our_cuts": {
+      "type": "Editorial Parallax Photo Wall",
+      "description": "Filterable gallery using real high-res haircut photos (Fades, Beards, Celebrities, Hot Towel Shave, Shop Interior) with steel frame borders, brass accent tags, and full-screen lightbox preview.",
+      "data_testid": "gallery-cuts-section"
+    },
+    "why_us_manifesto": {
+      "type": "Numbered Vault Chapters",
+      "description": "3-column bento box highlighting: Chapter 01 - Unmatched Barber Skills, Chapter 02 - Relaxing Atmosphere & Free Drinks, Chapter 03 - Master Stylists & Precision Shaves.",
+      "data_testid": "why-us-section"
+    },
+    "testimonials": {
+      "type": "Verified Client Review Slider & Google Badge",
+      "description": "Interactive review carousel with 5-star ratings, verified customer quotes (Michael Smith, Sarah Williams, Al Berry), and Google Reviews score counter.",
+      "data_testid": "testimonials-section"
+    },
+    "community_bonus_banner": {
+      "type": "Local Partnership Perk Box",
+      "description": "Exclusive local offer banner: 'Mention The Vault and get a FREE 2-Week Trial at Gracie Barra Jiu-Jitsu down the street! Text 940-600-5286.'",
+      "data_testid": "community-perk-banner"
+    },
+    "footer": {
+      "type": "Dark Vault Grand Footer with Credit",
+      "description": "Comprehensive footer with address details, hours, contact info, social links (Facebook, Instagram, TikTok), legal links, local SEO Schema markup, and MANDATORY designer credit: 'Designed by Mo Studio (https://mozeid.com/)'. NO Emergent badge.",
+      "data_testid": "main-footer"
+    },
+    "sticky_mobile_book_bar": {
+      "type": "Mobile Fixed Bottom Bar",
+      "description": "Visible only on mobile viewports (<768px). Fixed at bottom with quick access buttons to 'Book Argyle' or 'Book Bartonville/Lantana' with direct telephone tap button.",
+      "data_testid": "mobile-sticky-booking-bar"
+    }
+  },
+  "brand_assets": {
+    "logo": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
+    "cuts_gallery": [
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/692372142e932be329864b1e.png",
+        "title": "Marty B at The Vault",
+        "tag": "Celebrity Client",
+        "description": "Marty B getting a precision fade & beard sculpt at Bartonville shop next door."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a7e3cdac0662ee5c42e4a82.png",
+        "title": "Texas Ranger Josh Jung",
+        "tag": "MLB Athlete",
+        "description": "Fresh game-ready fade for Texas Rangers star Josh Jung."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6977053da87bebb3b5f0f2c9.jpg",
+        "title": "Skin Fade & Texture Top",
+        "tag": "Precision Cut",
+        "description": "Seamless razor fade with styled textured volume."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6b96a06f03d449c82e0.png",
+        "title": "Low Taper & Lineup",
+        "tag": "Classic Sharp",
+        "description": "Ultra-clean hairline lineup with low taper blending."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6923715a2e932b7dd1863300.png",
+        "title": "Beard Sculpt & Cut",
+        "tag": "Full Grooming",
+        "description": "Sharpened beard shape paired with custom crop cut."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6896a06f03d449c7fbd.png",
+        "title": "Mid Fade & Pompadour",
+        "tag": "Modern Stylist",
+        "description": "High detail mid fade with smooth combed top."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6a149e55f85199fd8ae.png",
+        "title": "Executive Taper Fade",
+        "tag": "Men's Standard",
+        "description": "Professional executive style crafted with shears and clippers."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6976fb76c1fa0ceb7eaeef52.jpg",
+        "title": "Hot Towel Straight Razor Shave",
+        "tag": "Luxury Experience",
+        "description": "Traditional hot towel treatment, steam, and straight razor edge."
+      },
+      {
+        "url": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6865308f38934f41ee1bbfd6.jpeg",
+        "title": "The Vault Barber Station",
+        "tag": "Shop Interior",
+        "description": "Classic leather barber chairs, warm ambient lighting, and high-end tools."
+      }
+    ]
+  },
+  "business_details": {
+    "name": "The Vault Barber Co.",
+    "rating": "4.9",
+    "review_count": "403+",
+    "hours": "Everyday 9:00 AM – 9:00 PM",
+    "social_links": {
+      "facebook": "https://www.facebook.com/people/The-Vault-Barber-Company-Argyle-Texas/61577858846304/",
+      "instagram": "https://www.instagram.com/thevaultbarbercoargyletx/",
+      "tiktok": "https://www.tiktok.com/@thevaultbarbercoargyletx"
+    },
+    "locations": [
+      {
+        "name": "Argyle Location",
+        "address": "600 HWY 377, Argyle, TX 76226",
+        "phone": "(940) 407-2288",
+        "booking_url": "https://thevaultbarberco.com/appointmentbooking-5117-8083",
+        "highlights": "Heart of Argyle TX • High Precision Barbers",
+        "maps_search_query": "600 HWY 377 Argyle TX"
+      },
+      {
+        "name": "Bartonville / Lantana Location",
+        "address": "2648 FM 407 Suite 120, Bartonville, TX 76226",
+        "phone": "(682) 305-4874",
+        "booking_url": "https://thevaultbarberco.com/appointmentbooking-5117-8083-757011",
+        "highlights": "Next to Marty B's • 5 Mins from Flower Mound & Lantana",
+        "maps_search_query": "2648 FM 407 Suite 120 Bartonville TX"
+      }
+    ],
+    "main_phone": "(214) 898-2102",
+    "email": "Sebastianandbane@icloud.com"
+  },
+  "seo_and_schema": {
+    "title": "The Vault Barber Co | #1 Barbershop in Argyle & Bartonville TX",
+    "description": "Precision skin fades, beard sculpting, hot towel shaves, and men's haircuts in Argyle and Bartonville / Lantana TX. Trusted by MLB pros & local legends. Book online now.",
+    "json_ld": {
+      "@context": "https://schema.org",
+      "@type": "BarberShop",
+      "name": "The Vault Barber Co.",
+      "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
+      "telephone": "(214) 898-2102",
+      "email": "Sebastianandbane@icloud.com",
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 09:00-21:00",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "403"
+      },
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "600 HWY 377",
+          "addressLocality": "Argyle",
+          "addressRegion": "TX",
+          "postalCode": "76226",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "2648 FM 407 Suite 120",
+          "addressLocality": "Bartonville",
+          "addressRegion": "TX",
+          "postalCode": "76226",
+          "addressCountry": "US"
+        }
+      ]
+    }
+  },
+  "motion_and_interactions": {
+    "library": "framer-motion + lenis smooth scroll",
+    "rules": [
+      "Smooth Lenis scroll initialized globally",
+      "Header nav item hover state: text-amber-400 with smooth underline glow transition",
+      "Buttons: hover:-translate-y-0.5 transition-transform duration-200 shadow-lg hover:shadow-amber-500/20",
+      "Gallery items: scale-105 on hover with brass border glow and caption slide-up",
+      "Cards: 1px subtle brass/white line on top-left lighting angle",
+      "Testimonial cards: smooth drag or auto-play carousel with pause-on-hover"
+    ]
+  },
+  "footer_credits": {
+    "designer_text": "Designed by Mo Studio",
+    "designer_url": "https://mozeid.com/",
+    "prohibited_badge": "emergent"
+  },
+  "instructions_to_main_agent": [
+    "Build the entire application in /app/frontend/src using clean modular components.",
+    "Include google font imports for 'Barlow Condensed', 'Cinzel', and 'Plus Jakarta Sans' in public/index.html or index.css.",
+    "Ensure all interactive elements have explicit data-testid attributes.",
+    "Implement Lenis smooth scroll for effortless scrolling animation.",
+    "Inject Local SEO JSON-LD schema into the head / react-helmet equivalent or script tag.",
+    "Ensure footer MUST render 'Designed by Mo Studio' linking to https://mozeid.com/.",
+    "DO NOT render 'Made with Emergent' or any Emergent badges.",
+    "Provide responsive booking popups or direct linkouts to Argyle and Bartonville booking URLs."
+  ]
+}
