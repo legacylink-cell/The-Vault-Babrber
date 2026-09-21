@@ -1,0 +1,26 @@
+{
+  "summary": "Iteration 9 verification: third-party font/logo removal, self-hosted assets, typography, structured data, and admin/backend regression. All 16 pytest cases pass. Frontend verification across /, /argyle, /lantana, /admin/leads confirms ZERO fonts.googleapis.com and ZERO fonts.gstatic.com requests, logo is same-origin /logo-112.webp (~6.4 KB), all 4 self-hosted woff2 files return 200 and load in <800ms. Typography renders with correct families (Barlow Condensed for h1, Plus Jakarta Sans for body, Cinzel for display wordmark). No em/en dashes anywhere. Hero currentSrc correct at both breakpoints. Offer flyer compact (~162x52). Admin login works and Lead Inbox shows leads. No console errors, no horizontal overflow, no big non-JS resources.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_vault_iter9.py",
+    "/app/test_reports/pytest/iter9.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: JSON-LD in /app/frontend/public/index.html sets 'image' to https://www.vault.mozeid.com/og-share.jpg but does NOT include an explicit 'logo' field. The request statement mentioned 'logo fields must now point at ... /logo-224.png', so if a 'logo' property was intended (Organization/LocalBusiness schema supports it), it is currently absent. Recommend adding \"logo\": \"https://www.vault.mozeid.com/logo-224.png\" to the HairSalon nodes if that was intended.",
+    "Observation: on /argyle, /lantana, /admin/leads the logo-112.webp shows up twice in resource timing (both same-origin, cached second hit ~6.4 KB). Likely Header + Footer/Admin header rendering to the same source; not a regression."
+  ],
+  "updated_files": ["/app/backend/tests/test_vault_iter9.py"],
+  "success_rate": { "backend": "100% (16/16)", "frontend": "100%" },
+  "test_credentials": "Admin: shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "One TEST_ offer lead created via POST /api/offer-leads (test_iter9@example.com)",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 9 passed cleanly. Third-party fonts fully removed; local logo + woff2 all serve fast. Only optional enhancement is adding an explicit 'logo' property to the HairSalon JSON-LD nodes if desired. Perf measurements: DCL 247-430ms at 390x844 across all 4 routes; all woff2 responseEnd < 800ms; logo <7 KB; no resource other than JS bundle exceeded 120 KB.",
+  "rca of the issue": "N/A - verification round, no bug reproduced. Header no longer waits on external font CSS or CDN logo, so the reported mobile header lag is resolved: all critical header assets are same-origin, small, preloaded, and load in a single round trip alongside HTML."
+}
