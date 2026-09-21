@@ -175,8 +175,8 @@ export default function LocationPage({ slug }) {
                   initial={{ y: "108%" }}
                   animate={{ y: "0%" }}
                   transition={{
-                    delay: 0.15 + i * 0.14,
-                    duration: 1.15,
+                    delay: 0.1 + i * 0.08,
+                    duration: 0.6,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >

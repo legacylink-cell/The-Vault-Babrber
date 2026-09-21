@@ -75,7 +75,7 @@ export const Hero = ({ onBook }) => {
         <m.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.8 }}
+          transition={{ delay: 0.08, duration: 0.5 }}
           className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3"
         >
           <span className="flex items-center gap-2 border border-[#c5a059]/35 bg-[#c5a059]/10 px-3 py-1.5">
@@ -99,7 +99,7 @@ export const Hero = ({ onBook }) => {
                 initial={{ y: "108%", skewY: 5 }}
                 animate={{ y: "0%", skewY: 0 }}
                 transition={{
-                  delay: 0.5 + i * 0.16,
+                  delay: 0.12 + i * 0.09,
                   duration: 1.25,
                   ease: [0.16, 1, 0.3, 1],
                 }}
@@ -113,7 +113,7 @@ export const Hero = ({ onBook }) => {
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.35, duration: 1 }}
+          transition={{ delay: 0.36, duration: 0.6 }}
           className="hairline mt-8 w-full max-w-3xl"
         />
 
@@ -121,7 +121,7 @@ export const Hero = ({ onBook }) => {
           <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.45, duration: 0.9 }}
+            transition={{ delay: 0.42, duration: 0.6 }}
             className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base"
           >
             An elite barbershop offering full service at a fair price. Precision
@@ -134,7 +134,7 @@ export const Hero = ({ onBook }) => {
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.6, duration: 0.9 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
             className="flex flex-col gap-4"
           >
             <div className="flex flex-wrap gap-3">
@@ -175,7 +175,7 @@ export const Hero = ({ onBook }) => {
           href="#proof"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2.1, duration: 0.8 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
           data-testid="hero-scroll-cue"
           className="mt-14 hidden items-center gap-3 font-cond text-[11px] uppercase tracking-[0.3em] text-slate-500 hover:text-[#d8b46b] lg:flex"
         >

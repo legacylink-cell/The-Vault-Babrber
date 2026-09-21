@@ -26,11 +26,8 @@ export const Header = ({ onBook }) => {
   }, []);
 
   return (
-    <m.header
+    <header
       data-testid="main-header"
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.9, delay: 1.9, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         solid
           ? "bg-[#0a0d12]/88 backdrop-blur-xl border-b border-white/[0.07]"
@@ -174,6 +171,6 @@ export const Header = ({ onBook }) => {
           </m.div>
         )}
       </AnimatePresence>
-    </m.header>
+    </header>
   );
 };

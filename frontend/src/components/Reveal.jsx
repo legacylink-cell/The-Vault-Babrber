@@ -6,7 +6,7 @@ export const Reveal = ({ children, delay = 0, y = 28, className = "" }) => (
     initial={{ opacity: 0, y }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-10% 0px" }}
-    transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
+    transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
   >
     {children}
   </m.div>
@@ -19,7 +19,7 @@ export const MaskLine = ({ children, delay = 0, className = "" }) => (
       initial={{ y: "110%", rotate: 2 }}
       whileInView={{ y: "0%", rotate: 0 }}
       viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </m.span>
