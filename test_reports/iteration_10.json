@@ -1,0 +1,25 @@
+{
+  "summary": "Iteration 10 — verified the perceived-slowness fix (removed 1.9s framer-motion header delay + shortened hero entrance delays + added pre-hydration HTML shell). Under 4x CPU throttling + slow-4G (150ms/1.6Mbps) on 390x844, the main-header renders at opacity=1 with logo naturalWidth=56 within 2s; both booking CTAs, H1 and hero paragraph are fully opaque and clickable by ~2s. On desktop 1920x950 same result. No duplicate header/H1 after hydration — exactly 1 header and 1 h1 on /, /argyle, /lantana at both viewports. boot-shell element is removed after React mount (bootShellEl=false at ~2s). Raw GET of / contains the shell markup (.bs-head, .bs-hero, both appointmentbooking hrefs, THE VAULT / BARBER CO. wordmark, inline .bs-* critical CSS block). Zero em/en dashes across body/title/meta/OG/JSON-LD on all 3 pages × 2 viewports. Zero requests to fonts.googleapis.com or fonts.gstatic.com. Zero console errors. Hero currentSrc is hero-640.webp @390px and hero-1280.webp @1920px. Admin login: wrong password shows readable 'Invalid email or password'; correct creds render leads-table. Backend pytest: 42/42 pass. Offer flyer (compact 161x52 pill) submits and returns VAULT15-XXXXX code. Reviews carousel present, 7 service rows all open booking dialog, mobile-sticky-booking-bar present, all 6 Instagram testids present (footer-social-instagram, footer-social-instagram-lantana, footer-ig-handle-argyle/lantana, location-ig-argyle/lantana), Mo Studio credit points to https://mozeid.com/, no Emergent badge, no horizontal overflow, exactly one logo in top 500px on every page.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/backend/tests/test_vault_iter9.py",
+    "/app/test_reports/pytest/iter10.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Header.jsx correctly reverted to a plain <header> with only a CSS transition on scroll-solid state (no framer-motion entrance) — matches the stated fix.",
+    "index.html pre-hydration shell uses inline critical CSS and identical hrefs to the React app so the swap is visually seamless. React root replaces #boot-shell cleanly on mount (verified: getElementById('boot-shell') is null after hydration).",
+    "The offer flyer is intentionally delayed (~8-10s scroll/timer gate) — worth documenting so future testing agents don't flag it as broken; it did submit successfully and returned a VAULT15-53643 code."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (42/42)", "frontend": "100%"},
+  "test_credentials": "Admin: shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "None — used existing seeded admin. One TEST offer lead submitted (VAULT15-53643) via the flyer form.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Under CDP 4x CPU + slow-4G, expect DOMContentLoaded ~4s on the CRA dev server (unminified). What matters is that data-testid=main-header has computed opacity 1 within 2s of load and the boot-shell is gone by then — both verified. If retesting the offer flyer, wait ~8-10s after load (or scroll) for it to appear; localStorage key vault_offer_state gates it. Header no longer uses framer-motion m.header — the AnimatePresence inside is only for the mobile nav drawer, that still animates.",
+  "rca of the issue": "Root cause was NOT network weight (production FCP=544ms). It was a framer-motion entrance animation on <m.header> using delay:1.9s duration:0.9s plus staggered 1.35-2.1s hero delays, which on a throttled phone read as ~5s perceived load. Mitigation applied by main agent (verified by this run): (a) Header reverted to a plain <header>, sticky-solid-on-scroll retained via CSS transition, (b) hero delays compressed to 0.08-0.7s with shorter durations, (c) Reveal/MaskLine shortened to 0.6s/0.7s, (d) added a static pre-hydration HTML shell inside #root with inline critical CSS so header+hero paint from raw HTML before JS bundle downloads."
+}
