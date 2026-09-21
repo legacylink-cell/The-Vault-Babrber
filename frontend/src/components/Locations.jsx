@@ -1,4 +1,5 @@
 import { MapPin, Phone, Navigation, Clock, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { BRAND, LOCATIONS } from "../data/site";
 
@@ -88,6 +89,14 @@ export const Locations = () => (
                   Call
                 </a>
               </div>
+
+              <Link
+                to={`/${l.id}`}
+                data-testid={`location-page-link-${l.id}`}
+                className="mt-5 inline-flex items-center gap-2 font-cond text-[11px] uppercase tracking-[0.2em] text-slate-500 underline decoration-[#c5a059]/40 underline-offset-4 transition-colors hover:text-[#d8b46b]"
+              >
+                More about the {l.label} shop <ArrowUpRight size={12} />
+              </Link>
             </article>
           </Reveal>
         ))}

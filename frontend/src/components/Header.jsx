@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Star, Phone } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { BRAND, LOCATIONS } from "../data/site";
 
 const NAV = [
@@ -14,6 +15,8 @@ const NAV = [
 export const Header = ({ onBook }) => {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const href = (hash) => (pathname === "/" ? hash : `/${hash}`);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
@@ -36,7 +39,7 @@ export const Header = ({ onBook }) => {
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 lg:h-20 lg:px-10">
         <a
-          href="#top"
+          href={pathname === "/" ? "#top" : "/"}
           data-testid="header-logo"
           className="flex items-center gap-2.5 group"
         >
@@ -59,7 +62,7 @@ export const Header = ({ onBook }) => {
           {NAV.map((n) => (
             <a
               key={n.href}
-              href={n.href}
+              href={href(n.href)}
               data-testid={`nav-${n.href.replace("#", "")}`}
               className="font-cond text-[13px] font-semibold uppercase tracking-[0.18em] text-slate-300 transition-colors duration-300 hover:text-[#d8b46b]"
             >
@@ -133,7 +136,7 @@ export const Header = ({ onBook }) => {
               {NAV.map((n, i) => (
                 <a
                   key={n.href}
-                  href={n.href}
+                  href={href(n.href)}
                   onClick={() => setOpen(false)}
                   data-testid={`mobile-nav-${n.href.replace("#", "")}`}
                   className="block border-b border-white/[0.06] py-4 font-cond text-xl uppercase tracking-[0.12em] text-slate-200"

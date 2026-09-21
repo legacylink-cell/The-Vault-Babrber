@@ -195,3 +195,96 @@ export const MARQUEE_WORDS = [
   "Argyle, TX",
   "Lantana, TX",
 ];
+
+export const LOCATION_PAGES = {
+  argyle: {
+    slug: "argyle",
+    locationId: "argyle",
+    h1: ["Barber shop in", "Argyle, Texas"],
+    seoTitle:
+      "Barber Shop in Argyle, TX | The Vault Barber Co. — 4.9★ Fades & Beard Trims",
+    seoDescription:
+      "The highest-rated barber shop in Argyle, TX. Precision fades, beard sculpting, hot towel shaves and kids cuts at 600 US-377 — 4.9★ from 403+ reviews. Walk-ins welcome, open every day 9AM–9PM. Book online.",
+    intro:
+      "We cut hair out of the old bank building on Highway 377 — the one everybody in Argyle knows. Inside it's dark wood, leather chairs and barbers who have been fading heads in Denton County for years. Ten minutes from Lantana, Justin and north Flower Mound, with a complimentary drink waiting on you.",
+    landmarks: [
+      "In the historic old bank building on US-377",
+      "Minutes from Argyle High School and Liberty Christian",
+      "Straight up 377 from Lantana and Bartonville",
+      "Free parking right out front",
+    ],
+    neighborhoods: [
+      "Argyle",
+      "Lantana",
+      "Bartonville",
+      "Justin",
+      "Northlake",
+      "Denton",
+      "Corinth",
+      "Copper Canyon",
+    ],
+    faqs: [
+      {
+        q: "Where exactly is your Argyle barber shop?",
+        a: "600 US-377, Argyle, TX 76226 — the old bank building on the corner. Free parking out front and walk-ins are welcome all day.",
+      },
+      {
+        q: "Do I need an appointment in Argyle?",
+        a: "No, we take walk-ins every day. But Saturday mornings and weekday evenings fill up fast, so booking online gets you the barber and time you actually want.",
+      },
+      {
+        q: "How much is a men's haircut in Argyle?",
+        a: "A full-service men's cut is $45, a beard trim is $30 on its own or just $20 added to a haircut, and kids cuts are $40.",
+      },
+      {
+        q: "Are you good with kids?",
+        a: "Yes — it's one of the things Argyle families mention most in our reviews. Kids cuts are $40 and our barbers are patient, fast and friendly.",
+      },
+    ],
+  },
+  lantana: {
+    slug: "lantana",
+    locationId: "lantana",
+    h1: ["Barber shop for", "Lantana, Texas"],
+    seoTitle:
+      "Barber Shop near Lantana, TX | The Vault Barber Co. — Fades, Beards & Shaves",
+    seoDescription:
+      "Lantana's go-to men's barber shop, right next door to Marty B's at 2648 FM 407 in Bartonville. Precision fades, beard sculpting, hot towel shaves and kids cuts. 5 minutes from Flower Mound. Book online.",
+    intro:
+      "Our FM 407 shop sits right next door to Marty B's, which makes it the closest chair to Lantana, Bartonville and Double Oak — about five minutes from Flower Mound. Same barbers, same standard, same complimentary drink. Grab a fade, then grab dinner next door.",
+    landmarks: [
+      "Next door to Marty B's on FM 407",
+      "5 minutes from Flower Mound and Double Oak",
+      "The closest shop to the Lantana neighborhoods",
+      "Suite 120 — easy in, easy out parking",
+    ],
+    neighborhoods: [
+      "Lantana",
+      "Bartonville",
+      "Double Oak",
+      "Flower Mound",
+      "Argyle",
+      "Highland Village",
+      "Copper Canyon",
+      "Shady Shores",
+    ],
+    faqs: [
+      {
+        q: "Is your shop actually in Lantana?",
+        a: "We're at 2648 FM 407, Suite 120 in Bartonville — right on Lantana's doorstep, next door to Marty B's. For most Lantana addresses it's a five minute drive.",
+      },
+      {
+        q: "Can I walk in near Lantana?",
+        a: "Yes, walk-ins are welcome every day from 9AM to 9PM. Booking online is still the safest way to lock in a specific barber.",
+      },
+      {
+        q: "What does a cut and beard cost?",
+        a: "Men's cut is $45 and adding a beard trim is only $20 more — $65 for the full reset, finished with a hot towel.",
+      },
+      {
+        q: "Who cuts here?",
+        a: "The same crew that earned our 4.9★ rating — including barbers who cut Texas Rangers Josh Jung and Kevin Pillar, and Marty B himself from next door.",
+      },
+    ],
+  },
+};

@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Mail, MessageSquare } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Reveal, MaskLine } from "./Reveal";
 import { BRAND, LOCATIONS, SOCIALS } from "../data/site";
 
@@ -71,9 +72,13 @@ export const Footer = ({ onBook }) => (
           <div className="mt-6 space-y-7">
             {LOCATIONS.map((l) => (
               <div key={l.id}>
-                <p className="font-cond text-lg font-bold uppercase tracking-[0.1em] text-[#efe7d8]">
+                <Link
+                  to={`/${l.id}`}
+                  data-testid={`footer-location-page-${l.id}`}
+                  className="font-cond text-lg font-bold uppercase tracking-[0.1em] text-[#efe7d8] transition-colors hover:text-[#d8b46b]"
+                >
                   {l.city}
-                </p>
+                </Link>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
                   {l.address}
                 </p>

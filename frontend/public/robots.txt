@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
-Sitemap: https://thevaultbarberco.com/sitemap.xml
+Sitemap: https://www.vault.mozeid.com/sitemap.xml
