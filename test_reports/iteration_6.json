@@ -1,0 +1,57 @@
+{
+  "summary": "Iteration 6 mobile-perf regression pass. Verified new responsive hero image pipeline (webp/jpeg at 640/960/1280), preload links, favicon-192 replacement, og-share recompression, r_800 galleries, trimmed Google Fonts. All 26 backend pytest tests pass. Playwright perf measurement confirms hero currentSrc = /hero-640.webp at 390px and /hero-1280.webp at 1920px on both home and location pages, total image transfer well under budget, DCL <500ms, zero em/en-dashes, admin login/lead-inbox working, offer flyer compact pill, Mo Studio credit correct, no Emergent badge.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "perf_measurements": {
+    "home_390": {"heroCurrentSrc": "/hero-640.webp", "heroNaturalWidth": 390, "totalImgTransferBytes": 25580, "maxImgTransferBytes": 25580, "domContentLoadedMs": 397, "emDash": 0, "enDash": 0},
+    "home_1920": {"heroCurrentSrc": "/hero-1280.webp", "heroNaturalWidth": 1920, "totalImgTransferBytes": 73086, "maxImgTransferBytes": 73086, "domContentLoadedMs": 305},
+    "argyle_390": {"heroCurrentSrc": "/hero-640.webp", "totalImgTransferBytes": 98666, "maxImgTransferBytes": 73086, "domContentLoadedMs": 282, "note": "hero-1280.webp also downloaded (73KB) in addition to hero-640, likely because preload for min-width:701 fires or memory cache from prior nav; still well under 300KB per-page budget"},
+    "lantana_390": {"heroCurrentSrc": "/hero-640.webp", "totalImgTransferBytes": 98666, "maxImgTransferBytes": 73086, "domContentLoadedMs": 241},
+    "argyle_1920": {"heroCurrentSrc": "/hero-1280.webp", "heroNaturalWidth": 1920, "totalImgTransferBytes": 73086, "domContentLoadedMs": 243}
+  },
+  "asset_http_check": {
+    "hero-640.webp": "200 25280",
+    "hero-960.webp": "200 48036",
+    "hero-1280.webp": "200 72786",
+    "hero-640.jpg": "200 37984",
+    "hero-960.jpg": "200 76007",
+    "hero-1280.jpg": "200 123676",
+    "favicon.ico": "200 9500",
+    "favicon-32.png": "200 1512",
+    "favicon-192.png": "200 31641",
+    "apple-touch-icon.png": "200 27348",
+    "og-share.jpg": "200 132041 (was 805KB, now 132KB ✅)",
+    "site.webmanifest": "200",
+    "sitemap.xml": "200",
+    "robots.txt": "200",
+    "favicon-512.png": "File removed from /public and no reference in index.html ✅. CRA dev server falls back to index.html (200 text/html) for missing static paths — expected dev-only behavior; production build would return 404."
+  },
+  "ui_regression_spot_checks": {
+    "offer_flyer_size_390": "161x52 (compact pill ✅ under 200x60)",
+    "horizontal_overflow": false,
+    "h1_font_family": "Barlow Condensed, sans-serif ✅",
+    "admin_login_form_visible_when_logged_out": true,
+    "leads_table_after_login": true,
+    "footer_mo_studio_href": "https://mozeid.com/ ✅",
+    "emergent_badge_present": false,
+    "em_dash_count_home": 0,
+    "en_dash_count_home": 0
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/test_reports/pytest/iteration_6.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Observation only: on 390px location pages the browser downloads BOTH hero-640.webp (25KB) and hero-1280.webp (73KB) — the preload media queries in index.html and/or memory cache warmup causes the 1280 to be fetched even though currentSrc resolves to 640. Not blocking (total ~98KB, well under budget) but if further reduction is desired, verify the preload media query actually gates on 390px viewport and consider removing the 1280 preload for known-mobile navigations, or add explicit media on the <source> in <picture>."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "100% of iteration-6 perf/regression assertions"},
+  "test_credentials": "shop@thevaultbarberco.com / VaultChair2026! (from backend/.env, matches memory)",
+  "seed_data_creation": "None — used existing admin seed + created transient TEST_ offer-lead via existing backend test",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 6 mobile-perf work verified fully. Hero pipeline (/hero-640|960|1280 in webp+jpg) is live and correctly selected via <picture>. og-share.jpg is 132KB. favicon-512 removed. Google Fonts trimmed to 3 families with limited weights. Admin auth + Lead Inbox still working (26 pytest tests). No open issues.",
+  "rca of the issue": "N/A — verification round only, no bug reproduced."
+}
