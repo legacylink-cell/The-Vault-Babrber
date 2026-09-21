@@ -1,0 +1,31 @@
+{
+  "summary": "Iteration 5 — verified the three user-reported bug fixes. (1) All CTA buttons on 390px are min 56-58px tall, single-line, and correctly laid out: home location cards have Book full-width (292x56) on its own row with Directions (140x56) + Call (140x56) sharing the row below; /argyle and /lantana hero CTAs stack Book above Call at 390px (both 350x58, whitespace nowrap) and go side-by-side (2x299x58) at 1920px; homepage hero-book-argyle and hero-book-lantana are 168x58 and 170x58 at 390px, fit within viewport, single line. (2) OfferFlyer collapsed pill measures exactly 162x52 at bottom-left (top=712, bottom=764) — no overlap with mobile-sticky-booking-bar which starts at y=767. Expanded card is 360x498 (~59% of viewport, well under 70svh cap), fits fully in viewport, form submits successfully returning code VAULT15-85D46, and offer-flyer-dismiss hides it. (3) Zero em/en dashes found across body innerText, title, meta description, canonical, og:title/description/image, twitter tags, and ALL JSON-LD scripts on /, /argyle, /lantana, /admin/leads (logged out AND logged in). Proof paragraph reads correctly ending '...Marty B himself, and we're right next door to him in Bartonville.' No double-spaces detected in any paragraph. Regression: no horizontal overflow at 390 or 1920 on any of the 3 public pages; Mo Studio footer credit → https://mozeid.com/; no Emergent badge. Backend: 26/26 pytest passing including strict brute-force lockout on the 6th consecutive wrong password (now keyed on email only, no more per-pod fragmentation) and real admin login still succeeds afterwards.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/test_reports/pytest/iter5_backend.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Brute-force lockout is now cleanly keyed on `email:{email}` in login handler; TTL on login_attempts still not implemented — records live forever unless deleted on success. Consider Mongo TTL index (expireAfterSeconds ~= LOCKOUT_MINUTES*60) on last_attempt for hygiene. Not blocking.",
+    "No refresh flow on 12h JWT — acceptable for single-admin inbox but worth documenting."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_admin_auth.py (TestBruteForce rewritten to assert strict 6th-attempt 429 and post-lockout admin still succeeds)"
+  ],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "100%"},
+  "test_credentials": "shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "1 TEST_ offer-lead created via UI submission (test_iter5_bug2@example.com, code VAULT15-85D46) and 1 more via pytest (test_iter4@example.com re-used).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iter5 all three bugs verified fixed. Measured values: home hero-book-argyle 168x58 / hero-book-lantana 170x58 at 390 (right=370 within viewport). Location cards: book 292x56 top=257 own row, directions 140x56 + call 140x56 both at top=325 below. /argyle and /lantana page-book-{slug} & page-call-{slug} both 350x58 stacked at 390, both 299x58 side-by-side at 1920. OfferFlyer collapsed exactly 162x52 at (12,712)-(174,764), sticky bar starts y=767 so no overlap; expanded 360x498 fits viewport, form submits and returns VAULT15-XXXXX. Em/en dash scan: 0 hits across body text, title, meta description, canonical, og:*, twitter:*, and every JSON-LD script on /, /argyle, /lantana, /admin/leads (both login form and logged-in leads table). Proof paragraph correctly reads '...Marty B himself, and we\\'re right next door to him in Bartonville.' No horizontal overflow at either width. Backend brute force now returns 401,401,401,401,401,429 for exactly 6 attempts on a fresh email (was ~7-15 before due to per-pod ingress IP counter); test lives in TestBruteForce::test_lockout_at_sixth_attempt. Admin login still works after the BF test (different email key).",
+  "rca of the issue": "N/A — all three reported bugs verified fixed."
+}

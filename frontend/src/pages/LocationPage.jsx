@@ -24,6 +24,9 @@ import {
   BRAND,
   GALLERY,
   HERO_IMG,
+  HERO_OG,
+  HERO_SRCSET_JPG,
+  HERO_SRCSET_WEBP,
   LOCATIONS,
   LOCATION_PAGES,
   SERVICES,
@@ -48,7 +51,7 @@ export default function LocationPage({ slug }) {
           "@id": `https://www.vault.mozeid.com/${page.slug}#shop`,
           name: `The Vault Barber Co. · ${loc.city}`,
           url: `https://www.vault.mozeid.com/${page.slug}`,
-          image: HERO_IMG,
+          image: HERO_OG,
           telephone: loc.tel,
           priceRange: "$$",
           address: { "@type": "PostalAddress", streetAddress: loc.address },
@@ -123,12 +126,20 @@ export default function LocationPage({ slug }) {
       {/* ── hero ── */}
       <section className="relative overflow-hidden pb-16 pt-28 lg:pb-24 lg:pt-40">
         <div className="absolute inset-0">
-          <img
-            src={HERO_IMG}
-            alt={`The Vault Barber Co. barber shop serving ${loc.city}, Texas`}
-            className="h-full w-full object-cover"
-            fetchPriority="high"
-          />
+          <picture>
+            <source type="image/webp" srcSet={HERO_SRCSET_WEBP} sizes="100vw" />
+            <img
+              src={HERO_IMG}
+              srcSet={HERO_SRCSET_JPG}
+              sizes="100vw"
+              width="1280"
+              height="859"
+              alt={`The Vault Barber Co. barber shop serving ${loc.city}, Texas`}
+              className="h-full w-full object-cover"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
         <div className="absolute inset-0 bg-[#0a0d12]/86" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d12] via-[#0a0d12]/50 to-[#0a0d12]/80" />

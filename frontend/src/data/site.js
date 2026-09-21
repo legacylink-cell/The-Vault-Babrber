@@ -1,6 +1,6 @@
 export const BRAND = {
   name: "The Vault Barber Co.",
-  logo: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
+  logo: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
   rating: "4.9",
   reviewCount: "403",
   hours: "Every day · 9AM · 9PM",
@@ -98,49 +98,53 @@ export const SERVICES = [
 
 export const GALLERY = [
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/692372142e932be329864b1e.png",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/692372142e932be329864b1e.png",
     title: "Marty B",
     tag: "Local legend",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a7e3cdac0662ee5c42e4a82.png",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a7e3cdac0662ee5c42e4a82.png",
     title: "Josh Jung",
     tag: "Texas Rangers",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6977053da87bebb3b5f0f2c9.jpg",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6977053da87bebb3b5f0f2c9.jpg",
     title: "Skin fade, textured top",
     tag: "Precision",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6b96a06f03d449c82e0.png",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6b96a06f03d449c82e0.png",
     title: "Low taper & lineup",
     tag: "Classic",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6923715a2e932b7dd1863300.png",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6923715a2e932b7dd1863300.png",
     title: "Beard sculpt & crop",
     tag: "Full grooming",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6a149e55f85199fd8ae.png",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6a149e55f85199fd8ae.png",
     title: "Executive taper",
     tag: "Men's standard",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6976fb76c1fa0ceb7eaeef52.jpg",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6976fb76c1fa0ceb7eaeef52.jpg",
     title: "The old bank on 377",
     tag: "Argyle shop",
   },
   {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6865308f38934f41ee1bbfd6.jpeg",
+    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6865308f38934f41ee1bbfd6.jpeg",
     title: "Grey blend & beard shape",
     tag: "In the chair",
   },
 ];
 
-export const HERO_IMG =
-  "https://static.prod-images.emergentagent.com/jobs/1b83035c-ffaa-4f19-be4b-0bf542c2c359/images/75d4832d9e40577ed704ddf094ddbd5787d9e3e36807b7fb9b29301c92c3382d.jpeg";
+export const HERO_SRCSET_WEBP =
+  "/hero-640.webp 640w, /hero-960.webp 960w, /hero-1280.webp 1280w";
+export const HERO_SRCSET_JPG =
+  "/hero-640.jpg 640w, /hero-960.jpg 960w, /hero-1280.jpg 1280w";
+export const HERO_IMG = "/hero-960.jpg";
+export const HERO_OG = "https://www.vault.mozeid.com/og-share.jpg";
 
 export const CHAPTERS = [
   {

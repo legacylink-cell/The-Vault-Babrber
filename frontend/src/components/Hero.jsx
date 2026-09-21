@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Star, ArrowDown, Clock } from "lucide-react";
-import { BRAND, HERO_IMG, LOCATIONS } from "../data/site";
+import { BRAND, HERO_IMG, HERO_SRCSET_JPG, HERO_SRCSET_WEBP, LOCATIONS } from "../data/site";
 
 const LINES = ["THE", "VAULT", "BARBER CO."];
 
@@ -33,13 +33,24 @@ export const Hero = ({ onBook }) => {
         className="absolute inset-0"
         style={{ y: imgY, scale: imgScale }}
       >
-        <img
-          src={HERO_IMG}
-          alt="Dark western barbershop interior with leather chairs and a Texas sunset through the storefront window"
-          className="h-full w-full object-cover object-center"
-          fetchPriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={HERO_SRCSET_WEBP}
+            sizes="100vw"
+          />
+          <img
+            src={HERO_IMG}
+            srcSet={HERO_SRCSET_JPG}
+            sizes="100vw"
+            width="1280"
+            height="859"
+            alt="Dark western barbershop interior with leather chairs and a Texas sunset through the storefront window"
+            className="h-full w-full object-cover object-center"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </motion.div>
 
       <div className="absolute inset-0 bg-[#0a0d12]/72" />

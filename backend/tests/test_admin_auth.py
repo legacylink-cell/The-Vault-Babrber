@@ -59,18 +59,24 @@ class TestAuth:
 
 
 class TestBruteForce:
-    def test_lockout_after_repeated_fails(self):
+    def test_lockout_at_sixth_attempt(self):
+        # Iteration 5: brute force now keyed on email only (not per-pod IP), so
+        # exactly 5 fails then the 6th must return 429 regardless of which pod serves it.
         # Use unique email to avoid polluting real admin lockout
-        email = "bf-test-user@example.com"
-        got_429 = False
-        # Note: backend has multiple pods and per-pod counter, so need enough attempts
-        for i in range(20):
+        email = f"bf-iter5-{int(time.time())}@example.com"
+        statuses = []
+        for i in range(6):
             r = requests.post(f"{API}/auth/login", json={"email": email, "password": f"wrong-{i}"})
-            if r.status_code == 429:
-                got_429 = True
-                break
+            statuses.append(r.status_code)
             time.sleep(0.05)
-        assert got_429, "Expected 429 after multiple failed logins"
+        # First 5 must be 401, the 6th must be 429
+        assert statuses[:5] == [401] * 5, f"Expected 5 x 401, got {statuses}"
+        assert statuses[5] == 429, f"Expected 429 on 6th attempt, got {statuses}"
+
+    def test_real_admin_still_logs_in_after_bf(self):
+        # Real admin uses a different email, should be unaffected by bf test above.
+        r = requests.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
+        assert r.status_code == 200
 
 
 class TestMongoAdminSeed:
