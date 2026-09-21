@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   ArrowLeft,
   Check,
+  Instagram,
 } from "lucide-react";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Header } from "@/components/Header";
@@ -29,6 +30,7 @@ import {
   HERO_SRCSET_WEBP,
   LOCATIONS,
   LOCATION_PAGES,
+  SOCIALS,
   SERVICES,
 } from "@/data/site";
 
@@ -54,6 +56,7 @@ export default function LocationPage({ slug }) {
           image: HERO_OG,
           telephone: loc.tel,
           priceRange: "$$",
+          sameAs: [SOCIALS.facebook, loc.instagram, SOCIALS.tiktok],
           address: { "@type": "PostalAddress", streetAddress: loc.address },
           areaServed: page.neighborhoods.map((n) => ({
             "@type": "Place",
@@ -251,6 +254,16 @@ export default function LocationPage({ slug }) {
                     <Clock size={15} className="shrink-0 text-[#c5a059]" />
                     {BRAND.hours}
                   </p>
+                  <a
+                    href={loc.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid={`page-ig-${slug}`}
+                    className="flex items-center gap-3 hover:text-[#d8b46b]"
+                  >
+                    <Instagram size={15} className="shrink-0 text-[#c5a059]" />
+                    {loc.instagramHandle}
+                  </a>
                 </div>
                 <a
                   href={loc.maps}

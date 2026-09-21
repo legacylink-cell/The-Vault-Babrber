@@ -1,4 +1,11 @@
-import { MapPin, Phone, Navigation, Clock, ArrowUpRight } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Navigation,
+  Clock,
+  ArrowUpRight,
+  Instagram,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { BRAND, LOCATIONS } from "../data/site";
@@ -99,6 +106,18 @@ export const Locations = () => (
               >
                 More about the {l.label} shop <ArrowUpRight size={12} />
               </Link>
+
+              <a
+                href={l.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid={`location-ig-${l.id}`}
+                className="mt-4 flex items-center gap-2 text-xs text-slate-400 transition-colors hover:text-[#d8b46b]"
+              >
+                <Instagram size={14} className="shrink-0 text-[#c5a059]" />
+                {l.instagramHandle}
+              </a>
+
             </article>
           </Reveal>
         ))}

@@ -1,0 +1,49 @@
+{
+  "summary": "Iteration 7 performance-refactor regression pass (framer-motion m + LazyMotion, route-level code splitting for /argyle /lantana /admin/leads, axios removal, Lenis dynamic import, async Google Fonts, explicit img w/h, muted text contrast). All 26 backend pytest tests pass. Frontend perf at 390x844 on /: DCL 438ms, hero currentSrc=/hero-640.webp (25KB), total img transfer 25KB, no image over 120KB. At 1920x950: DCL 343ms, hero=/hero-1280.webp (73KB). Fonts computed: h1='Barlow Condensed', body='Plus Jakarta Sans' on /, /argyle, /lantana. Zero em (U+2014) and en (U+2013) dashes anywhere (innerText + title + meta + og + JSON-LD) on all three pages. All routes code-split correctly and render (no Suspense stick), back/forward works. Admin login wrong-pw shows readable string 'Invalid email or password', correct login shows leads-table (16 offers claimed) and logout returns to login form. Offer flyer submits, returns VAULT15-XXXXX. Framer-motion m components animate cleanly, no LazyMotion/domAnimation errors, no elements stuck at opacity 0 post-scroll. Hamburger opens, nav-manifesto smooth-scrolls (scrollY=1874). Booking hrefs correct (Argyle appointmentbooking-5117-8083, Lantana -757011). Footer Mo Studio -> https://mozeid.com/. No Emergent badge. text-slate-600 count = 0 (all upgraded to 400/500).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "perf_measurements": {
+    "home_390": {"dcl_ms": 438, "load_ms": 440, "heroCurrentSrc": "/hero-640.webp", "heroNaturalWidth": 390, "totalImgBytes": 25580, "maxImgBytes": 25580, "emDash": 0, "enDash": 0, "h1Font": "Barlow Condensed", "bodyFont": "Plus Jakarta Sans", "horizontalOverflow": false},
+    "home_1920": {"dcl_ms": 343, "load_ms": 344, "heroCurrentSrc": "/hero-1280.webp", "heroNaturalWidth": 1920, "totalImgBytes": 73086, "maxImgBytes": 73086, "emDash": 0, "enDash": 0},
+    "argyle_390": {"heroCurrentSrc": "/hero-640.webp", "h1Font": "Barlow Condensed", "bodyFont": "Plus Jakarta Sans", "title": "Barber Shop in Argyle, TX | The Vault Barber Co. · 4.9★ Fades & Beard Trims", "emDash": 0, "enDash": 0, "horizontalOverflow": false},
+    "lantana_390": {"heroCurrentSrc": "/hero-640.webp", "h1Font": "Barlow Condensed", "bodyFont": "Plus Jakarta Sans", "title": "Barber Shop near Lantana, TX | The Vault Barber Co. · Fades, Beards & Shaves", "emDash": 0, "enDash": 0, "horizontalOverflow": false}
+  },
+  "regression_checks": {
+    "code_split_routes_render": true,
+    "back_forward_nav_works": true,
+    "offer_flyer_submit_success": "VAULT15-XXXXX received",
+    "offer_flyer_error_is_string": "React did not crash; server errors surface as 'Couldn't send that. Check your details and try again.' (plain string)",
+    "admin_wrong_pw_error": "'Invalid email or password' (readable string, not [object Object])",
+    "admin_login_success": true,
+    "admin_leads_table_renders": true,
+    "admin_logout_works": true,
+    "hamburger_open_and_nav_smooth_scroll": "scrollY=1874 after nav-manifesto click",
+    "no_stuck_opacity_zero_after_scroll": true,
+    "booking_hrefs": {"hero-book-argyle":"https://thevaultbarberco.com/appointmentbooking-5117-8083","hero-book-lantana":"https://thevaultbarberco.com/appointmentbooking-5117-8083-757011"},
+    "mo_studio_href": "https://mozeid.com/",
+    "emergent_badge_present": false,
+    "text_slate_600_count": 0,
+    "text_slate_500_count": 36,
+    "text_slate_400_count": 35,
+    "console_errors": "none (only pre-existing framer-motion useScroll non-static container warning, not blocking)"
+  },
+  "backend_pytest": "26 passed in 4.85s (auth login/wrong/lockout, /auth/me, admin/offer-leads auth+unauth, offer-leads create + 422 for bad email + short name, mongo bcrypt+unique-email-index, public assets)",
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/test_reports/pytest/iteration_7.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "OfferFlyer bad-email path is guarded by native HTML5 required+type=email so the API is never hit for malformed emails; the friendly-error string is only observable when the server rejects for other reasons. Code inspection confirms setError uses a plain string, so no object-as-child crash is possible via that catch. Non-blocking.",
+    "Pre-existing framer-motion 'useScroll: container has non-static position' console warning is still present (not introduced this iteration). Consider adding position:relative on the scroll target parent to silence."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "100% of iteration-7 regression assertions"},
+  "test_credentials": "shop@thevaultbarberco.com / VaultChair2026! (validated)",
+  "seed_data_creation": "One TEST offer-lead created via UI (test_iter7_ok@example.com) and via pytest (test_iter4@example.com already existed).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 7 perf refactor fully verified. framer-motion m + LazyMotion works, code-split routes load, axios fully removed (fetch works for offer-leads and admin auth+leads), Lenis dynamic import doesn't break anchor navigation, non-blocking Google Fonts resolve correctly. Perf budget green. No open bugs.",
+  "rca of the issue": "N/A — verification-only pass, no bug reproduced."
+}

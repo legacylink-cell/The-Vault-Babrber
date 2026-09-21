@@ -11,7 +11,8 @@ export const BRAND = {
 export const SOCIALS = {
   facebook:
     "https://www.facebook.com/people/The-Vault-Barber-Company-Argyle-Texas/61577858846304/",
-  instagram: "https://www.instagram.com/thevaultbarbercoargyletx/",
+  instagramArgyle: "https://www.instagram.com/thevaultbarbercoargyletx/",
+  instagramLantana: "https://www.instagram.com/thevaultbarbercompanydfw/",
   tiktok: "https://www.tiktok.com/@thevaultbarbercoargyletx",
 };
 
@@ -25,6 +26,8 @@ export const LOCATIONS = [
     tel: "+19404072288",
     note: "Heart of Argyle · Hwy 377 · Walk-ins welcome",
     serves: "Argyle · Lantana · Justin · Denton",
+    instagram: "https://www.instagram.com/thevaultbarbercoargyletx/",
+    instagramHandle: "@thevaultbarbercoargyletx",
     booking: "https://thevaultbarberco.com/appointmentbooking-5117-8083",
     maps: "https://www.google.com/maps/search/?api=1&query=600+US-377+Argyle+TX+76226",
   },
@@ -37,6 +40,8 @@ export const LOCATIONS = [
     tel: "+16823054874",
     note: "Next door to Marty B's · 5 min from Flower Mound",
     serves: "Lantana · Bartonville · Flower Mound · Double Oak",
+    instagram: "https://www.instagram.com/thevaultbarbercompanydfw/",
+    instagramHandle: "@thevaultbarbercompanydfw",
     booking:
       "https://thevaultbarberco.com/appointmentbooking-5117-8083-757011",
     maps: "https://www.google.com/maps/search/?api=1&query=2648+FM+407+Suite+120+Bartonville+TX",

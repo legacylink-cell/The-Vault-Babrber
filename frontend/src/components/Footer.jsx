@@ -49,19 +49,50 @@ export const Footer = ({ onBook }) => (
           <div className="mt-8 flex gap-3">
             {[
               { Icon: Facebook, href: SOCIALS.facebook, id: "facebook" },
-              { Icon: Instagram, href: SOCIALS.instagram, id: "instagram" },
+              {
+                Icon: Instagram,
+                href: SOCIALS.instagramArgyle,
+                id: "instagram",
+                title: "Instagram · Argyle",
+              },
+              {
+                Icon: Instagram,
+                href: SOCIALS.instagramLantana,
+                id: "instagram-lantana",
+                title: "Instagram · Lantana",
+              },
               { Icon: TikTok, href: SOCIALS.tiktok, id: "tiktok" },
-            ].map(({ Icon, href, id }) => (
+            ].map(({ Icon, href, id, title }) => (
               <a
                 key={id}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={id}
+                aria-label={title || id}
+                title={title || id}
                 data-testid={`footer-social-${id}`}
                 className="flex h-11 w-11 items-center justify-center border border-white/12 text-slate-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c5a059] hover:text-[#d8b46b]"
               >
                 <Icon size={17} />
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-5 space-y-1.5">
+            {LOCATIONS.map((l) => (
+              <a
+                key={l.id}
+                href={l.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid={`footer-ig-handle-${l.id}`}
+                className="flex items-center gap-2 text-xs text-slate-400 transition-colors hover:text-[#d8b46b]"
+              >
+                <Instagram size={13} className="shrink-0 text-[#c5a059]" />
+                <span className="font-cond uppercase tracking-[0.12em]">
+                  {l.label}
+                </span>
+                <span className="text-slate-500">{l.instagramHandle}</span>
               </a>
             ))}
           </div>
