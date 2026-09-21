@@ -161,7 +161,7 @@ async def get_status_checks():
 @api_router.post("/auth/login")
 async def login(payload: LoginPayload, request: Request, response: Response):
     email = payload.email.lower()
-    identifier = f"{request.client.host if request.client else 'unknown'}:{email}"
+    identifier = f"email:{email}"
     await check_lockout(identifier)
 
     user = await db.users.find_one({"email": email})
