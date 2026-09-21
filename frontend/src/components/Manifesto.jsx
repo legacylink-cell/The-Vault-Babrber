@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
+import { useDesktop } from "../hooks/useDesktop";
 import { CHAPTERS, GALLERY } from "../data/site";
 
 export const Manifesto = () => {
   const ref = useRef(null);
+  const isDesktop = useDesktop();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -57,10 +59,10 @@ export const Manifesto = () => {
             ))}
           </div>
 
-          {/* 3D parallax photo slab */}
+          {/* 3D parallax photo slab, desktop only */}
           <div className="perspective relative hidden self-start lg:block">
             <m.figure
-              style={{ y, rotateY: rot }}
+              style={isDesktop ? { y, rotateY: rot } : undefined}
               className="sticky top-28 overflow-hidden border border-white/[0.08]"
             >
               <img

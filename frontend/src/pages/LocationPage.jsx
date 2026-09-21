@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { m } from "framer-motion";
+
 import {
   MapPin,
   Phone,
@@ -170,18 +170,14 @@ export default function LocationPage({ slug }) {
           <h1 className="mt-5 font-cond text-[13vw] font-extrabold uppercase leading-[0.86] tracking-[-0.02em] sm:text-[9vw] lg:text-[6.6vw]">
             {page.h1.map((line, i) => (
               <span key={line} className="block overflow-hidden">
-                <m.span
-                  className={`block ${i === 1 ? "brass-text" : "text-[#f4efe4]"}`}
-                  initial={{ y: "108%" }}
-                  animate={{ y: "0%" }}
-                  transition={{
-                    delay: 0.1 + i * 0.08,
-                    duration: 0.6,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
+                <span
+                  className={`hero-line block ${
+                    i === 1 ? "brass-text" : "text-[#f4efe4]"
+                  }`}
+                  style={{ animationDelay: `${0.08 + i * 0.08}s` }}
                 >
                   {line}
-                </m.span>
+                </span>
               </span>
             ))}
           </h1>
