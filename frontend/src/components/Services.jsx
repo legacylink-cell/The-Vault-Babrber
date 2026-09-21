@@ -12,7 +12,7 @@ export const Services = ({ onBook }) => (
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <SectionLabel testId="services-label">
-            Chapter 03 — The Menu
+            Chapter 03 · The Menu
           </SectionLabel>
           <h2 className="mt-7 font-cond text-4xl font-extrabold uppercase leading-[0.92] sm:text-5xl lg:text-6xl">
             <MaskLine>Full service.</MaskLine>

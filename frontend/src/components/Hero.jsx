@@ -28,7 +28,7 @@ export const Hero = ({ onBook }) => {
       data-testid="hero-section"
       className="perspective relative min-h-[100svh] overflow-hidden bg-[#0a0d12]"
     >
-      {/* cinematic photographic backplate — real shop interior */}
+      {/* cinematic photographic backplate · real shop interior */}
       <motion.div
         className="absolute inset-0"
         style={{ y: imgY, scale: imgScale }}
@@ -114,7 +114,7 @@ export const Hero = ({ onBook }) => {
             className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base"
           >
             An elite barbershop offering full service at a fair price. Precision
-            fades, beard sculpting and hot towel straight razor shaves — trusted
+            fades, beard sculpting and hot towel straight razor shaves, trusted
             by Texas Rangers <strong className="font-semibold text-[#e2cf9e]">Josh Jung</strong> and{" "}
             <strong className="font-semibold text-[#e2cf9e]">Kevin Pillar</strong>, and by
             every family in Argyle and Lantana. If quality matters, we're your shop.
@@ -134,7 +134,7 @@ export const Hero = ({ onBook }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`hero-book-${l.id}`}
-                  className={`sheen group flex min-h-[56px] flex-1 items-center justify-center whitespace-nowrap px-5 text-center font-cond text-[13px] font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5 sm:px-6 sm:tracking-[0.2em] ${
+                  className={`sheen group flex min-h-[58px] flex-1 items-center justify-center whitespace-nowrap px-5 text-center font-cond text-[13px] font-bold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 sm:px-6 sm:tracking-[0.2em] ${
                     l.id === "argyle"
                       ? "bg-[#c5a059] text-[#0a0d12] hover:bg-[#d8b46b] hover:shadow-[0_14px_40px_-10px_rgba(197,160,89,0.65)]"
                       : "border border-white/20 text-slate-100 hover:border-[#c5a059] hover:text-[#d8b46b]"

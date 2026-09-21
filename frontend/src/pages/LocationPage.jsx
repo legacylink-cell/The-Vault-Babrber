@@ -46,7 +46,7 @@ export default function LocationPage({ slug }) {
           "@type": "HairSalon",
           additionalType: "https://schema.org/BarberShop",
           "@id": `https://www.vault.mozeid.com/${page.slug}#shop`,
-          name: `The Vault Barber Co. — ${loc.city}`,
+          name: `The Vault Barber Co. · ${loc.city}`,
           url: `https://www.vault.mozeid.com/${page.slug}`,
           image: HERO_IMG,
           telephone: loc.tel,
@@ -178,13 +178,13 @@ export default function LocationPage({ slug }) {
             </p>
 
             <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <a
                   href={loc.booking}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`page-book-${slug}`}
-                  className="sheen flex min-h-[56px] flex-1 items-center justify-center gap-1 bg-[#c5a059] px-6 font-cond text-[13px] font-bold uppercase tracking-[0.18em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b]"
+                  className="sheen flex min-h-[58px] items-center justify-center gap-1.5 whitespace-nowrap bg-[#c5a059] px-6 font-cond text-[13px] font-bold uppercase tracking-[0.16em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b]"
                 >
                   <span className="sheen-bar" />
                   Book {loc.label} <ArrowUpRight size={13} />
@@ -192,7 +192,7 @@ export default function LocationPage({ slug }) {
                 <a
                   href={`tel:${loc.tel}`}
                   data-testid={`page-call-${slug}`}
-                  className="flex min-h-[56px] flex-1 items-center justify-center border border-white/20 px-6 font-cond text-[13px] font-bold uppercase tracking-[0.18em] text-slate-100 transition-colors hover:border-[#c5a059] hover:text-[#d8b46b]"
+                  className="flex min-h-[58px] items-center justify-center whitespace-nowrap border border-white/20 px-6 font-cond text-[13px] font-bold uppercase tracking-[0.16em] text-slate-100 transition-colors hover:border-[#c5a059] hover:text-[#d8b46b]"
                 >
                   Call now
                 </a>
@@ -355,7 +355,7 @@ export default function LocationPage({ slug }) {
                 <figure className="group relative overflow-hidden border border-white/[0.07]">
                   <img
                     src={g.url}
-                    alt={`${g.title} — ${g.tag} at The Vault Barber Co. ${loc.city}`}
+                    alt={`${g.title} · ${g.tag} at The Vault Barber Co. ${loc.city}`}
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] group-hover:scale-[1.06] group-hover:grayscale-0"
                   />

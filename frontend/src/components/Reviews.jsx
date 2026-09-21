@@ -42,7 +42,7 @@ export const Reviews = () => {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <SectionLabel testId="reviews-label">
-              Chapter 05 — The Receipts
+              Chapter 05 · The Receipts
             </SectionLabel>
             <h2 className="mt-7 font-cond text-4xl font-extrabold uppercase leading-[0.92] sm:text-5xl lg:text-6xl">
               <MaskLine>Argyle &amp; Lantana</MaskLine>

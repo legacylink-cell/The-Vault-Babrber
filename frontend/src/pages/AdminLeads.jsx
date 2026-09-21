@@ -52,7 +52,7 @@ export default function AdminLeads() {
         localStorage.removeItem(TOKEN_KEY);
         setToken(null);
         setLeads(null);
-        setError("Session expired — please sign in again.");
+        setError("Session expired. Please sign in again.");
       } else {
         setError(formatError(e.response?.data?.detail) || e.message);
       }
@@ -90,7 +90,7 @@ export default function AdminLeads() {
   };
 
   const shopName = (id) =>
-    LOCATIONS.find((l) => l.id === id)?.label || id || "—";
+    LOCATIONS.find((l) => l.id === id)?.label || id || " ";
 
   return (
     <div
@@ -160,7 +160,7 @@ export default function AdminLeads() {
               Shop sign in
             </h1>
             <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              Private area — see everyone who claimed the 15% off first visit
+              Private area. See everyone who claimed the 15% off first visit
               offer.
             </p>
 
@@ -227,7 +227,7 @@ export default function AdminLeads() {
                 <Users size={18} className="text-[#c5a059]" />
                 <div>
                   <p className="font-cond text-3xl font-extrabold leading-none text-[#c5a059]">
-                    {leads ? leads.length : "—"}
+                    {leads ? leads.length : " "}
                   </p>
                   <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-slate-500">
                     Offers claimed

@@ -57,7 +57,7 @@ export const OfferFlyer = () => {
       setClaimed(data.code);
       localStorage.setItem(KEY, "done");
     } catch {
-      setError("Couldn't send that — check your details and try again.");
+      setError("Couldn't send that. Check your details and try again.");
     } finally {
       setSending(false);
     }
@@ -73,7 +73,7 @@ export const OfferFlyer = () => {
   return (
     <div
       data-testid="offer-flyer"
-      className="fixed bottom-[86px] left-3 right-3 z-[65] flex justify-start sm:bottom-6 sm:left-auto sm:right-6 sm:justify-end lg:bottom-8 lg:right-8"
+      className="fixed bottom-[80px] left-3 z-[65] flex max-w-[calc(100vw-1.5rem)] justify-start sm:bottom-6 sm:left-auto sm:right-6 sm:justify-end lg:bottom-8 lg:right-8"
     >
       <AnimatePresence mode="wait">
         {/* ── collapsed teaser ── */}
@@ -87,7 +87,7 @@ export const OfferFlyer = () => {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 14, opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative flex items-center gap-3 overflow-hidden border border-[#c5a059]/45 bg-[#0d1219]/92 py-3 pl-3 pr-5 backdrop-blur-xl transition-colors duration-500 hover:border-[#c5a059]"
+            className="group relative flex items-center gap-2.5 overflow-hidden border border-[#c5a059]/45 bg-[#0d1219]/92 py-2 pl-2 pr-3 backdrop-blur-xl transition-colors duration-500 hover:border-[#c5a059] sm:gap-3 sm:py-3 sm:pl-3 sm:pr-5"
           >
             <motion.span
               aria-hidden
@@ -100,18 +100,22 @@ export const OfferFlyer = () => {
               transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.span
-              className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#c5a059] text-[#0a0d12]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#c5a059] text-[#0a0d12] sm:h-10 sm:w-10"
               animate={{ rotate: [0, -12, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Scissors size={17} />
+              <Scissors size={15} className="sm:hidden" />
+              <Scissors size={17} className="hidden sm:block" />
             </motion.span>
             <span className="text-left leading-none">
-              <span className="block font-cond text-xl font-extrabold uppercase tracking-tight text-[#f2ece0]">
+              <span className="block font-cond text-base font-extrabold uppercase tracking-tight text-[#f2ece0] sm:text-xl">
                 15% off
               </span>
-              <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.26em] text-[#c5a059]">
-                First visit · tap to claim
+              <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.2em] text-[#c5a059] sm:mt-1 sm:text-[9px] sm:tracking-[0.26em]">
+                <span className="sm:hidden">First visit</span>
+                <span className="hidden sm:inline">
+                  First visit · tap to claim
+                </span>
               </span>
             </span>
             <span
@@ -123,7 +127,7 @@ export const OfferFlyer = () => {
               }}
               data-testid="offer-flyer-dismiss"
               aria-label="Dismiss offer"
-              className="ml-1 flex h-6 w-6 items-center justify-center text-slate-500 transition-colors hover:text-[#d8b46b]"
+              className="ml-0.5 flex h-7 w-7 items-center justify-center text-slate-500 transition-colors hover:text-[#d8b46b] sm:ml-1 sm:h-6 sm:w-6"
             >
               <X size={13} />
             </span>
@@ -138,7 +142,7 @@ export const OfferFlyer = () => {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 20, opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="steel-panel grain relative w-full overflow-hidden backdrop-blur-xl sm:w-[380px]"
+            className="steel-panel grain relative max-h-[70svh] w-[min(360px,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain backdrop-blur-xl sm:max-h-[80svh] sm:w-[380px]"
           >
             <button
               type="button"
@@ -188,7 +192,7 @@ export const OfferFlyer = () => {
                   <span className="brass-text"> first visit</span>
                 </h3>
                 <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-                  Three fields, ten seconds. We'll text your code — no spam,
+                  Three fields, ten seconds. We'll text your code, no spam,
                   ever.
                 </p>
 

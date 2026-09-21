@@ -22,7 +22,7 @@ export const Manifesto = () => {
       <div className="grain absolute inset-0" />
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10">
         <SectionLabel testId="manifesto-label">
-          Chapter 02 — Why The Vault
+          Chapter 02 · Why The Vault
         </SectionLabel>
 
         <h2 className="mt-8 max-w-4xl font-cond text-4xl font-extrabold uppercase leading-[0.92] sm:text-5xl lg:text-6xl">
@@ -65,7 +65,7 @@ export const Manifesto = () => {
             >
               <img
                 src={GALLERY[6].url}
-                alt="The Vault Barber Co. Argyle shop — the historic old bank building on Highway 377"
+                alt="The Vault Barber Co. Argyle shop, the historic old bank building on Highway 377"
                 loading="lazy"
                 decoding="async"
                 className="aspect-[4/5] w-full object-cover"

@@ -14,7 +14,7 @@ export const Work = () => {
       className="relative bg-[#0d1219] py-24 lg:py-36"
     >
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
-        <SectionLabel testId="work-label">Chapter 04 — The Work</SectionLabel>
+        <SectionLabel testId="work-label">Chapter 04 · The Work</SectionLabel>
         <h2 className="mt-7 max-w-3xl font-cond text-4xl font-extrabold uppercase leading-[0.92] sm:text-5xl lg:text-6xl">
           <MaskLine>Real chairs.</MaskLine>
           <MaskLine delay={0.1}>
@@ -33,7 +33,7 @@ export const Work = () => {
               >
                 <img
                   src={g.url}
-                  alt={`${g.title} — ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`}
+                  alt={`${g.title} · ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`}
                   loading="lazy"
                   decoding="async"
                   className="aspect-[4/5] w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"

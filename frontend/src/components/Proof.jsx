@@ -5,7 +5,7 @@ import { BRAND, GALLERY } from "../data/site";
 const STATS = [
   { icon: Star, k: `${BRAND.rating}★`, v: `${BRAND.reviewCount}+ Google reviews` },
   { icon: Users, k: "2", v: "Shops · Argyle & Lantana" },
-  { icon: Clock3, k: "9–9", v: "Open every single day" },
+  { icon: Clock3, k: "9-9", v: "Open every single day" },
   { icon: BadgeCheck, k: "MLB", v: "Pro athlete clientele" },
 ];
 
@@ -16,7 +16,7 @@ export const Proof = () => (
     className="relative bg-[#0a0d12] py-24 lg:py-36"
   >
     <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
-      <SectionLabel testId="proof-label">Chapter 01 — The Proof</SectionLabel>
+      <SectionLabel testId="proof-label">Chapter 01 · The Proof</SectionLabel>
 
       <div className="mt-8 grid gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
@@ -34,8 +34,8 @@ export const Proof = () => (
               <strong className="font-semibold text-[#e2cf9e]">Josh Jung</strong> and{" "}
               <strong className="font-semibold text-[#e2cf9e]">Kevin Pillar</strong> sit in
               these chairs. So does{" "}
-              <strong className="font-semibold text-[#e2cf9e]">Marty B</strong> himself —
-              we're right next door in Bartonville.
+              <strong className="font-semibold text-[#e2cf9e]">Marty B</strong> himself,
+              and we're right next door to him in Bartonville.
             </p>
           </Reveal>
 
@@ -56,7 +56,7 @@ export const Proof = () => (
           </div>
         </div>
 
-        {/* clipped editorial frames — real client photos */}
+        {/* clipped editorial frames · real client photos */}
         <div className="grid grid-cols-2 gap-4">
           {[GALLERY[0], GALLERY[1]].map((g, i) => (
             <Reveal key={g.title} delay={0.12 + i * 0.12}>
@@ -66,7 +66,7 @@ export const Proof = () => (
               >
                 <img
                   src={g.url}
-                  alt={`${g.title} — ${g.tag} at The Vault Barber Co.`}
+                  alt={`${g.title} · ${g.tag} at The Vault Barber Co.`}
                   loading="lazy"
                   decoding="async"
                   className="aspect-[4/5] w-full object-cover object-center grayscale-[0.25] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
