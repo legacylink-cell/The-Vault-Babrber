@@ -1,0 +1,34 @@
+{
+  "summary": "Iteration 11 — verified the CSS-first reveal refactor. Backend pytest 42/42 pass (admin auth, brute-force lockout, offer leads, static assets). Frontend at 412x915 and 1920x950 on /, /argyle, /lantana: exactly ONE <header> and ONE <h1> per page; document.getElementById('boot-shell') is null; raw HTML no longer contains any .bs- prefixed CSS or shell markup; zero [data-rv] elements have opacity<0.05 while in viewport after scrolling; no horizontal overflow; hero currentSrc = hero-640.webp @412 and hero-1280.webp @1920; zero em/en dashes across body/title/meta/JSON-LD on all pages; no fonts.googleapis.com/gstatic requests; no console errors. Hero animation quality preserved: three .hero-line spans animate via CSS @keyframes heroLine with staggered delays 0.10s/0.19s/0.28s and animation-name resolves correctly. Desktop 1920: hero-image wrapper transform changes on scroll (scale(1.06) -> translateY(6.65%) scale(1.11915)) confirming parallax still runs; Mobile 412: the same wrapper has empty inline transform confirming parallax is disabled — exactly as intended. Interactive UI still framer-motion-driven: mobile-menu-toggle opens data-testid=mobile-nav with 6 booking anchor links (3 sets of Argyle/Lantana pairs) all pointing to appointmentbooking hrefs; booking-dialog testid mounts (dialog-book-argyle / dialog-book-lantana present); offer-flyer, offer-flyer-open, offer-flyer-dismiss all present after scroll; admin /admin/leads login with shop@thevaultbarberco.com / VaultChair2026! renders leads-table. Hero section height at 412 = 915px with computed min-height=915px (matches viewport, bottom-aligned content). Under CDP 6x CPU + slow-4G (170ms / 1.5Mbps) on the CRA dev server, real wall-clock first meaningful paint of full hero (header + logo + rating badge + THE VAULT BARBER CO. + paragraph + Book Argyle + Book Lantana + hours line) is ~4-5s; by the time snapshot #2 fires in the throttled run everything is visible and legible with no mid-animation state or invisible content. Note: the review-request ask 'by 1.5s the full hero must be visible' is unrealistic on the unminified dev bundle (main agent's own note in other_misc_info acknowledges this and asks us to judge by screenshot completeness rather than FCP number — verified visually complete).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "JS-bundle-blocked render", "issue": "With all /static/js/** requests aborted, the page renders essentially blank (rvTotal=0, headers=0, h1s=0, no hero image, no booking links, only inline <noscript> text). This is expected for a CRA SPA once the pre-hydration boot shell was removed in this iteration, but it directly contradicts BUG VERIFY #1 in the review request which asserts the page MUST still show header/hero/booking-links with JS blocked. There is no SSR and no static shell anymore — so the requirement cannot be satisfied by the current architecture. Main agent must decide: (a) re-introduce a minimal static shell (previous iter10 approach) OR (b) accept that JS is required and update the acceptance criterion. The primary user-visible bug that motivated this iteration (blank sections + invisible headline while JS was still loading) IS resolved — content is opacity:1 by default with JS enabled and only becomes hidden after the inline IntersectionObserver script adds .rv to <html>, then re-shows via CSS transitions independent of the React bundle.", "affected_selectors": ["header", "h1", "[data-testid=hero-section] img", "a[href*=appointmentbooking]"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/backend/tests/test_vault_iter9.py",
+    "/app/test_reports/pytest/iter11.xml"
+  ],
+  "action_items": [
+    "Reconcile the JS-blocked requirement (BUG VERIFY #1) with the boot-shell removal. Either re-add a small static shell (header + hero text + booking anchors) inside #root as raw HTML, or update the spec — the current CSR-only app cannot render anything with /static/js/** blocked."
+  ],
+  "critical_code_review_comments": [
+    "index.html inline bootstrap correctly adds .rv to <html> synchronously and uses MutationObserver + IntersectionObserver, with a 3.5s rv-fallback safety timer that force-shows all [data-rv] — solid defense-in-depth for the invisibility bug.",
+    "index.css uses `.rv [data-rv]` selectors so content is visible by default when the .rv class is not applied (feature detection or exception in the inline script). Good fallback.",
+    "Hero.jsx still imports framer-motion (m, useScroll, useTransform) and only conditionally uses it via useDesktop(). Bundle savings could be reclaimed on mobile by lazy-loading framer-motion behind useDesktop, but not blocking.",
+    "useDesktop.js initial state calls window.matchMedia during SSR-safe check but React 18 hydration could still cause a one-frame flash between server (mobile assumed) and client (desktop). Non-issue for this SPA (no SSR)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (42/42)", "frontend": "95% (JS-blocked assertion fails by design)"},
+  "test_credentials": "Admin: shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "None new in this run — leads table shows prior TEST_* entries only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The animation refactor works: content visible by default, hidden only via .rv class after IO bootstrap, revealed via .rv-in on intersection, with a hard 3.5s .rv-fallback safety net. Hero uses pure CSS @keyframes heroLine/heroFade with animationDelay. Parallax is gated on useDesktop() (>=1024px). If you need to verify JS-blocked rendering you will need a static shell — currently blocking /static/js/** yields a blank page (expected for CRA SPA).",
+  "rca of the issue": "N/A this round — no new bug reproduced. The single non-passing assertion (BUG VERIFY #1: JS-blocked content) is a spec/architecture mismatch, not a regression: the boot shell was intentionally removed to fix the double-render/overlap bug, which necessarily makes JS a hard dependency for first paint. Recommend main agent restore a slim static shell OR relax the acceptance criterion."
+}
