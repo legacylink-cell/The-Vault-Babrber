@@ -1,11 +1,11 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { LOCATIONS } from "../data/site";
 
 export const BookingDialog = ({ open, onClose }) => (
   <AnimatePresence>
     {open && (
-      <motion.div
+      <m.div
         data-testid="booking-dialog"
         className="fixed inset-0 z-[80] flex items-center justify-center p-4"
         initial={{ opacity: 0 }}
@@ -17,7 +17,7 @@ export const BookingDialog = ({ open, onClose }) => (
           className="absolute inset-0 bg-[#05070b]/88 backdrop-blur-md"
           onClick={onClose}
         />
-        <motion.div
+        <m.div
           initial={{ y: 40, opacity: 0, scale: 0.97 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 20, opacity: 0, scale: 0.98 }}
@@ -42,7 +42,7 @@ export const BookingDialog = ({ open, onClose }) => (
 
           <div className="mt-8 space-y-3">
             {LOCATIONS.map((l, i) => (
-              <motion.div
+              <m.div
                 key={l.id}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -76,15 +76,15 @@ export const BookingDialog = ({ open, onClose }) => (
                     Book <ArrowUpRight size={12} className="ml-1 inline" />
                   </a>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-slate-500">
             Walk-ins welcome · Open every day 9AM to 9PM
           </p>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     )}
   </AnimatePresence>
 );

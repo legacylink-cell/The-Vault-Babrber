@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import axios from "axios";
+import { m } from "framer-motion";
 import {
   Lock,
   LogOut,
@@ -42,19 +41,21 @@ export default function AdminLeads() {
   const load = useCallback(async (t) => {
     setBusy(true);
     try {
-      const { data } = await axios.get(`${API}/admin/offer-leads`, {
+      const res = await fetch(`${API}/admin/offer-leads`, {
         headers: { Authorization: `Bearer ${t}` },
       });
+      if (!res.ok) throw Object.assign(new Error("failed"), { status: res.status });
+      const data = await res.json();
       setLeads(data.leads);
       setError("");
     } catch (e) {
-      if (e.response?.status === 401) {
+      if (e.status === 401) {
         localStorage.removeItem(TOKEN_KEY);
         setToken(null);
         setLeads(null);
         setError("Session expired. Please sign in again.");
       } else {
-        setError(formatError(e.response?.data?.detail) || e.message);
+        setError(e.message || "Couldn't load leads.");
       }
     } finally {
       setBusy(false);
@@ -70,14 +71,17 @@ export default function AdminLeads() {
     setBusy(true);
     setError("");
     try {
-      const { data } = await axios.post(`${API}/auth/login`, {
-        email,
-        password,
+      const res = await fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(formatError(data.detail));
       localStorage.setItem(TOKEN_KEY, data.token);
       setToken(data.token);
     } catch (err) {
-      setError(formatError(err.response?.data?.detail) || err.message);
+      setError(err.message || "Sign in failed.");
     } finally {
       setBusy(false);
     }
@@ -145,7 +149,7 @@ export default function AdminLeads() {
 
       <main className="mx-auto max-w-[1200px] px-5 py-12 lg:px-8 lg:py-16">
         {!token ? (
-          <motion.form
+          <m.form
             onSubmit={login}
             data-testid="admin-login-form"
             initial={{ opacity: 0, y: 20 }}
@@ -172,7 +176,7 @@ export default function AdminLeads() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email"
                 data-testid="admin-email-input"
-                className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-600 focus:border-[#c5a059]"
+                className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-[#c5a059]"
               />
               <input
                 required
@@ -181,7 +185,7 @@ export default function AdminLeads() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
                 data-testid="admin-password-input"
-                className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-600 focus:border-[#c5a059]"
+                className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-[#c5a059]"
               />
             </div>
 
@@ -206,11 +210,11 @@ export default function AdminLeads() {
 
             <Link
               to="/"
-              className="mt-6 flex items-center justify-center gap-2 font-cond text-[11px] uppercase tracking-[0.2em] text-slate-600 hover:text-[#d8b46b]"
+              className="mt-6 flex items-center justify-center gap-2 font-cond text-[11px] uppercase tracking-[0.2em] text-slate-400 hover:text-[#d8b46b]"
             >
               <ArrowLeft size={12} /> Back to site
             </Link>
-          </motion.form>
+          </m.form>
         ) : (
           <>
             <div className="flex flex-wrap items-end justify-between gap-6">

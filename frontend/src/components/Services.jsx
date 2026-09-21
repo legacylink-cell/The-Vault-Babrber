@@ -52,7 +52,7 @@ export const Services = ({ onBook }) => (
                   <h3 className="font-cond text-2xl font-bold uppercase tracking-wide text-[#f0e9dc] transition-transform duration-500 group-hover:translate-x-1.5 sm:text-3xl">
                     {s.name}
                   </h3>
-                  <span className="font-cond text-[11px] uppercase tracking-[0.2em] text-slate-600">
+                  <span className="font-cond text-[11px] uppercase tracking-[0.2em] text-slate-400">
                     {s.time}
                   </span>
                   {s.addon && (
@@ -72,7 +72,7 @@ export const Services = ({ onBook }) => (
                 </span>
                 <ArrowUpRight
                   size={18}
-                  className="hidden shrink-0 text-slate-600 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#d8b46b] sm:block"
+                  className="hidden shrink-0 text-slate-400 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#d8b46b] sm:block"
                 />
               </div>
             </button>
@@ -81,7 +81,7 @@ export const Services = ({ onBook }) => (
       </div>
 
       <Reveal delay={0.1}>
-        <p className="mt-7 text-xs uppercase tracking-[0.18em] text-slate-600">
+        <p className="mt-7 text-xs uppercase tracking-[0.18em] text-slate-400">
           Every guest gets a complimentary drink on the house · Walk-ins accepted
           at both shops
         </p>

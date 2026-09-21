@@ -69,6 +69,8 @@ export const Proof = () => (
                   alt={`${g.title} · ${g.tag} at The Vault Barber Co.`}
                   loading="lazy"
                   decoding="async"
+                  width="400"
+                  height="500"
                   className="aspect-[4/5] w-full object-cover object-center grayscale-[0.25] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d12] via-transparent to-transparent opacity-85" />

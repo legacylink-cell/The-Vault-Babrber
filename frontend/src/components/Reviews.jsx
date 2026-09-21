@@ -93,7 +93,7 @@ export const Reviews = () => {
         </div>
       </Reveal>
 
-      <p className="mx-auto mt-8 max-w-[1400px] px-5 text-[11px] uppercase tracking-[0.18em] text-slate-600 lg:px-10">
+      <p className="mx-auto mt-8 max-w-[1400px] px-5 text-[11px] uppercase tracking-[0.18em] text-slate-400 lg:px-10">
         Hover to pause · Pulled from our Google profile
       </p>
     </section>

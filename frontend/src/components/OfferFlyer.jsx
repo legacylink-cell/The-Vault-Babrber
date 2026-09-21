@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, Scissors, Check, Loader2 } from "lucide-react";
-import axios from "axios";
 import { LOCATIONS } from "../data/site";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -50,10 +49,13 @@ export const OfferFlyer = () => {
     setSending(true);
     setError("");
     try {
-      const { data } = await axios.post(`${API}/offer-leads`, {
-        ...form,
-        consent: true,
+      const res = await fetch(`${API}/offer-leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, consent: true }),
       });
+      if (!res.ok) throw new Error("failed");
+      const data = await res.json();
       setClaimed(data.code);
       localStorage.setItem(KEY, "done");
     } catch {
@@ -78,7 +80,7 @@ export const OfferFlyer = () => {
       <AnimatePresence mode="wait">
         {/* ── collapsed teaser ── */}
         {!expanded && (
-          <motion.button
+          <m.button
             key="tab"
             type="button"
             onClick={() => setExpanded(true)}
@@ -89,7 +91,7 @@ export const OfferFlyer = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="group relative flex items-center gap-2.5 overflow-hidden border border-[#c5a059]/45 bg-[#0d1219]/92 py-2 pl-2 pr-3 backdrop-blur-xl transition-colors duration-500 hover:border-[#c5a059] sm:gap-3 sm:py-3 sm:pl-3 sm:pr-5"
           >
-            <motion.span
+            <m.span
               aria-hidden
               className="absolute inset-0 -z-10"
               style={{
@@ -99,14 +101,14 @@ export const OfferFlyer = () => {
               animate={{ opacity: [0.45, 1, 0.45] }}
               transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
             />
-            <motion.span
+            <m.span
               className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#c5a059] text-[#0a0d12] sm:h-10 sm:w-10"
               animate={{ rotate: [0, -12, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
             >
               <Scissors size={15} className="sm:hidden" />
               <Scissors size={17} className="hidden sm:block" />
-            </motion.span>
+            </m.span>
             <span className="text-left leading-none">
               <span className="block font-cond text-base font-extrabold uppercase tracking-tight text-[#f2ece0] sm:text-xl">
                 15% off
@@ -131,12 +133,12 @@ export const OfferFlyer = () => {
             >
               <X size={13} />
             </span>
-          </motion.button>
+          </m.button>
         )}
 
         {/* ── expanded card ── */}
         {expanded && (
-          <motion.div
+          <m.div
             key="card"
             initial={{ y: 24, opacity: 0, scale: 0.96 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -206,7 +208,7 @@ export const OfferFlyer = () => {
                     }
                     placeholder="Full name"
                     data-testid="offer-input-name"
-                    className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-600 focus:border-[#c5a059]"
+                    className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-[#c5a059]"
                   />
                   <input
                     required
@@ -215,7 +217,7 @@ export const OfferFlyer = () => {
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="Phone"
                     data-testid="offer-input-phone"
-                    className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-600 focus:border-[#c5a059]"
+                    className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-[#c5a059]"
                   />
                   <input
                     required
@@ -224,7 +226,7 @@ export const OfferFlyer = () => {
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="Email"
                     data-testid="offer-input-email"
-                    className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-600 focus:border-[#c5a059]"
+                    className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-[#c5a059]"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     {LOCATIONS.map((l) => (
@@ -263,13 +265,13 @@ export const OfferFlyer = () => {
                   {sending && <Loader2 size={15} className="animate-spin" />}
                   Claim my 15%
                 </button>
-                <p className="mt-3 text-[9px] uppercase tracking-[0.14em] text-slate-600">
+                <p className="mt-3 text-[9px] uppercase tracking-[0.14em] text-slate-400">
                   By claiming you agree to receive messages from The Vault
                   Barber Co.
                 </p>
               </form>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

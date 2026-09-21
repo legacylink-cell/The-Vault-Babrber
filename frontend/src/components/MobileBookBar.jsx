@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Phone } from "lucide-react";
 import { LOCATIONS } from "../data/site";
 
@@ -16,7 +16,7 @@ export const MobileBookBar = () => {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           data-testid="mobile-sticky-booking-bar"
           initial={{ y: 100 }}
           animate={{ y: 0 }}
@@ -51,7 +51,7 @@ export const MobileBookBar = () => {
               </a>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

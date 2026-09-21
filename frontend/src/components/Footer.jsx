@@ -99,7 +99,7 @@ export const Footer = ({ onBook }) => (
           <p className="mt-6 font-cond text-2xl font-bold uppercase text-[#efe7d8]">
             {BRAND.hours}
           </p>
-          <p className="mt-2 text-xs uppercase tracking-[0.18em] text-slate-600">
+          <p className="mt-2 text-xs uppercase tracking-[0.18em] text-slate-400">
             Walk-ins welcome · Good for kids
           </p>
 
@@ -139,12 +139,12 @@ export const Footer = ({ onBook }) => (
       <div className="hairline mt-16" />
 
       <div className="mt-8 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-slate-600">
+        <p className="text-[11px] uppercase tracking-[0.16em] text-slate-400">
           © {new Date().getFullYear()} {BRAND.name} · Argyle &amp; Lantana, Texas
         </p>
         <p
           data-testid="footer-designer-credit"
-          className="text-[11px] uppercase tracking-[0.16em] text-slate-600"
+          className="text-[11px] uppercase tracking-[0.16em] text-slate-400"
         >
           Designed by{" "}
           <a

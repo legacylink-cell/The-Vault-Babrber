@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export const Reveal = ({ children, delay = 0, y = 28, className = "" }) => (
-  <motion.div
+  <m.div
     className={className}
     initial={{ opacity: 0, y }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -9,12 +9,12 @@ export const Reveal = ({ children, delay = 0, y = 28, className = "" }) => (
     transition={{ duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
   >
     {children}
-  </motion.div>
+  </m.div>
 );
 
 export const MaskLine = ({ children, delay = 0, className = "" }) => (
   <span className="block overflow-hidden">
-    <motion.span
+    <m.span
       className={`block ${className}`}
       initial={{ y: "110%", rotate: 2 }}
       whileInView={{ y: "0%", rotate: 0 }}
@@ -22,7 +22,7 @@ export const MaskLine = ({ children, delay = 0, className = "" }) => (
       transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
-    </motion.span>
+    </m.span>
   </span>
 );
 

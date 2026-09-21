@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Menu, X, Star, Phone } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { BRAND, LOCATIONS } from "../data/site";
@@ -26,7 +26,7 @@ export const Header = ({ onBook }) => {
   }, []);
 
   return (
-    <motion.header
+    <m.header
       data-testid="main-header"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -109,7 +109,7 @@ export const Header = ({ onBook }) => {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             data-testid="mobile-nav"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -167,9 +167,9 @@ export const Header = ({ onBook }) => {
                 Call {LOCATIONS[0].phone}
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   );
 };

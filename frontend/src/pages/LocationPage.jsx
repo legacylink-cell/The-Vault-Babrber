@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   MapPin,
   Phone,
@@ -167,7 +167,7 @@ export default function LocationPage({ slug }) {
           <h1 className="mt-5 font-cond text-[13vw] font-extrabold uppercase leading-[0.86] tracking-[-0.02em] sm:text-[9vw] lg:text-[6.6vw]">
             {page.h1.map((line, i) => (
               <span key={line} className="block overflow-hidden">
-                <motion.span
+                <m.span
                   className={`block ${i === 1 ? "brass-text" : "text-[#f4efe4]"}`}
                   initial={{ y: "108%" }}
                   animate={{ y: "0%" }}
@@ -178,7 +178,7 @@ export default function LocationPage({ slug }) {
                   }}
                 >
                   {line}
-                </motion.span>
+                </m.span>
               </span>
             ))}
           </h1>
@@ -343,7 +343,7 @@ export default function LocationPage({ slug }) {
                       {s.desc}
                     </p>
                   </div>
-                  <p className="mt-5 font-cond text-[10px] uppercase tracking-[0.22em] text-slate-600">
+                  <p className="mt-5 font-cond text-[10px] uppercase tracking-[0.22em] text-slate-400">
                     {s.time}
                     {s.addon ? ` · ${s.addon}` : ""}
                   </p>
@@ -368,6 +368,9 @@ export default function LocationPage({ slug }) {
                     src={g.url}
                     alt={`${g.title} · ${g.tag} at The Vault Barber Co. ${loc.city}`}
                     loading="lazy"
+                    decoding="async"
+                    width="400"
+                    height="500"
                     className="aspect-[4/5] w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] group-hover:scale-[1.06] group-hover:grayscale-0"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0d12] via-[#0a0d12]/70 to-transparent p-3 pt-10">

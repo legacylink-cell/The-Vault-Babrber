@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { GALLERY } from "../data/site";
@@ -36,6 +36,8 @@ export const Work = () => {
                   alt={`${g.title} · ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`}
                   loading="lazy"
                   decoding="async"
+                  width="400"
+                  height="500"
                   className="aspect-[4/5] w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-[#0a0d12]/30 transition-opacity duration-700 group-hover:opacity-0" />
@@ -54,7 +56,7 @@ export const Work = () => {
 
       <AnimatePresence>
         {active && (
-          <motion.div
+          <m.div
             data-testid="gallery-lightbox"
             className="fixed inset-0 z-[90] flex items-center justify-center p-4"
             initial={{ opacity: 0 }}
@@ -63,7 +65,7 @@ export const Work = () => {
             onClick={() => setActive(null)}
           >
             <div className="absolute inset-0 bg-[#05070b]/94 backdrop-blur-sm" />
-            <motion.img
+            <m.img
               src={active.url}
               alt={active.title}
               initial={{ scale: 0.94, opacity: 0 }}
@@ -80,7 +82,7 @@ export const Work = () => {
             >
               <X size={18} />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

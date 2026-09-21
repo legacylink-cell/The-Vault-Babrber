@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { m, useScroll, useTransform, useSpring } from "framer-motion";
 import { Star, ArrowDown, Clock } from "lucide-react";
 import { BRAND, HERO_IMG, HERO_SRCSET_JPG, HERO_SRCSET_WEBP, LOCATIONS } from "../data/site";
 
@@ -29,7 +29,7 @@ export const Hero = ({ onBook }) => {
       className="perspective relative min-h-[100svh] overflow-hidden bg-[#0a0d12]"
     >
       {/* cinematic photographic backplate · real shop interior */}
-      <motion.div
+      <m.div
         className="absolute inset-0"
         style={{ y: imgY, scale: imgScale }}
       >
@@ -51,7 +51,7 @@ export const Hero = ({ onBook }) => {
             decoding="async"
           />
         </picture>
-      </motion.div>
+      </m.div>
 
       <div className="absolute inset-0 bg-[#0a0d12]/72" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d12] via-[#0a0d12]/35 to-[#0a0d12]/85" />
@@ -59,7 +59,7 @@ export const Hero = ({ onBook }) => {
       <div className="grain absolute inset-0" />
 
       {/* brass light bloom */}
-      <motion.div
+      <m.div
         aria-hidden
         className="absolute -right-32 top-1/4 h-[520px] w-[520px] rounded-full blur-[130px]"
         style={{ background: "radial-gradient(circle, rgba(197,160,89,0.22), transparent 70%)" }}
@@ -67,12 +67,12 @@ export const Hero = ({ onBook }) => {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <motion.div
+      <m.div
         style={{ opacity: fade }}
         className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-16 pt-32 lg:px-10 lg:pb-24"
       >
         {/* eyebrow */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.8 }}
@@ -85,16 +85,16 @@ export const Hero = ({ onBook }) => {
             </span>
           </span>
           <span className="label">Argyle &amp; Lantana, Texas</span>
-        </motion.div>
+        </m.div>
 
         {/* signature masked line-by-line reveal */}
-        <motion.h1
+        <m.h1
           style={{ y: titleY, rotateX: titleRotate }}
           className="origin-bottom font-cond text-[17vw] font-extrabold uppercase leading-[0.82] tracking-[-0.03em] sm:text-[14vw] lg:text-[11.5vw]"
         >
           {LINES.map((line, i) => (
             <span key={line} className="block overflow-hidden">
-              <motion.span
+              <m.span
                 className={`block ${i === 2 ? "brass-text" : "text-[#f4efe4]"}`}
                 initial={{ y: "108%", skewY: 5 }}
                 animate={{ y: "0%", skewY: 0 }}
@@ -105,12 +105,12 @@ export const Hero = ({ onBook }) => {
                 }}
               >
                 {line}
-              </motion.span>
+              </m.span>
             </span>
           ))}
-        </motion.h1>
+        </m.h1>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.35, duration: 1 }}
@@ -118,7 +118,7 @@ export const Hero = ({ onBook }) => {
         />
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.45, duration: 0.9 }}
@@ -129,9 +129,9 @@ export const Hero = ({ onBook }) => {
             by Texas Rangers <strong className="font-semibold text-[#e2cf9e]">Josh Jung</strong> and{" "}
             <strong className="font-semibold text-[#e2cf9e]">Kevin Pillar</strong>, and by
             every family in Argyle and Lantana. If quality matters, we're your shop.
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.6, duration: 0.9 }}
@@ -168,10 +168,10 @@ export const Hero = ({ onBook }) => {
             >
               Not sure which shop? Compare both
             </button>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.a
+        <m.a
           href="#proof"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -179,15 +179,15 @@ export const Hero = ({ onBook }) => {
           data-testid="hero-scroll-cue"
           className="mt-14 hidden items-center gap-3 font-cond text-[11px] uppercase tracking-[0.3em] text-slate-500 hover:text-[#d8b46b] lg:flex"
         >
-          <motion.span
+          <m.span
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
             <ArrowDown size={14} />
-          </motion.span>
+          </m.span>
           Scroll
-        </motion.a>
-      </motion.div>
+        </m.a>
+      </m.div>
     </section>
   );
 };

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { CHAPTERS, GALLERY } from "../data/site";
 
@@ -59,7 +59,7 @@ export const Manifesto = () => {
 
           {/* 3D parallax photo slab */}
           <div className="perspective relative hidden self-start lg:block">
-            <motion.figure
+            <m.figure
               style={{ y, rotateY: rot }}
               className="sticky top-28 overflow-hidden border border-white/[0.08]"
             >
@@ -68,6 +68,8 @@ export const Manifesto = () => {
                 alt="The Vault Barber Co. Argyle shop, the historic old bank building on Highway 377"
                 loading="lazy"
                 decoding="async"
+                width="400"
+                height="500"
                 className="aspect-[4/5] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d12]/90 via-transparent to-transparent" />
@@ -80,7 +82,7 @@ export const Manifesto = () => {
                   Complimentary drink on the house, every visit.
                 </p>
               </figcaption>
-            </motion.figure>
+            </m.figure>
           </div>
         </div>
       </div>
