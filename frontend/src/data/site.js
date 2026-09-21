@@ -1,6 +1,9 @@
 export const BRAND = {
   name: "The Vault Barber Co.",
-  logo: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
+  logo: "/logo-112.webp",
+  logo2x: "/logo-224.webp",
+  logoOg:
+    "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
   rating: "4.9",
   reviewCount: "403",
   hours: "Every day · 9AM · 9PM",

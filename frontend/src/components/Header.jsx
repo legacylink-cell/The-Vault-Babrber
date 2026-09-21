@@ -45,9 +45,13 @@ export const Header = ({ onBook }) => {
         >
           <img
             src={BRAND.logo}
+            srcSet={`${BRAND.logo} 112w, ${BRAND.logo2x} 224w`}
+            sizes="56px"
             alt="The Vault Barber Co. logo"
             width="56"
             height="56"
+            fetchPriority="high"
+            decoding="async"
             className="h-11 w-11 object-contain lg:h-14 lg:w-14"
           />
           <span className="font-display text-[11px] leading-none tracking-[0.2em] text-[#e9e2d3] sm:text-[13px] sm:tracking-[0.22em]">

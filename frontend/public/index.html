@@ -41,28 +41,18 @@
             content="Argyle & Lantana's top-rated men's barber shop. 4.9★ · 403+ Google reviews. Book online."
         />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://images.leadconnectorhq.com" crossorigin />
         <link rel="preload" as="image" href="%PUBLIC_URL%/hero-640.webp" type="image/webp" media="(max-width: 700px)" fetchpriority="high" />
         <link rel="preload" as="image" href="%PUBLIC_URL%/hero-1280.webp" type="image/webp" media="(min-width: 701px)" fetchpriority="high" />
-        <link
-            rel="preload"
-            as="style"
-            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-        />
-        <link
-            rel="stylesheet"
-            media="print"
-            onload="this.media='all'"
-            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-        />
-        <noscript>
-            <link
-                rel="stylesheet"
-                href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-            />
-        </noscript>
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="%PUBLIC_URL%/fonts/barlowcondensed-800.woff2" />
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="%PUBLIC_URL%/fonts/plusjakartasans-400.woff2" />
+        <link rel="preload" as="image" href="%PUBLIC_URL%/logo-112.webp" type="image/webp" fetchpriority="high" />
+        <style>
+            @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600 700;font-display:swap;src:url(/fonts/barlowcondensed-700.woff2) format('woff2')}
+            @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800 900;font-display:swap;src:url(/fonts/barlowcondensed-800.woff2) format('woff2')}
+            @font-face{font-family:'Cinzel';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/cinzel-400.woff2) format('woff2')}
+            @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/plusjakartasans-400.woff2) format('woff2')}
+        </style>
 
         <script type="application/ld+json">
             {
