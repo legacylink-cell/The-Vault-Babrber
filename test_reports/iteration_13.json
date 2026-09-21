@@ -1,0 +1,30 @@
+{
+  "summary": "Iteration 13 review. Backend pytest 42/42 pass (auth 200/401/429, /auth/me 200/401, /admin/offer-leads 200/401, /offer-leads 200 with VAULT15-XXXXX code + 422 on invalid email, mongo bcrypt+email-unique-index, public assets). Frontend regression on /, /argyle, /lantana at 412x915 and 1920x950: rvClass on <html> = true, .rv-fallback CSS rule present in stylesheet, [data-rv] totals 53/34/34 with 0 hidden (opacity<0.05) in viewport after full scroll — no invisible content regression. Hero layout at 412 on / : h1 top 337, font 70.04px (matches expected ~337/~70), h1 bottom-aligned, hero section computed height 915 >= viewport 915, no overlap with fixed header (header bottom 65 << h1 top 337). Same pattern on /argyle and /lantana (h1 top 259, hero height 788/765 vs vp 915 — hero uses min-h-screen and equals viewport on / while location pages use a slightly shorter hero which still contains h1 without header overlap). Hero img currentSrc = hero-640.webp at 412 and hero-1280.webp at 1920 on all 3 pages. Animation quality: hero h1 has 3 <span class='hero-line'> children with animation-name=heroLine and staggered animation-delay 0.1s/0.19s/0.28s (staggered mask reveal preserved). Desktop-only parallax: on /@412px the hero image wrapper has NO transform applied (confirmed useDesktop() gating). Interactive: mobile-menu-toggle opens mobile-nav containing exactly the two booking anchors https://thevaultbarberco.com/appointmentbooking-5117-8083 and .../appointmentbooking-5117-8083-757011; header-book-button opens the 'Reserve your chair' role=dialog with Argyle+Lantana BOOK buttons and closes via close button; offer-flyer appears after >500px scroll at 162x52 (compact pill under 200x60); booking anchors present on scrolled mobile view (sticky bar). Regression: 0 em-dash (U+2014) and 0 en-dash (U+2013) in body innerText on all 3 pages at both viewports, no horizontal overflow, no console errors. Admin /admin/leads (iteration 12's open item): WRONG password now displays readable string 'Invalid email or password' in [data-testid=admin-login-error] (NOT '[object Object]'), form does not proceed. Correct login (shop@thevaultbarberco.com / VaultChair2026!) renders [data-testid=leads-table] with NAME/PHONE/EMAIL/SHOP/CODE/CLAIMED columns and 38 lead rows, vault_admin_token set in localStorage. [data-testid=admin-logout] returns to login form and clears vault_admin_token from localStorage. Shell (PRIMARY carryover) intentionally NOT re-tested per iteration-13 request — dev server strips it, main agent verified against production build.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/backend/tests/test_vault_iter9.py",
+    "/app/test_reports/pytest/iter13.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Content-visibility regression (the core user bug) is fully resolved — CSS-first reveals via .rv [data-rv] work with 0 hidden elements in viewport after scroll on all 3 pages at both viewports; .rv-fallback safety rule and IntersectionObserver bootstrap both active.",
+    "Hero layout regression (button-overlap-with-header screenshot) is fully resolved at 412px — hero height equals viewport (min-h-screen with svh upgrade), h1 bottom-aligned at top 337, header bottom 65, ample separation, hero image wrapper has no transform on mobile (parallax correctly gated to desktop).",
+    "Hero animation refactor preserved motion quality — heroLine @keyframes with three staggered delays (0.1/0.19/0.28s) still runs; scroll reveals animate in as user scrolls (Reveal.jsx data-rv → .rv-in transition).",
+    "Admin login error handling fix confirmed — formatError() in AdminLeads.jsx yields a readable string, resolving iteration-12's [object Object] risk."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (42/42)", "frontend": "100% on primary objectives (content visibility, hero layout, admin error message, interactive UI, regression sweep)"},
+  "test_credentials": "Admin: shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "TEST_ prefixed offer-leads created by pytest suite (test_iter4@example.com, test_offer@example.com, test_argyle@example.com).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Shell (.sh-* + '@supports(min-height:100svh)') still cannot be black-box tested on the preview URL (CRA dev server strips #root children and inline .sh-* CSS) — the main agent has verified it against /app/frontend/build directly. Skip shell testing on preview. All React-app functionality (content reveals, hero layout, animations, dialogs, offer flyer, admin auth) is fully verified on the preview URL.",
+  "rca of the issue": "N/A — all iteration-13 primary objectives pass. Iteration 12's only open item (admin wrong-password error string capture) is now closed: [data-testid=admin-login-error] displays 'Invalid email or password' — a readable non-empty string, not [object Object]."
+}
