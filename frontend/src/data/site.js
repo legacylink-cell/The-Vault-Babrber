@@ -6,7 +6,7 @@ export const BRAND = {
     "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/68653d15f30b955e737c950f.png",
   rating: "4.9",
   reviewCount: "403",
-  hours: "Every day · 9AM · 9PM",
+  hours: "Every day · 8AM · 7PM",
   email: "Sebastianandbane@icloud.com",
   textLine: "(214) 898-2102",
 };
@@ -198,6 +198,34 @@ export const REVIEWS = [
   },
 ];
 
+export const CELEBS = [
+  {
+    name: "Josh Jung",
+    credit: "Texas Rangers",
+    role: "Third baseman",
+  },
+  {
+    name: "Kevin Pillar",
+    credit: "Texas Rangers",
+    role: "Outfielder",
+  },
+  {
+    name: "Cody Allen",
+    credit: "Former Cleveland Indians",
+    role: "Closing pitcher",
+  },
+  {
+    name: "Brandon Workman",
+    credit: "Former Boston Red Sox",
+    role: "Pitcher",
+  },
+  {
+    name: "Marty B",
+    credit: "Marty B's, Bartonville",
+    role: "North Texas legend",
+  },
+];
+
 export const MARQUEE_WORDS = [
   "Precision Fades",
   "Beard Sculpting",
@@ -216,7 +244,7 @@ export const LOCATION_PAGES = {
     seoTitle:
       "Barber Shop in Argyle, TX | The Vault Barber Co. · 4.9★ Fades & Beard Trims",
     seoDescription:
-      "The highest-rated barber shop in Argyle, TX. Precision fades, beard sculpting, hot towel shaves and kids cuts at 600 US-377 · 4.9★ from 403+ reviews. Walk-ins welcome, open every day 9AM-9PM. Book online.",
+      "The highest-rated barber shop in Argyle, TX. Precision fades, beard sculpting, hot towel shaves and kids cuts at 600 US-377 · 4.9★ from 403+ reviews. Walk-ins welcome, open every day 8AM-7PM. Book online.",
     intro:
       "We cut hair out of the old bank building on Highway 377 · the one everybody in Argyle knows. Inside it's dark wood, leather chairs and barbers who have been fading heads in Denton County for years. Ten minutes from Lantana, Justin and north Flower Mound, with a complimentary drink waiting on you.",
     landmarks: [
@@ -287,7 +315,7 @@ export const LOCATION_PAGES = {
       },
       {
         q: "Can I walk in near Lantana?",
-        a: "Yes, walk-ins are welcome every day from 9AM to 9PM. Booking online is still the safest way to lock in a specific barber.",
+        a: "Yes, walk-ins are welcome every day from 8AM to 7PM. Booking online is still the safest way to lock in a specific barber.",
       },
       {
         q: "What does a cut and beard cost?",

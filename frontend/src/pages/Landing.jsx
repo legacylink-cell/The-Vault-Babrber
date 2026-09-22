@@ -23,7 +23,7 @@ export default function Landing() {
     title:
       "The Vault Barber Co | #1 Barber Shop in Argyle & Lantana, TX",
     description:
-      "Argyle & Lantana's top-rated men's barber shop · 4.9★ from 403+ Google reviews. Precision skin fades, beard sculpting, hot towel straight razor shaves & kids cuts. Open every day 9AM-9PM.",
+      "Argyle & Lantana's top-rated men's barber shop · 4.9★ from 403+ Google reviews. Precision skin fades, beard sculpting, hot towel straight razor shaves & kids cuts. Open every day 8AM-7PM.",
     canonical: "https://www.vault.mozeid.com/",
   });
 

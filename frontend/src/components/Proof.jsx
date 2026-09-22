@@ -1,11 +1,11 @@
 import { Star, BadgeCheck, Users, Clock3 } from "lucide-react";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
-import { BRAND, GALLERY } from "../data/site";
+import { BRAND, CELEBS, GALLERY } from "../data/site";
 
 const STATS = [
   { icon: Star, k: `${BRAND.rating}★`, v: `${BRAND.reviewCount}+ Google reviews` },
   { icon: Users, k: "2", v: "Shops · Argyle & Lantana" },
-  { icon: Clock3, k: "9-9", v: "Open every single day" },
+  { icon: Clock3, k: "8-7", v: "Open every single day" },
   { icon: BadgeCheck, k: "MLB", v: "Pro athlete clientele" },
 ];
 
@@ -30,14 +30,35 @@ export const Proof = () => (
             <p className="mt-7 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
               Some of our barbers have earned "celebrity barber" status cutting
               local celebrities, professional athletes and some of the biggest
-              names in North Texas. Texas Rangers{" "}
-              <strong className="font-semibold text-[#e2cf9e]">Josh Jung</strong> and{" "}
-              <strong className="font-semibold text-[#e2cf9e]">Kevin Pillar</strong> sit in
-              these chairs. So does{" "}
-              <strong className="font-semibold text-[#e2cf9e]">Marty B</strong> himself,
-              and we're right next door to him in Bartonville.
+              names in North Texas. Major leaguers sit in these chairs, and so
+              does{" "}
+              <strong className="font-semibold text-[#e2cf9e]">Marty B</strong>{" "}
+              himself, who we're right next door to in Bartonville.
             </p>
           </Reveal>
+
+          <div className="mt-10" data-testid="celebrity-roster">
+            {CELEBS.map((c, i) => (
+              <Reveal key={c.name} delay={0.04 * i}>
+                <div
+                  data-testid={`celeb-${c.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="group flex items-baseline justify-between gap-4 border-b border-white/[0.08] py-4 transition-colors duration-500 hover:border-[#c5a059]/45"
+                >
+                  <p className="font-cond text-xl font-bold uppercase tracking-wide text-[#f2ece0] transition-colors duration-500 group-hover:text-[#e2cf9e] sm:text-2xl">
+                    {c.name}
+                  </p>
+                  <p className="shrink-0 text-right">
+                    <span className="block font-cond text-[11px] uppercase tracking-[0.18em] text-[#c5a059]">
+                      {c.credit}
+                    </span>
+                    <span className="mt-0.5 block text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                      {c.role}
+                    </span>
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
           <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             {STATS.map((s, i) => (

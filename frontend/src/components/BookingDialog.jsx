@@ -81,7 +81,7 @@ export const BookingDialog = ({ open, onClose }) => (
           </div>
 
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-slate-500">
-            Walk-ins welcome · Open every day 9AM to 9PM
+            Walk-ins welcome · Open every day 8AM to 7PM
           </p>
         </m.div>
       </m.div>

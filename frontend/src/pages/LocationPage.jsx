@@ -74,8 +74,8 @@ export default function LocationPage({ slug }) {
                 "Saturday",
                 "Sunday",
               ],
-              opens: "09:00",
-              closes: "21:00",
+              opens: "08:00",
+              closes: "19:00",
             },
           ],
           aggregateRating: {
