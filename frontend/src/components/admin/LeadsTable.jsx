@@ -1,7 +1,18 @@
-import { Phone, Mail, Users } from "lucide-react";
+import { useState } from "react";
+import { Phone, Mail, Users, Trash2, Loader2 } from "lucide-react";
 import { LOCATIONS } from "@/data/site";
 
-export const LeadsTable = ({ leads }) => {
+export const LeadsTable = ({ leads, onDelete }) => {
+  const [confirming, setConfirming] = useState(null);
+  const [removing, setRemoving] = useState(null);
+
+  const remove = async (id) => {
+    setRemoving(id);
+    await onDelete(id);
+    setRemoving(null);
+    setConfirming(null);
+  };
+
   const shopName = (id) =>
     LOCATIONS.find((l) => l.id === id)?.label || id || "  ";
 
@@ -81,7 +92,7 @@ export const LeadsTable = ({ leads }) => {
           <table className="w-full min-w-[720px] text-left">
             <thead>
               <tr className="border-b border-white/[0.09]">
-                {["Name", "Phone", "Email", "Shop", "Code", "Claimed"].map(
+                {["Name", "Phone", "Email", "Shop", "Code", "Claimed", ""].map(
                   (h) => (
                     <th
                       key={h}
@@ -134,6 +145,42 @@ export const LeadsTable = ({ leads }) => {
                       hour: "numeric",
                       minute: "2-digit",
                     })}
+                  </td>
+                  <td className="px-5 py-4 text-right">
+                    {confirming === l.id ? (
+                      <span className="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => remove(l.id)}
+                          disabled={removing === l.id}
+                          data-testid={`lead-delete-confirm-${i}`}
+                          className="flex min-h-[34px] items-center gap-1.5 bg-red-500/90 px-3 font-cond text-[10px] font-bold uppercase tracking-[0.14em] text-[#0a0d12] transition-colors hover:bg-red-400 disabled:opacity-60"
+                        >
+                          {removing === l.id && (
+                            <Loader2 size={12} className="animate-spin" />
+                          )}
+                          Delete
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirming(null)}
+                          data-testid={`lead-delete-cancel-${i}`}
+                          className="min-h-[34px] border border-white/12 px-3 font-cond text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 transition-colors hover:text-slate-200"
+                        >
+                          Cancel
+                        </button>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirming(l.id)}
+                        aria-label={`Delete lead ${l.full_name}`}
+                        data-testid={`lead-delete-${i}`}
+                        className="flex h-9 w-9 items-center justify-center border border-white/10 text-slate-500 transition-colors hover:border-red-400/60 hover:text-red-400"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

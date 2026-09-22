@@ -92,6 +92,19 @@ export default function AdminPortal({ tab = "dashboard" }) {
     }
   };
 
+  const removeLead = async (id) => {
+    const res = await fetch(`${API}/admin/offer-leads/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      setError("Couldn't delete that lead. Try refreshing.");
+      return;
+    }
+    setLeads((prev) => prev.filter((l) => l.id !== id));
+    setError("");
+  };
+
   const logout = () => {
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
@@ -258,7 +271,9 @@ export default function AdminPortal({ tab = "dashboard" }) {
             {view === "dashboard" && stats && (
               <Dashboard data={stats} days={days} onDays={setDays} />
             )}
-            {view === "leads" && leads && <LeadsTable leads={leads} />}
+            {view === "leads" && leads && (
+              <LeadsTable leads={leads} onDelete={removeLead} />
+            )}
           </>
         )}
       </main>

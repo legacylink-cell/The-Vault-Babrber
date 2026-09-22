@@ -418,6 +418,14 @@ async def admin_offer_leads(user: dict = Depends(get_current_user)):
     return {"count": len(leads), "leads": leads}
 
 
+@api_router.delete("/admin/offer-leads/{lead_id}")
+async def delete_offer_lead(lead_id: str, user: dict = Depends(get_current_user)):
+    result = await db.offer_leads.delete_one({"id": lead_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Lead not found.")
+    return {"deleted": lead_id}
+
+
 app.include_router(api_router)
 
 app.add_middleware(

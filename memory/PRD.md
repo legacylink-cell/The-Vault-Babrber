@@ -37,6 +37,7 @@ Cinematic, award-worthy site for a men's barber shop in Argyle and Lantana, Texa
 - 2026-06: Dual Instagram handles, hours moved to 8AM-7PM, five-name celebrity roster
 - 2026-06: First-party analytics + Shop Portal (Dashboard + Leads tabs, CSV export)
 - 2026-06: Legal pages (`/terms`, `/privacy`, `/cookies`) + global ScrollToTop so every route opens at the top
+- 2026-06: Lead delete in the Shop Portal — `DELETE /api/admin/offer-leads/{id}` (admin JWT required, 404 if gone) with a two-tap trash/confirm control per row, so PROD test leads can be cleared from the inbox
 - 2026-06: Cody Allen photo added; old bank storefront restored (strong Argyle local-SEO asset) as the Chapter 02 parallax photo and as gallery card 9. Gallery grid is now 3-up on desktop (perfect 3x3); on mobile the odd last card spans full width at 16/11. Old bank served locally as `/old-bank-400.webp` + `/old-bank-800.webp` with srcset
 
 ## Analytics rules (client requirement: nothing internal or test may be reported)
