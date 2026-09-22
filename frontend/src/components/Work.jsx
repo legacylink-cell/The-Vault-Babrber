@@ -22,9 +22,15 @@ export const Work = () => {
           </MaskLine>
         </h2>
 
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {GALLERY.map((g, i) => (
-            <Reveal key={g.url} delay={Math.min(i * 0.055, 0.35)}>
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {GALLERY.map((g, i) => {
+            const wide = GALLERY.length % 2 === 1 && i === GALLERY.length - 1;
+            return (
+            <Reveal
+              key={g.url}
+              delay={Math.min(i * 0.055, 0.35)}
+              className={wide ? "col-span-2 lg:col-span-1" : ""}
+            >
               <button
                 type="button"
                 onClick={() => setActive(g)}
@@ -33,12 +39,19 @@ export const Work = () => {
               >
                 <img
                   src={g.url}
-                  alt={`${g.title} · ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`}
+                  srcSet={g.srcSet}
+                  sizes="(min-width: 1024px) 440px, 50vw"
+                  alt={
+                    g.alt ||
+                    `${g.title} · ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`
+                  }
                   loading="lazy"
                   decoding="async"
                   width="400"
                   height="500"
-                  className="aspect-[4/5] w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0"
+                  className={`w-full object-cover object-center grayscale-[0.35] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:grayscale-0 ${
+                    wide ? "aspect-[16/11] lg:aspect-[4/5]" : "aspect-[4/5]"
+                  }`}
                 />
                 <div className="absolute inset-0 bg-[#0a0d12]/30 transition-opacity duration-700 group-hover:opacity-0" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0d12] via-[#0a0d12]/70 to-transparent p-3 pt-10 sm:p-4">
@@ -50,7 +63,8 @@ export const Work = () => {
                 <span className="pointer-events-none absolute inset-0 border border-[#c5a059]/0 transition-colors duration-500 group-hover:border-[#c5a059]/55" />
               </button>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
 

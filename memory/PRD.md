@@ -36,6 +36,8 @@ Cinematic, award-worthy site for a men's barber shop in Argyle and Lantana, Texa
 - 2026-06: Performance overhaul (see model above) after the client reported slow mobile loads
 - 2026-06: Dual Instagram handles, hours moved to 8AM-7PM, five-name celebrity roster
 - 2026-06: First-party analytics + Shop Portal (Dashboard + Leads tabs, CSV export)
+- 2026-06: Legal pages (`/terms`, `/privacy`, `/cookies`) + global ScrollToTop so every route opens at the top
+- 2026-06: Cody Allen photo added; old bank storefront restored (strong Argyle local-SEO asset) as the Chapter 02 parallax photo and as gallery card 9. Gallery grid is now 3-up on desktop (perfect 3x3); on mobile the odd last card spans full width at 16/11. Old bank served locally as `/old-bank-400.webp` + `/old-bank-800.webp` with srcset
 
 ## Analytics rules (client requirement: nothing internal or test may be reported)
 Excluded from all stats: bot/automation/headless user agents, empty user agents, `localhost`/`127.0.0.1`, any `*.emergentagent.com` preview host, `/admin*` paths, visitors holding an admin token, and anyone who has visited with `?nt=1`. `python /app/backend/purge_test_data.py` wipes QA leads and every collected event.

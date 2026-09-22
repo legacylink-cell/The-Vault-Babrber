@@ -155,6 +155,13 @@ export const GALLERY = [
     title: "Grey blend & beard shape",
     tag: "In the chair",
   },
+  {
+    url: "/old-bank-800.webp",
+    srcSet: "/old-bank-400.webp 400w, /old-bank-800.webp 800w",
+    title: "The old bank on 377",
+    tag: "Argyle shop",
+    alt: "The historic old bank building on US-377, Argyle TX · home of The Vault Barber Co.",
+  },
 ];
 
 export const SERVICE_OFFERS = SERVICES.map((s) => {
