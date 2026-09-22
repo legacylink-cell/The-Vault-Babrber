@@ -1,6 +1,6 @@
 import { Star, BadgeCheck, Users, Clock3 } from "lucide-react";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
-import { BRAND, CELEBS, GALLERY } from "../data/site";
+import { BRAND, CELEBS, byTitle } from "../data/site";
 
 const STATS = [
   { icon: Star, k: `${BRAND.rating}★`, v: `${BRAND.reviewCount}+ Google reviews` },
@@ -79,7 +79,7 @@ export const Proof = () => (
 
         {/* clipped editorial frames · real client photos */}
         <div className="grid grid-cols-2 gap-4">
-          {[GALLERY[0], GALLERY[1]].map((g, i) => (
+          {[byTitle("Marty B"), byTitle("Josh Jung")].map((g, i) => (
             <Reveal key={g.title} delay={0.12 + i * 0.12}>
               <figure
                 className="group relative overflow-hidden border border-white/[0.08]"

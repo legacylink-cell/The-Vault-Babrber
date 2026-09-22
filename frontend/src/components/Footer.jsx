@@ -169,7 +169,34 @@ export const Footer = ({ onBook }) => (
 
       <div className="hairline mt-16" />
 
-      <div className="mt-8 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <nav
+        data-testid="footer-legal-nav"
+        className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
+      >
+        {[
+          { to: "/terms", label: "Terms of Use", id: "terms" },
+          { to: "/privacy", label: "Privacy Policy", id: "privacy" },
+          { to: "/cookies", label: "Cookie Policy", id: "cookies" },
+        ].map((l) => (
+          <Link
+            key={l.id}
+            to={l.to}
+            data-testid={`footer-legal-${l.id}`}
+            className="font-cond text-[11px] uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-[#d8b46b]"
+          >
+            {l.label}
+          </Link>
+        ))}
+        <a
+          href="/sitemap.xml"
+          data-testid="footer-sitemap-link"
+          className="font-cond text-[11px] uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-[#d8b46b]"
+        >
+          Sitemap
+        </a>
+      </nav>
+
+      <div className="mt-6 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
         <p className="text-[11px] uppercase tracking-[0.16em] text-slate-400">
           © {new Date().getFullYear()} {BRAND.name} · Argyle &amp; Lantana, Texas
         </p>

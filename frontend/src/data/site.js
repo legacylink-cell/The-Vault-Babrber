@@ -31,6 +31,11 @@ export const LOCATIONS = [
     serves: "Argyle · Lantana · Justin · Denton",
     instagram: "https://www.instagram.com/thevaultbarbercoargyletx/",
     instagramHandle: "@thevaultbarbercoargyletx",
+    street: "600 US-377",
+    locality: "Argyle",
+    postalCode: "76226",
+    lat: 33.1212,
+    lng: -97.1836,
     booking: "https://thevaultbarberco.com/appointmentbooking-5117-8083",
     maps: "https://www.google.com/maps/search/?api=1&query=600+US-377+Argyle+TX+76226",
   },
@@ -45,6 +50,11 @@ export const LOCATIONS = [
     serves: "Lantana · Bartonville · Flower Mound · Double Oak",
     instagram: "https://www.instagram.com/thevaultbarbercompanydfw/",
     instagramHandle: "@thevaultbarbercompanydfw",
+    street: "2648 FM 407, Suite 120",
+    locality: "Bartonville",
+    postalCode: "76226",
+    lat: 33.0737,
+    lng: -97.135,
     booking:
       "https://thevaultbarberco.com/appointmentbooking-5117-8083-757011",
     maps: "https://www.google.com/maps/search/?api=1&query=2648+FM+407+Suite+120+Bartonville+TX",
@@ -146,6 +156,17 @@ export const GALLERY = [
     tag: "In the chair",
   },
 ];
+
+export const SERVICE_OFFERS = SERVICES.map((s) => ({
+  "@type": "Offer",
+  itemOffered: { "@type": "Service", name: s.name },
+  priceCurrency: "USD",
+  ...(s.price.startsWith("$") && /^\$\d+/.test(s.price)
+    ? { price: s.price.replace(/[^0-9]/g, "") }
+    : {}),
+}));
+
+export const byTitle = (title) => GALLERY.find((g) => g.title === title) || GALLERY[0];
 
 export const HERO_SRCSET_WEBP =
   "/hero-640.webp 640w, /hero-960.webp 960w, /hero-1280.webp 1280w";

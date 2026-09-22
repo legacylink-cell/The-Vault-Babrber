@@ -31,6 +31,7 @@ import {
   LOCATIONS,
   LOCATION_PAGES,
   SOCIALS,
+  SERVICE_OFFERS,
   SERVICES,
 } from "@/data/site";
 
@@ -57,7 +58,43 @@ export default function LocationPage({ slug }) {
           telephone: loc.tel,
           priceRange: "$$",
           sameAs: [SOCIALS.facebook, loc.instagram, SOCIALS.tiktok],
-          address: { "@type": "PostalAddress", streetAddress: loc.address },
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: loc.street,
+            addressLocality: loc.locality,
+            addressRegion: "TX",
+            postalCode: loc.postalCode,
+            addressCountry: "US",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: loc.lat,
+            longitude: loc.lng,
+          },
+          hasMap: loc.maps,
+          paymentAccepted: "Cash, Credit Card, Debit Card, Apple Pay",
+          currenciesAccepted: "USD",
+          publicAccess: true,
+          smokingAllowed: false,
+          knowsAbout: [
+            "Men's haircuts",
+            "Skin fades",
+            "Beard trims",
+            "Hot towel straight razor shaves",
+            "Kids haircuts",
+          ],
+          amenityFeature: [
+            { "@type": "LocationFeatureSpecification", name: "Walk-ins welcome", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Good for kids", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Complimentary beverages", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Free parking", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Online appointments", value: true },
+          ],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Barber services",
+            itemListElement: SERVICE_OFFERS,
+          },
           areaServed: page.neighborhoods.map((n) => ({
             "@type": "Place",
             name: n,

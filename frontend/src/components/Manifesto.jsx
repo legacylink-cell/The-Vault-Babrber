@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { useDesktop } from "../hooks/useDesktop";
-import { CHAPTERS, GALLERY } from "../data/site";
+import { CHAPTERS, byTitle } from "../data/site";
 
 export const Manifesto = () => {
   const ref = useRef(null);
@@ -66,7 +66,7 @@ export const Manifesto = () => {
               className="sticky top-28 overflow-hidden border border-white/[0.08]"
             >
               <img
-                src={GALLERY[6].url}
+                src={byTitle("The old bank on 377").url}
                 alt="The Vault Barber Co. Argyle shop, the historic old bank building on Highway 377"
                 loading="lazy"
                 decoding="async"
