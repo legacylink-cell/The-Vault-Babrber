@@ -1,0 +1,29 @@
+{
+  "summary": "Iteration 14 content change (5 celebrity roster + global hours 9-9 -> 8-7). Backend pytest 42/42 pass (auth 200/401/429, /auth/me 200/401, /admin/offer-leads 200/401, /offer-leads 200+VAULT15 + 422 invalid email, bcrypt seed, brute-force lockout). Frontend @412x915 and @1920x950 on /, /argyle, /lantana: [data-testid=celebrity-roster] present inside celebrity-proof-section with all 5 rows in correct order and correct text (JOSH JUNG/TEXAS RANGERS/THIRD BASEMAN, KEVIN PILLAR/TEXAS RANGERS/OUTFIELDER, CODY ALLEN/FORMER CLEVELAND INDIANS/CLOSING PITCHER, BRANDON WORKMAN/FORMER BOSTON RED SOX/PITCHER, MARTY B/MARTY B'S, BARTONVILLE/NORTH TEXAS LEGEND). Individual testids celeb-josh-jung / celeb-kevin-pillar / celeb-cody-allen / celeb-brandon-workman / celeb-marty-b all present with opacity=1 after scroll, no wrapping/overflow at 412 (horizontal overflow=0), stat tile now shows '8-7' with caption 'Open every single day', no leftover '9-9'. Hours sweep: '8AM' present, '9AM'/'9PM' absent in body innerText / document.title / meta description / og:*, twitter:* on all 3 pages. Hero hours line reads 'Every day · 8AM · 7PM · Walk-ins welcome'. Location cards and location-page bodies show 8AM-7PM only. Booking dialog footnote reads 'Walk-ins welcome · Open every day 8AM to 7PM'. All JSON-LD blocks parse as valid JSON and every openingHoursSpecification is opens '08:00' / closes '19:00' with zero 09:00 or 21:00. Reveal system: 58 total [data-rv], 0 hidden after full scroll. Bug fixed by me during this iteration: index.html JSON-LD FAQPage 'What are your hours?' answer still said 'Both locations are open every day from 9:00 AM to 9:00 PM.' - replaced with '8:00 AM to 7:00 PM.' - now zero '9AM'/'9PM' in any JSON-LD across all 3 pages (previously would have published wrong opening hours to Google via the FAQ rich result). Raw HTML shell (pre-hydration .sh-* markup) not testable on preview URL - CRA dev server returns 403 on direct fetch, per instructions this is reported as not-servable-on-preview, not a bug. Source file /app/frontend/public/index.html confirms shell hours line is now 'EVERY DAY &middot; 8AM &middot; 7PM &middot; WALK-INS WELCOME' and noscript says '8AM-7PM'.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_auth.py",
+    "/app/backend/tests/test_offer_leads.py",
+    "/app/backend/tests/test_vault_iter9.py",
+    "/app/test_reports/pytest/iter14.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Fixed a stale hours string inside the FAQPage JSON-LD in public/index.html (line ~228) that still said '9:00 AM to 9:00 PM' after the global 8-7 hours change - this would have surfaced as wrong opening hours in Google FAQ rich results and disagreed with the openingHoursSpecification. Suggest main agent add a lint/regex sweep for the string '9:00' or '9AM'/'9PM' in public/index.html and site.js as part of the release checklist so future hours edits don't miss embedded strings.",
+    "Celebrity roster grid handles 5 rows cleanly at 412px with no horizontal overflow; opacity=1 after scroll via [data-rv] IntersectionObserver reveal.",
+    "All openingHoursSpecification blocks (2 in index.html static JSON-LD, plus per-location JSON-LD injected by LocationPage.jsx) consistently use opens '08:00' / closes '19:00' across / /argyle /lantana - no stale schema hours remain after the fix."
+  ],
+  "updated_files": ["/app/frontend/public/index.html"],
+  "success_rate": {"backend": "100% (42/42)", "frontend": "100% after fixing the JSON-LD FAQ stale hours"},
+  "test_credentials": "Admin: shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "TEST_ prefixed offer-leads by pytest suite (unchanged from prior iterations).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 14 content-only change verified. If future changes touch hours, always regex-search public/index.html for '9:00'/'9AM'/'9PM' AND site.js AND LocationPage.jsx schema - the FAQPage 'What are your hours?' answer in the static JSON-LD is easy to miss because it is a natural-language answer, not the machine-readable openingHoursSpecification. Preview dev server strips pre-hydration shell; verify shell against /app/frontend/build directly.",
+  "rca of the issue": "RCA: main agent updated BRAND.hours, the stat tile, the booking dialog footnote, the two openingHoursSpecification blocks and the noscript/shell text, but missed the natural-language FAQPage answer inside the same JSON-LD script tag in public/index.html which still read '9:00 AM to 9:00 PM'. Mitigation: replaced with '8:00 AM to 7:00 PM.'. Post-fix confirmed live at /, /argyle, /lantana - no '9AM' or '9PM' anywhere in any JSON-LD, all JSON-LD still parseable."
+}
