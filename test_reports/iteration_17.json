@@ -1,0 +1,25 @@
+{
+  "summary": "Iteration 17 credential rotation to Sebastianandbane@icloud.com / Vault2026! is fully verified end-to-end. Backend pytest: 21/21 passed (new creds mixed-case + lowercase login 200, token valid for /api/auth/me, /api/admin/offer-leads, /api/admin/analytics; old creds rejected in all 3 combinations; Mongo users collection has EXACTLY ONE document with email 'sebastianandbane@icloud.com' (lowercase), role 'admin', password_hash starts with $2b$, and no shop@thevaultbarberco.com left; brute force on throwaway email produces 5x401 then 429 and real admin still logs in immediately; supervisorctl restart backend preserves the new creds and does NOT recreate the old admin; POST /api/offer-leads 200 with VAULT15- code, 422 for invalid email; /api/track counted:false for Googlebot UA, host localhost, host vault-tx-landing.preview.emergentagent.com, path /admin, and counted:true for a real UA on host www.vault.mozeid.com; /api/admin/analytics 401 without token and returns full shape with token). Frontend portal UI (1440x900): at /admin, OLD creds (shop@thevaultbarberco.com/VaultChair2026!) do NOT log in and produce a visible admin-login-error message; NEW creds log in, reveal admin-portal with both admin-tab-dashboard and admin-tab-leads, 8 kpi-* tiles render, chart-traffic and chart-conversions both have SVG content, leads-view renders on the Leads tab, /admin/leads URL opens directly onto leads-view, admin-logout returns to the login form and clears localStorage 'vault_admin_token' (was 237 chars, now null). No console errors during the portal flow (only the expected 429 from the test-forced lockout).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_iter17_credentials.py",
+    "/app/test_reports/pytest/iter17.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py startup delete_many({role:'admin', email:{$ne: configured_lowercase}}) correctly guarantees a single admin - verified by Mongo assertion (exactly 1 user, lowercase email).",
+    "Login handler lowercases the submitted email before lookup so 'Sebastianandbane@icloud.com' matches the stored 'sebastianandbane@icloud.com' - verified.",
+    "Password hash rotates on password change; bcrypt $2b$ format confirmed.",
+    "Brute force lockout keyed by email works on both throwaway and real accounts (throwaway used to avoid locking prod admin, then verified real admin still works)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iter17_credentials.py (new)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin (NEW): Sebastianandbane@icloud.com / Vault2026! - works. OLD shop@thevaultbarberco.com fully revoked and its DB row deleted.",
+  "seed_data_creation": "1 offer lead (test_iter17@example.com) + brute-force session events were created during pytest; /app/backend/purge_test_data.py was run after testing (removed 3 test leads, 2 events; remaining leads: 0).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Credential rotation is complete and clean. If retesting later, note that pytest.ini forces xdist -n 2; run this suite with `-n 0` so the restart-backend test does not race with other tests. The OLD email may show 429 (rather than 401) if the previous suite drained its lockout counter; tests accept both. Brute-force tests use a throwaway email so the real admin is never locked out."
+}

@@ -66,8 +66,8 @@ export const Manifesto = () => {
               className="sticky top-28 overflow-hidden border border-white/[0.08]"
             >
               <img
-                src={byTitle("The old bank on 377").url}
-                alt="The Vault Barber Co. Argyle shop, the historic old bank building on Highway 377"
+                src={byTitle("Cody Allen").url}
+                alt="MLB pitcher Cody Allen getting a cut at The Vault Barber Co. in Argyle, Texas"
                 loading="lazy"
                 decoding="async"
                 width="400"
@@ -78,7 +78,7 @@ export const Manifesto = () => {
               <figcaption className="absolute inset-x-0 bottom-0 p-6">
                 <span className="label text-[10px]">Argyle · Hwy 377</span>
                 <p className="mt-2 font-cond text-2xl font-bold uppercase leading-tight text-[#f2ece0]">
-                  The old bank building.
+                  Pros sit in this chair.
                 </p>
                 <p className="mt-1 text-xs text-slate-400">
                   Complimentary drink on the house, every visit.

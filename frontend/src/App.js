@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LazyMotion, domAnimation } from "framer-motion";
 import Landing from "@/pages/Landing";
 import { Analytics } from "@/components/Analytics";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const LocationPage = lazy(() => import("@/pages/LocationPage"));
 const LegalPage = lazy(() => import("@/pages/LegalPage"));
@@ -14,6 +15,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation}>
       <BrowserRouter>
+        <ScrollToTop />
         <Analytics />
         <Suspense fallback={<Fallback />}>
           <Routes>

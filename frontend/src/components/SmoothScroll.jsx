@@ -31,6 +31,7 @@ export const SmoothScroll = () => {
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
+      window.__lenis = lenis;
     });
 
     return () => {
@@ -38,6 +39,7 @@ export const SmoothScroll = () => {
       document.removeEventListener("click", onClick);
       if (raf) cancelAnimationFrame(raf);
       if (lenis) lenis.destroy();
+      window.__lenis = null;
     };
   }, []);
 

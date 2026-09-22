@@ -126,6 +126,11 @@ export const GALLERY = [
     tag: "Texas Rangers",
   },
   {
+    url: "/cody-allen-800.webp",
+    title: "Cody Allen",
+    tag: "MLB pitcher",
+  },
+  {
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6977053da87bebb3b5f0f2c9.jpg",
     title: "Skin fade, textured top",
     tag: "Precision",
@@ -144,11 +149,6 @@ export const GALLERY = [
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6a25e6a149e55f85199fd8ae.png",
     title: "Executive taper",
     tag: "Men's standard",
-  },
-  {
-    url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://storage.googleapis.com/msgsndr/sgQRenTqJRKU6uAQbElY/media/6976fb76c1fa0ceb7eaeef52.jpg",
-    title: "The old bank on 377",
-    tag: "Argyle shop",
   },
   {
     url: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_800/u_https://assets.cdn.filesafe.space/sgQRenTqJRKU6uAQbElY/media/6865308f38934f41ee1bbfd6.jpeg",
