@@ -1,0 +1,42 @@
+{
+  "summary": "Iteration 16 covers the new /terms, /privacy, /cookies legal pages, the footer-legal-nav + sitemap link, the SEO wrong-domain ReserveAction fix, the enriched HairSalon schema on / and per-location pages, geo meta tags, and full regression. Backend: 17/17 pytest passed (login 200/401, brute-force 429, auth/me 200/401, admin leads + analytics 200 with Bearer / 401 without, offer-leads 200 + VAULT15 code / 422 invalid email, /api/track exclusions for Googlebot UA, localhost host, *.emergentagent.com host, /admin path, sitemap.xml has all 6 URLs, robots.txt disallows /admin + points at vault.mozeid.com/sitemap.xml). Frontend: home JSON-LD has TWO complete HairSalon nodes plus FAQPage, both nodes have every required field including full PostalAddress, geo (33.1212/-97.1836 Argyle, 33.0737/-97.135 Bartonville), hasMap, 5 amenityFeature entries, hasOfferCatalog with 7 priced services, aggregateRating 4.9/403, openingHours 08:00-19:00, sameAs, paymentAccepted, publicAccess, smokingAllowed:false, slogan, knowsAbout, additionalType schema.org/BarberShop. Wrong-domain string 'vault.mozeid.com/appointmentbooking' occurs 0 times on /, /argyle, /lantana. Both ReserveAction/mobile-sticky booking URLs are exact match to thevaultbarberco.com/appointmentbooking-5117-8083 and .../-757011. /argyle and /lantana injected HairSalon has correct structured address, geo, hasMap, 5 amenities, 7 offers, hours, plus BreadcrumbList + FAQPage; Instagram sameAs correctly restricted (argyletx on /argyle, companydfw on /lantana). All 3 legal pages load past Suspense, render legal-page-{slug}, visible H1, 6/9/10 numbered legal-section-N blocks, legal-call-argyle=tel:+19404072288 and legal-call-lantana=tel:+16823054874, legal-back-home=/, cross-links present to the OTHER two policies only, unique titles + unique meta descriptions, canonical exactly https://www.vault.mozeid.com/{slug}, WebPage JSON-LD parses valid, no horizontal overflow at 412px or 1440px, 0 stuck [data-rv] elements after full scroll. Footer legal nav: footer-legal-terms/privacy/cookies href match /terms /privacy /cookies, footer-sitemap-link=/sitemap.xml, Mo Studio link still https://mozeid.com/. Cross-link navigation /terms -> /privacy verified. Gallery reverted correctly to exactly 8 cards (gallery-item-0..7), none titled Cody Allen, no cody-allen-*.webp requested. Celebrity roster all 5 handles present (josh-jung, kevin-pillar, cody-allen, brandon-workman, marty-b), proof photos = 2. 7 service rows all open BookingDialog. Mobile sticky bar has call + both booking hrefs correct. Both Instagram handles rendered in footer. 0 em/en dashes anywhere in body, titles, meta descriptions, JSON-LD. 0 console errors on any tested page. No requests to fonts.googleapis.com/fonts.gstatic.com. No Emergent badge. Admin login shop@thevaultbarberco.com / VaultChair2026! still works, KPIs + leads table render, exported lead visible.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "/index.html <head> geo meta tags",
+        "issues": [
+          "MISSING: meta[name='geo.position'] (expected content '33.1212;-97.1836') and meta[name='ICBM'] (expected same coords). Only geo.region=US-TX and geo.placename='Argyle, Texas' are present. The review request explicitly asked for all four tags; the two coordinate tags never made it into /app/frontend/public/index.html. This weakens the local-SEO expansion this iteration was supposed to add."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iter16_regression.py",
+    "/app/test_reports/pytest/iter16.xml"
+  ],
+  "action_items": [
+    "Add the two missing SEO meta tags to /app/frontend/public/index.html directly under the existing geo.placename tag: <meta name=\"geo.position\" content=\"33.1212;-97.1836\" /> and <meta name=\"ICBM\" content=\"33.1212, -97.1836\" />. Without these the 'geo meta tags added' bullet in the changelog is only partly true.",
+    "(Nice-to-have, minor) The 'Hot towel straight razor shave' entry in both HairSalon hasOfferCatalog offer lists has price:null while priceCurrency:'USD'. That is not a valid schema.org Offer. Either drop the priceCurrency, use priceSpecification with a PriceRange, or set a starting price. Everything else in the catalog is well-formed.",
+    "(Nice-to-have) On /lantana the HairSalon.sameAs still lists the Argyle Facebook page and the Argyle TikTok handle. The review request only required the Instagram handle to be shop-specific (which it is), so this is not a failure of this iteration, but if you have separate Lantana FB/TikTok handles it would strengthen the local signal to swap them in.",
+    "Purge test data: 1 offer lead created during testing (TEST_iter16_*@example.com, code VAULT15-955CB). Run /app/backend/purge_test_data.py before shipping."
+  ],
+  "critical_code_review_comments": [
+    "index.html: the LOCAL SEO expansion added geo.region + geo.placename but forgot geo.position + ICBM. Since the review requirement explicitly names all four, this is a real miss worth fixing before deploy.",
+    "HairSalon.hasOfferCatalog: 'Hot towel straight razor shave' has price:null - Google's rich-results validator will flag this Offer as invalid. Consider PriceSpecification with a from-price, or drop the offer from the structured feed and keep it as a UI-only line item.",
+    "/lantana HairSalon.sameAs pulls in the Argyle Facebook + Argyle TikTok URLs. Not required by the spec, but for a proper multi-location LocalBusiness setup each node's sameAs should point at its own social profiles.",
+    "LegalPage.jsx: page = LEGAL_PAGES[slug] then unconditionally calls page.title, page.intro, etc. If someone hits /terms|/privacy|/cookies with a bad slug prop the whole route crashes. Because the router hardcodes the three slugs this is safe today, but a defensive `if (!page) return null;` (or a 404 fallback) would be cheap insurance."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iter16_regression.py"
+  ],
+  "success_rate": { "backend": "100%", "frontend": "97%" },
+  "test_credentials": "shop@thevaultbarberco.com / VaultChair2026!",
+  "seed_data_creation": "One offer lead written to the production admin dashboard during pytest: email TEST_iter16_691653@example.com, name 'TEST Iter16', phone 555-111-2222, shop 'argyle', code VAULT15-955CB. Run /app/backend/purge_test_data.py to clean.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All legal pages, the SEO wrong-domain fix, the enriched HairSalon nodes on / /argyle /lantana, the footer legal nav + sitemap link, sitemap.xml (6 urls), robots.txt, and the admin portal all work. Only genuine miss this iteration is that geo.position and ICBM meta tags were never added to index.html - flagged as an action item and design issue but not a page-breaking bug. If retesting: after main agent adds those two meta tags, just re-open the homepage in Playwright and read document.querySelector('meta[name=\"geo.position\"]').content and .../ICBM to confirm.",
+  "rca of the issue": "Missing geo.position and ICBM meta tags: the changelog claims 'added geo.region / geo.placename / geo.position / ICBM meta tags' but /app/frontend/public/index.html only contains lines 19-20 with geo.region and geo.placename. The other two lines were never written. Mitigation: main agent adds two <meta> lines to public/index.html; no code changes elsewhere needed since these are static and not touched by React."
+}

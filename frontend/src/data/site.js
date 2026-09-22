@@ -157,14 +157,16 @@ export const GALLERY = [
   },
 ];
 
-export const SERVICE_OFFERS = SERVICES.map((s) => ({
-  "@type": "Offer",
-  itemOffered: { "@type": "Service", name: s.name },
-  priceCurrency: "USD",
-  ...(s.price.startsWith("$") && /^\$\d+/.test(s.price)
-    ? { price: s.price.replace(/[^0-9]/g, "") }
-    : {}),
-}));
+export const SERVICE_OFFERS = SERVICES.map((s) => {
+  const priced = /^\$\d+/.test(s.price);
+  return {
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: s.name },
+    ...(priced
+      ? { price: s.price.replace(/[^0-9]/g, ""), priceCurrency: "USD" }
+      : {}),
+  };
+});
 
 export const byTitle = (title) => GALLERY.find((g) => g.title === title) || GALLERY[0];
 
