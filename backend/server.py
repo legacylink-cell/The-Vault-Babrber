@@ -64,6 +64,97 @@ class LoginPayload(BaseModel):
     password: str
 
 
+class TrackPayload(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    session_id: str = Field(min_length=8, max_length=64)
+    type: str = Field(default="pageview", max_length=24)
+    path: str = Field(default="/", max_length=200)
+    name: str = Field(default="", max_length=60)
+    label: str = Field(default="", max_length=80)
+    referrer: str = Field(default="", max_length=300)
+    device: str = Field(default="desktop", max_length=12)
+    host: str = Field(default="", max_length=120)
+    source: str = Field(default="", max_length=80)
+    duration: int = Field(default=0, ge=0, le=86400)
+
+
+# Traffic we never count: our own tooling, previews, local dev and bots.
+EXCLUDED_HOST_MARKERS = (
+    "localhost",
+    "127.0.0.1",
+    "0.0.0.0",
+    "preview.emergentagent.com",
+    "emergentagent.com",
+    "e1.app",
+    ".local",
+)
+BOT_MARKERS = (
+    "bot",
+    "crawl",
+    "spider",
+    "slurp",
+    "headless",
+    "playwright",
+    "puppeteer",
+    "phantom",
+    "lighthouse",
+    "pagespeed",
+    "curl",
+    "wget",
+    "python-requests",
+    "axios/",
+    "postman",
+    "monitor",
+    "pingdom",
+    "uptime",
+)
+CONVERSION_EVENTS = {"booking_click", "call_click", "offer_claim", "directions_click"}
+
+
+def is_countable(payload: TrackPayload, user_agent: str) -> bool:
+    host = (payload.host or "").lower()
+    if any(marker in host for marker in EXCLUDED_HOST_MARKERS):
+        return False
+    ua = (user_agent or "").lower()
+    if not ua or any(marker in ua for marker in BOT_MARKERS):
+        return False
+    if payload.path.startswith("/admin"):
+        return False
+    return True
+
+
+def classify_source(referrer: str, source: str, host: str) -> str:
+    if source:
+        return source[:40]
+    if not referrer:
+        return "Direct"
+    ref = referrer.lower()
+    if host and host.lower() in ref:
+        return "Direct"
+    for needle, label in (
+        ("google", "Google"),
+        ("bing", "Bing"),
+        ("duckduckgo", "DuckDuckGo"),
+        ("yahoo", "Yahoo"),
+        ("instagram", "Instagram"),
+        ("facebook", "Facebook"),
+        ("fb.", "Facebook"),
+        ("tiktok", "TikTok"),
+        ("t.co", "X / Twitter"),
+        ("twitter", "X / Twitter"),
+        ("yelp", "Yelp"),
+        ("nextdoor", "Nextdoor"),
+        ("maps", "Google Maps"),
+    ):
+        if needle in ref:
+            return label
+    try:
+        return ref.split("//")[-1].split("/")[0].replace("www.", "")[:40] or "Referral"
+    except Exception:
+        return "Referral"
+
+
 # ── Auth helpers ──────────────────────────────────────────────────────────
 def hash_password(password: str) -> str:
     return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
@@ -204,6 +295,119 @@ async def logout(response: Response):
     return {"ok": True}
 
 
+@api_router.post("/track")
+async def track(payload: TrackPayload, request: Request):
+    user_agent = request.headers.get("user-agent", "")
+    if not is_countable(payload, user_agent):
+        return {"ok": True, "counted": False}
+
+    now = datetime.now(timezone.utc)
+    doc = {
+        "session_id": payload.session_id,
+        "type": payload.type,
+        "path": payload.path,
+        "name": payload.name,
+        "label": payload.label,
+        "device": payload.device if payload.device in ("mobile", "tablet", "desktop") else "desktop",
+        "source": classify_source(payload.referrer, payload.source, payload.host),
+        "referrer": payload.referrer,
+        "duration": payload.duration,
+        "created_at": now.isoformat(),
+        "day": now.date().isoformat(),
+    }
+    await db.site_events.insert_one(doc)
+    return {"ok": True, "counted": True}
+
+
+@api_router.get("/admin/analytics")
+async def admin_analytics(days: int = 30, user: dict = Depends(get_current_user)):
+    days = max(1, min(days, 365))
+    since = datetime.now(timezone.utc) - timedelta(days=days - 1)
+    since_day = since.date().isoformat()
+
+    events = await db.site_events.find(
+        {"day": {"$gte": since_day}}, {"_id": 0}
+    ).to_list(200000)
+
+    pageviews = [e for e in events if e.get("type") == "pageview"]
+    sessions = {}
+    for e in events:
+        sid = e.get("session_id")
+        s = sessions.setdefault(sid, {"views": 0, "duration": 0, "device": e.get("device"), "source": e.get("source"), "converted": False})
+        if e.get("type") == "pageview":
+            s["views"] += 1
+        if e.get("type") == "session_end":
+            s["duration"] = max(s["duration"], e.get("duration", 0))
+        if e.get("name") in CONVERSION_EVENTS or e.get("type") in CONVERSION_EVENTS:
+            s["converted"] = True
+
+    def tally(key, items):
+        counts = {}
+        for it in items:
+            counts[it.get(key) or "Unknown"] = counts.get(it.get(key) or "Unknown", 0) + 1
+        return [{"label": k, "value": v} for k, v in sorted(counts.items(), key=lambda x: -x[1])]
+
+    session_list = list(sessions.values())
+    durations = [s["duration"] for s in session_list if s["duration"] > 0]
+    single_view = len([s for s in session_list if s["views"] <= 1])
+    conversions = [e for e in events if e.get("name") in CONVERSION_EVENTS]
+
+    by_day = {}
+    for i in range(days):
+        d = (since + timedelta(days=i)).date().isoformat()
+        by_day[d] = {"day": d, "visitors": set(), "pageviews": 0, "conversions": 0}
+    for e in events:
+        bucket = by_day.get(e.get("day"))
+        if not bucket:
+            continue
+        bucket["visitors"].add(e.get("session_id"))
+        if e.get("type") == "pageview":
+            bucket["pageviews"] += 1
+        if e.get("name") in CONVERSION_EVENTS:
+            bucket["conversions"] += 1
+
+    timeseries = [
+        {
+            "day": v["day"],
+            "label": v["day"][5:],
+            "visitors": len(v["visitors"]),
+            "pageviews": v["pageviews"],
+            "conversions": v["conversions"],
+        }
+        for v in by_day.values()
+    ]
+
+    leads_total = await db.offer_leads.count_documents({})
+    leads_recent = await db.offer_leads.count_documents(
+        {"created_at": {"$gte": since.isoformat()}}
+    )
+
+    visitors = len(sessions)
+    return {
+        "range_days": days,
+        "kpis": {
+            "visitors": visitors,
+            "pageviews": len(pageviews),
+            "views_per_visit": round(len(pageviews) / visitors, 2) if visitors else 0,
+            "avg_duration": round(sum(durations) / len(durations)) if durations else 0,
+            "bounce_rate": round(single_view / visitors * 100) if visitors else 0,
+            "conversions": len(conversions),
+            "conversion_rate": round(
+                len([s for s in session_list if s["converted"]]) / visitors * 100, 1
+            )
+            if visitors
+            else 0,
+            "leads_total": leads_total,
+            "leads_in_range": leads_recent,
+        },
+        "timeseries": timeseries,
+        "top_pages": tally("path", pageviews)[:8],
+        "sources": tally("source", [{"source": s["source"]} for s in session_list])[:8],
+        "devices": tally("device", [{"device": s["device"]} for s in session_list]),
+        "actions": tally("label", conversions)[:10],
+    }
+
+
 @api_router.get("/admin/offer-leads")
 async def admin_offer_leads(user: dict = Depends(get_current_user)):
     leads = (
@@ -235,6 +439,9 @@ logger = logging.getLogger(__name__)
 async def startup():
     await db.users.create_index("email", unique=True)
     await db.login_attempts.create_index("identifier")
+    await db.site_events.create_index("day")
+    await db.site_events.create_index("session_id")
+    await db.site_events.create_index([("created_at", -1)])
 
     admin_email = os.environ["ADMIN_EMAIL"].lower()
     admin_password = os.environ["ADMIN_PASSWORD"]
