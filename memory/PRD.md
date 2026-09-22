@@ -1,42 +1,46 @@
-# The Vault Barber Co. — Landing Page (PRD)
+# The Vault Barber Co. — Landing Page + Shop Portal (PRD)
 
 ## Original problem statement
-Cinematic, award-worthy site for a men's barber shop in Argyle & Lantana, TX.
-Goals: rank #1 locally, cinematic art direction with scroll-driven parallax, excellent
-Core Web Vitals + SEO, booking linked out to their existing booking pages, no CMS,
-no chatbot, footer credit "Designed by Mo Studio" (https://mozeid.com/), no Emergent badge.
-Production domain: https://www.vault.mozeid.com
+Cinematic, award-worthy site for a men's barber shop in Argyle and Lantana, Texas. Locals-first, must outrank and outclass every competing salon, cinematic with 3D/scroll motion, excellent SEO and Core Web Vitals, booking linked out to their existing booking pages, no CMS, no chatbot. Footer credits "Designed by Mo Studio" (https://mozeid.com/). No Emergent badge. Production domain: https://www.vault.mozeid.com
+
+## Client facts (pulled from thevaultbarberco.com + Google)
+- The Vault Barber Co. 4.9 stars, 403+ Google reviews
+- Argyle: 600 US-377, Argyle, TX 76226 · (940) 407-2288
+- Lantana/Bartonville: 2648 FM 407, Suite 120, Bartonville, TX 76226 · (682) 305-4874
+- Hours: every day 8AM to 7PM · walk-ins welcome · complimentary drink
+- Booking: Argyle `/appointmentbooking-5117-8083`, Lantana `/appointmentbooking-5117-8083-757011`
+- Socials: Facebook, Instagram @thevaultbarbercoargyletx (Argyle) and @thevaultbarbercompanydfw (Lantana), TikTok
+- Notable clients: Josh Jung, Kevin Pillar, Cody Allen, Brandon Workman, Marty B
+- Pricing: Men's cut $45, beard trim $30 ($20 with a cut), hot towel shave, eyebrow trim $10, kid's cut $40, shampoo & style $45+, women's cut case by case
 
 ## Architecture
-- React (CRA + Tailwind) + FastAPI + MongoDB.
-- Routes: `/` landing, `/argyle`, `/lantana`, `/admin/leads`.
-- `src/data/site.js` — single source of truth (business data, booking URLs, gallery, per-location page copy).
-- Motion: framer-motion (masked line reveals, scroll parallax) + lenis smooth scroll.
-- SEO: static meta + JSON-LD in `public/index.html`; per-page title/description/canonical/JSON-LD via `hooks/useSeo.js`. sitemap.xml, robots.txt (disallows /admin), favicon set, og-share.jpg.
-- Auth: bcrypt + PyJWT, single admin seeded on startup from `.env`, Bearer token or httpOnly cookie, email-keyed brute force lockout (5 fails = 15 min).
+- Frontend: CRA + React Router (`/`, `/argyle`, `/lantana`, `/admin`, `/admin/leads`), Tailwind, framer-motion (interactive UI only), Lenis (dynamic import), recharts (lazy admin chunk only)
+- Backend: FastAPI + MongoDB. JWT admin auth (bcrypt, single seeded admin, brute-force lockout), public lead capture, first-party analytics collector
+- Content is static in `src/data/site.js` (no CMS by request)
 
-## User personas
-- Local Argyle / Lantana / Bartonville man booking a fade or beard trim (mostly on phone).
-- Parent booking a kid's cut.
-- Searcher looking for "best barber shop Argyle TX" / "barber near Lantana".
-- Shop owner checking who claimed the 15% off offer.
+## Performance model (hard-won, do not regress)
+- Content must NEVER be hidden waiting on JS. Reveals are CSS-driven: elements carry `data-rv`, the hidden start state only applies once an inline script in `index.html` adds `.rv` to `<html>`, an inline IntersectionObserver adds `.rv-in`, and a 3.5s `.rv-fallback` timer force-shows everything
+- Hero/location headlines animate via CSS `@keyframes` so they paint from the stylesheet
+- A static pre-hydration shell inside `#root` paints the header and hero (verified renderable with the JS bundle fully blocked); React's first commit replaces it, measured handoff shift is 8px
+- Parallax and the 3D photo slab run on desktop only (`useDesktop()`); no per-frame transform work on phones
+- Hero images pre-generated at 640/960/1280 in WebP + JPEG with srcset; phone downloads ~25 KB
+- Fonts and logo are self-hosted with inline `@font-face`; zero requests to Google Fonts
+- `100svh` always has a `100vh` fallback behind `@supports`
+- Production bundle ~127 KB gzipped, location + admin pages code-split
 
-## Core requirements (static)
-- Two locations, distinct phone + booking URL, 9AM–9PM daily, walk-ins.
-- 4.9★ / 403+ Google reviews prominence, celebrity clientele proof.
-- Full price menu. Mo Studio footer credit. Zero Emergent branding.
+## Implemented
+- 2026-06: Landing page (kinetic hero, proof/celebrity section, manifesto chapters, price ledger, uniform 8-card gallery + lightbox, review carousel, dual-location block, marquees, mobile sticky book bar, 15% off offer flyer)
+- 2026-06: SEO (two HairSalon entities + FAQPage + breadcrumbs, OG/Twitter, robots, sitemap, favicon set, custom share image)
+- 2026-06: `/argyle` and `/lantana` pages with unique copy, NAP, landmarks, neighborhoods, FAQs and per-shop schema
+- 2026-06: Admin JWT auth + Lead Inbox for the 15% off offer
+- 2026-06: Performance overhaul (see model above) after the client reported slow mobile loads
+- 2026-06: Dual Instagram handles, hours moved to 8AM-7PM, five-name celebrity roster
+- 2026-06: First-party analytics + Shop Portal (Dashboard + Leads tabs, CSV export)
 
-## Implemented (June 2026)
-- Kinetic hero: masked line reveal, custom western-Texas barbershop backplate, scroll parallax, dual booking CTAs.
-- Proof chapter, numbered manifesto with sticky parallax slab, 7-row price ledger, uniform 8-card 4:5 gallery + lightbox, editorial marquees.
-- Reviews as a continuous right-to-left carousel with edge fades + hover pause.
-- Dual-location cards, Gracie Barra perk banner, booking dialog, mobile sticky book bar (call + both shops), mobile menu with direct booking links.
-- 15% off first-visit OfferFlyer — non-intrusive animated tab, 3-field form, `POST /api/offer-leads`, returns a VAULT15 code, dismissal persisted.
-- Dedicated `/argyle` and `/lantana` pages: unique H1/title/description/canonical, HairSalon + FAQPage + BreadcrumbList schema, NAP, landmarks, neighborhoods served, priced services, FAQs, cross-links.
-- `/admin/leads` Lead Inbox with JWT login and leads table.
-- Branding: favicon.ico + PNG set, apple-touch-icon, webmanifest, social share image, all URLs on www.vault.mozeid.com.
+## Analytics rules (client requirement: nothing internal or test may be reported)
+Excluded from all stats: bot/automation/headless user agents, empty user agents, `localhost`/`127.0.0.1`, any `*.emergentagent.com` preview host, `/admin*` paths, visitors holding an admin token, and anyone who has visited with `?nt=1`. `python /app/backend/purge_test_data.py` wipes QA leads and every collected event.
 
 ## Backlog
-- P1: Barber roster with per-barber booking links; Instagram feed embed.
-- P1: CSV export + email/SMS notification when a new lead comes in.
-- P2: Before/after fade slider; gift cards; automated Google review pull.
+- P1: Email/SMS alert to the shop when an offer is claimed
+- P1: Per-barber roster with direct booking links; photos beside each pro athlete
+- P2: Instagram feed embed per location; before/after fade slider; gift cards
