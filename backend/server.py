@@ -445,6 +445,10 @@ async def startup():
 
     admin_email = os.environ["ADMIN_EMAIL"].lower()
     admin_password = os.environ["ADMIN_PASSWORD"]
+
+    # single-admin shop portal: drop any stale admin that is no longer the configured one
+    await db.users.delete_many({"role": "admin", "email": {"$ne": admin_email}})
+
     existing = await db.users.find_one({"email": admin_email})
     if existing is None:
         await db.users.insert_one({
