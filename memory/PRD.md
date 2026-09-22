@@ -41,7 +41,7 @@ Cinematic, award-worthy site for a men's barber shop in Argyle and Lantana, Texa
 - 2026-06: Cody Allen photo added; old bank storefront restored (strong Argyle local-SEO asset) as the Chapter 02 parallax photo and as gallery card 9. Gallery grid is now 3-up on desktop (perfect 3x3); on mobile the odd last card spans full width at 16/11. Old bank served locally as `/old-bank-400.webp` + `/old-bank-800.webp` with srcset
 
 ## Analytics rules (client requirement: nothing internal or test may be reported)
-Excluded from all stats: bot/automation/headless user agents, empty user agents, `localhost`/`127.0.0.1`, any `*.emergentagent.com` preview host, `/admin*` paths, visitors holding an admin token, and anyone who has visited with `?nt=1`. `python /app/backend/purge_test_data.py` wipes QA leads and every collected event.
+Excluded from all stats: bot/automation/headless user agents, empty user agents, `localhost`/`127.0.0.1`, any `*.emergentagent.com` preview host, **any visit whose referrer or utm_source contains `emergent` / `e1.app` (e.g. `app.emergent.sh`), any view rendered inside an iframe (the Emergent editor preview)**, `/admin*` paths, visitors holding an admin token, and anyone who has visited with `?nt=1`. Exclusion runs client-side (`analytics.js` `optedOut`), at collection (`is_countable`) and again at read time in `/admin/analytics` (whole session dropped if any of its events look internal). `python /app/backend/purge_test_data.py` wipes QA leads and every collected event; `python /app/backend/purge_internal_events.py` removes only internal sessions and keeps real customer traffic.
 
 ## Backlog
 - P1: Email/SMS alert to the shop when an offer is claimed

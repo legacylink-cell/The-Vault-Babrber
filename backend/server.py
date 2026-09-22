@@ -89,6 +89,16 @@ EXCLUDED_HOST_MARKERS = (
     "e1.app",
     ".local",
 )
+# Anyone arriving from (or inside) the Emergent tooling is internal, never a customer.
+EXCLUDED_REFERRER_MARKERS = (
+    "emergent.sh",
+    "emergentagent.com",
+    "emergent.host",
+    "emergent.ai",
+    "e1.app",
+    "localhost",
+    "127.0.0.1",
+)
 BOT_MARKERS = (
     "bot",
     "crawl",
@@ -120,6 +130,12 @@ def is_countable(payload: TrackPayload, user_agent: str) -> bool:
     if not ua or any(marker in ua for marker in BOT_MARKERS):
         return False
     if payload.path.startswith("/admin"):
+        return False
+    ref = (payload.referrer or "").lower()
+    if any(marker in ref for marker in EXCLUDED_REFERRER_MARKERS):
+        return False
+    src = (payload.source or "").lower()
+    if any(marker in src for marker in EXCLUDED_REFERRER_MARKERS):
         return False
     return True
 
@@ -328,6 +344,20 @@ async def admin_analytics(days: int = 30, user: dict = Depends(get_current_user)
     events = await db.site_events.find(
         {"day": {"$gte": since_day}}, {"_id": 0}
     ).to_list(200000)
+
+    # safety net for rows collected before an exclusion rule existed
+    def is_internal(e: dict) -> bool:
+        blob = f"{e.get('source', '')} {e.get('referrer', '')}".lower()
+        return any(m in blob for m in EXCLUDED_REFERRER_MARKERS) or str(
+            e.get("path", "")
+        ).startswith("/admin")
+
+    internal_sessions = {
+        e.get("session_id") for e in events if is_internal(e)
+    }
+    events = [
+        e for e in events if e.get("session_id") not in internal_sessions
+    ]
 
     pageviews = [e for e in events if e.get("type") == "pageview"]
     sessions = {}

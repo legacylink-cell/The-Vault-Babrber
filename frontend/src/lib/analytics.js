@@ -18,7 +18,11 @@ const sessionId = () => {
   return id;
 };
 
+const INTERNAL_REF = /emergent|e1\.app|localhost|127\.0\.0\.1/i;
+
 const optedOut = () => {
+  if (window.top !== window.self) return true;
+  if (INTERNAL_REF.test(document.referrer || "")) return true;
   if (localStorage.getItem(OPT_OUT_KEY) === "1") return true;
   if (new URLSearchParams(window.location.search).get("nt") === "1") {
     localStorage.setItem(OPT_OUT_KEY, "1");
