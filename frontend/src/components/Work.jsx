@@ -40,7 +40,11 @@ export const Work = () => {
                 <img
                   src={g.url}
                   srcSet={g.srcSet}
-                  sizes="(min-width: 1024px) 440px, 50vw"
+                  sizes={
+                    wide
+                      ? "(min-width: 1024px) 440px, 100vw"
+                      : "(min-width: 1024px) 440px, 50vw"
+                  }
                   alt={
                     g.alt ||
                     `${g.title} · ${g.tag} at The Vault Barber Co. in Argyle & Lantana TX`
