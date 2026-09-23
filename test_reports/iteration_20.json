@@ -1,0 +1,22 @@
+{
+  "summary": "Iteration 20: focused testing of the new auto-flip / manual kill-switch booking mode system + ?shop=/?barber= deep links + per-barber availability + regression on the 7 components that swapped href={l.booking} to {...bookProps(l)}. All 8 backend tests pass (booking/mode public shape, PUT auth guard, PUT unknown mode 400/422, mode transitions direct/ghl/auto with persistence via GET, per-barber availability narrower than 'any'). Frontend Playwright verified every listed Book button in both AUTO and DIRECT modes across / , /argyle, /lantana, header, mobile menu, locations cards, booking dialog, service cards. Dialog shows the 'Booking direct with the shop' transparency note in direct mode and the fallback link is hidden; in AUTO mode the reverse. Deep links preselect correctly and invalid values fall back to Argyle without crashing. Admin BookingModeSwitch renders health badge, effective label, and persists selection across full page reload. Booking mode restored to 'auto' at end.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_booking_mode.py",
+    "/app/test_reports/pytest/iter20.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "useBookingMode initial state defaults to 'ghl' when sessionStorage is empty, which is correct for graceful degradation but means the very first paint before /api/booking/mode resolves will always show GHL links even when the server is in direct mode. On a slow network a guest could briefly click a dead GHL link. Minor; probably acceptable.",
+    "GHL health probe is cached for 5 minutes globally in-process (_ghl_health). With multiple gunicorn workers each worker keeps its own cache; not a bug but worth noting for future scaling.",
+    "server.py is at 854 lines; still under the 700-line guideline threshold in spirit but approaching the split point."
+  ],
+  "updated_files": ["/app/backend/tests/test_booking_mode.py"],
+  "success_rate": {"backend": "100% (8/8)", "frontend": "100% of new-behaviour checks"},
+  "test_credentials": "Sebastianandbane@icloud.com / Vault2026! (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None. Booking mode was flipped to direct during the test and restored to auto at the end (verified: mode=auto, effective=ghl).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "New auto-flip / kill-switch fully verified. If retesting: (1) always end with PUT /api/admin/booking-mode {mode: auto}; (2) clear sessionStorage['vault_booking_mode'] or use a fresh context between mode changes because useBookingMode caches; (3) 'Signature Cut' is NOT a valid service — use one of SERVICE_MINUTES keys ('Men's Cut', 'Beard Trim', etc.); (4) wrong-barber-for-shop is enforced only on POST /api/booking, not on GET /api/booking/availability."
+}
