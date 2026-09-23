@@ -61,8 +61,76 @@ export const LOCATIONS = [
   },
 ];
 
-export const SERVICES = [
+export const BARBERS = [
   {
+    id: "joe",
+    name: "Joe",
+    locations: ["argyle"],
+    tagline: "A1 Bald Fade Master · Premium Barber",
+    bio: "Fades, scissor cuts and beard shaping honed from small local shops to high-end grooming rooms. Every chair is art, technique and connection. Does all men's cuts.",
+  },
+  {
+    id: "aj",
+    name: "AJ",
+    locations: ["argyle"],
+    tagline: "Premium Barber · Top 5 female barber in the nation",
+    bio: "10+ years in the industry. Short hair taper fades, master of any bald fade, excellent with scissors and next level with waxing. Go-to barber for Cody Allen, Kevin Pillar and Brandon Workman.",
+  },
+  {
+    id: "ashley",
+    name: "Ashley Parker",
+    locations: ["argyle"],
+    tagline: "All types of hair",
+    bio: "A legend in taper fades, long hair and beards — and amazing to talk to. Haircut quality you come back for.",
+  },
+  {
+    id: "claire",
+    name: "Claire Huggins",
+    locations: ["argyle"],
+    tagline: "Stylist · Scissor cuts & clean fades",
+    bio: "Friendly local stylist, previously with The Board Room and Sport Clips. Specializes in scissor cuts and clean fades, great with kids, and offers flexible late appointments.",
+  },
+  {
+    id: "trae",
+    name: "Trae",
+    locations: ["argyle"],
+    tagline: "Taper legend · Elite tapers & shears",
+    bio: "Trained in some of the city's most respected shops including PMC and The Board Room. Elite tapers, seamless blends and detailed beard work, with a chair where people feel welcomed and renewed.",
+  },
+  {
+    id: "lee",
+    name: 'Lee "The Fade & Taper King"',
+    locations: ["argyle", "lantana"],
+    tagline: "Smooth low fades · Precision beard work",
+    bio: "Known for smooth low fades and precision beard work. A local legend in the chair, in both shops.",
+  },
+  {
+    id: "jason",
+    name: "Jason",
+    locations: ["argyle", "lantana"],
+    tagline: "Master barber · Andis top instructor 20+ years",
+    bio: "Worked for Andis and has been a top instructor of hair for over 20 years. Cuts all hair types and beards, and works both the Bartonville and Argyle chairs.",
+  },
+  {
+    id: "joseline",
+    name: "Joseline",
+    locations: ["lantana"],
+    tagline: "Award winning best female barber in the nation",
+    bio: "A local barbering legend from Cool Heads. Clean fades, precision scissor cuts, beard work, waxing and shampoos — and especially amazing with kids.",
+  },
+  {
+    id: "lexi",
+    name: 'Lexi "Styles"',
+    locations: ["lantana"],
+    tagline: "Full service VIP · Celebrity barber",
+    bio: "Five years of high-quality men's grooming with attention to every detail. Precision fades, beard detailing, scissor cuts, waxing and color services.",
+  },
+];
+
+export const barbersFor = (locationId) =>
+  BARBERS.filter((b) => b.locations.includes(locationId));
+
+export const SERVICES = [  {
     no: "01",
     name: "Men's Cut",
     price: "$45",

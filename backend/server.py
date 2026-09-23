@@ -147,6 +147,24 @@ SLOT_MINUTES = 30
 LEAD_MINUTES = 60
 BOOK_AHEAD_DAYS = 30
 CHAIRS = {"argyle": 3, "lantana": 3}
+# Roster per shop. Keep in sync with BARBERS in src/data/site.js.
+BARBERS = {
+    "argyle": {
+        "joe": "Joe",
+        "aj": "AJ",
+        "ashley": "Ashley Parker",
+        "claire": "Claire Huggins",
+        "trae": "Trae",
+        "lee": 'Lee "The Fade & Taper King"',
+        "jason": "Jason",
+    },
+    "lantana": {
+        "lee": 'Lee "The Fade & Taper King"',
+        "jason": "Jason",
+        "joseline": "Joseline",
+        "lexi": 'Lexi "Styles"',
+    },
+}
 SERVICE_MINUTES = {
     "Men's Cut": 45,
     "Beard Trim": 20,
@@ -189,6 +207,29 @@ async def taken_intervals(location: str, day_start: datetime) -> list:
             "start": {"$gte": day_start.astimezone(timezone.utc).isoformat(),
                       "$lt": day_end.astimezone(timezone.utc).isoformat()},
         },
+        {"_id": 0, "start": 1, "end": 1, "barber": 1},
+    ).to_list(500)
+    return [
+        (
+            datetime.fromisoformat(r["start"]),
+            datetime.fromisoformat(r["end"]),
+            r.get("barber", ""),
+        )
+        for r in rows
+    ]
+
+
+async def barber_intervals(barber: str, day_start: datetime) -> list:
+    if not barber:
+        return []
+    day_end = day_start + timedelta(days=1)
+    rows = await db.bookings.find(
+        {
+            "barber": barber,
+            "status": {"$ne": "cancelled"},
+            "start": {"$gte": day_start.astimezone(timezone.utc).isoformat(),
+                      "$lt": day_end.astimezone(timezone.utc).isoformat()},
+        },
         {"_id": 0, "start": 1, "end": 1},
     ).to_list(500)
     return [
@@ -197,13 +238,18 @@ async def taken_intervals(location: str, day_start: datetime) -> list:
     ]
 
 
-def slot_is_free(start: datetime, minutes: int, taken: list, chairs: int) -> bool:
+def slot_is_free(
+    start: datetime, minutes: int, taken: list, chairs: int, barber_busy: list = ()
+) -> bool:
     end = start + timedelta(minutes=minutes)
-    overlaps = sum(1 for s, e in taken if s < end and start < e)
-    return overlaps < chairs
+    if any(s < end and start < e for s, e in barber_busy):
+        return False
+    return len([1 for s, e, _ in taken if s < end and start < e]) < chairs
 
 
-def build_slots(day_start: datetime, minutes: int, taken: list, chairs: int) -> list:
+def build_slots(
+    day_start: datetime, minutes: int, taken: list, chairs: int, barber_busy: list = ()
+) -> list:
     cutoff = datetime.now(timezone.utc) + timedelta(minutes=LEAD_MINUTES)
     slots = []
     cursor = day_start.replace(hour=OPEN_HOUR)
@@ -215,7 +261,9 @@ def build_slots(day_start: datetime, minutes: int, taken: list, chairs: int) -> 
                 {
                     "start": utc_start.isoformat(),
                     "label": cursor.strftime("%-I:%M %p"),
-                    "available": slot_is_free(utc_start, minutes, taken, chairs),
+                    "available": slot_is_free(
+                        utc_start, minutes, taken, chairs, barber_busy
+                    ),
                 }
             )
         cursor += timedelta(minutes=SLOT_MINUTES)
@@ -558,14 +606,18 @@ async def delete_offer_lead(lead_id: str, user: dict = Depends(get_current_user)
 
 
 @api_router.get("/booking/availability")
-async def booking_availability(location: str, date: str, service: str):
+async def booking_availability(location: str, date: str, service: str, barber: str = ""):
     minutes = validate_booking_basics(location, service)
+    if barber and barber not in BARBERS[location]:
+        raise HTTPException(status_code=400, detail="That barber isn't at this shop.")
     day_start = parse_shop_day(date)
     taken = await taken_intervals(location, day_start)
-    slots = build_slots(day_start, minutes, taken, CHAIRS[location])
+    busy = await barber_intervals(barber, day_start)
+    slots = build_slots(day_start, minutes, taken, CHAIRS[location], busy)
     return {
         "location": location,
         "service": service,
+        "barber": barber,
         "date": date,
         "duration": minutes,
         "hours": f"{OPEN_HOUR}:00 - {CLOSE_HOUR}:00",
@@ -598,8 +650,17 @@ async def create_booking(payload: BookingCreate):
 
     day_start = local.replace(hour=0, minute=0, second=0, microsecond=0)
     taken = await taken_intervals(payload.location, day_start)
-    if not slot_is_free(start, minutes, taken, CHAIRS[payload.location]):
-        raise HTTPException(status_code=409, detail="That slot just filled up. Pick another time.")
+    barber = payload.barber.strip()
+    if barber and barber not in BARBERS[payload.location]:
+        raise HTTPException(status_code=400, detail="That barber isn't at this shop.")
+    busy = await barber_intervals(barber, day_start)
+    if not slot_is_free(start, minutes, taken, CHAIRS[payload.location], busy):
+        detail = (
+            f"{BARBERS[payload.location][barber]} just got booked for that time. Pick another slot."
+            if barber and any(s < start + timedelta(minutes=minutes) and start < e for s, e in busy)
+            else "That slot just filled up. Pick another time."
+        )
+        raise HTTPException(status_code=409, detail=detail)
 
     duplicate = await db.bookings.find_one(
         {
@@ -616,7 +677,8 @@ async def create_booking(payload: BookingCreate):
         "code": f"VB-{uuid.uuid4().hex[:5].upper()}",
         "location": payload.location,
         "service": payload.service,
-        "barber": payload.barber.strip(),
+        "barber": barber,
+        "barber_name": BARBERS[payload.location].get(barber, ""),
         "full_name": payload.full_name.strip(),
         "phone": payload.phone.strip(),
         "email": payload.email.strip(),

@@ -125,7 +125,7 @@ export const BookingsTable = ({ bookings, onStatus, onDelete }) => {
                     {shopName(b.location)}
                   </td>
                   <td className="px-4 py-4 text-xs text-slate-400">
-                    {b.barber || "First available"}
+                    {b.barber_name || b.barber || "First available"}
                   </td>
                   <td className="px-4 py-4 font-cond text-sm font-bold tracking-[0.1em] text-[#e2cf9e]">
                     {b.code}

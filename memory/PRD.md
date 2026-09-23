@@ -42,7 +42,12 @@ Cinematic, award-worthy site for a men's barber shop in Argyle and Lantana, Texa
 - 2026-06: **In-house booking engine as Plan B** (`/book`, lazy route). Real slot picker: America/Chicago, 8AM-7PM, 30-min grid, per-service duration, 60-min lead time, 30-day book-ahead, 3 chairs per shop so a slot closes only when all chairs overlap, per-shop isolation, duplicate guard on (location, start, phone). Endpoints: `GET /api/booking/availability`, `POST /api/booking`, `GET/PATCH/DELETE /api/admin/bookings`. Admin gets a third **Bookings** tab (confirm / cancel / delete; cancelling frees the slot). Every Book button still goes to GoHighLevel — the only route in is a discreet "Booking page not loading? Reserve here instead" link in the booking dialog. Offer code intentionally NOT auto-applied. Verified in iteration 19 (100% backend + frontend, zero bugs).
 
 ## Booking engine knobs (backend/server.py)
-`SHOP_TZ`, `OPEN_HOUR`, `CLOSE_HOUR`, `SLOT_MINUTES`, `LEAD_MINUTES`, `BOOK_AHEAD_DAYS`, `CHAIRS` (per-shop chair count), `SERVICE_MINUTES` (must stay in sync with `SERVICES` names in `src/data/site.js`). Barber is a free-text request field until the client supplies the roster — then swap it for a select and add per-barber slot blocking.
+`SHOP_TZ`, `OPEN_HOUR`, `CLOSE_HOUR`, `SLOT_MINUTES`, `LEAD_MINUTES`, `BOOK_AHEAD_DAYS`, `CHAIRS` (per-shop chair count), `SERVICE_MINUTES` (must stay in sync with `SERVICES` names in `src/data/site.js`), `BARBERS` (per-shop roster, must stay in sync with `BARBERS` in `src/data/site.js`).
+
+## Barber roster (2026-06, supplied by client from their GHL staff list)
+Argyle: Joe (A1 bald fade master), AJ (top 5 female barber in the nation), Ashley Parker, Claire Huggins, Trae (taper legend), Lee "The Fade & Taper King", Jason (Andis instructor 20+ yrs).
+Lantana/Bartonville: Lee, Jason, Joseline (award winning best female barber), Lexi "Styles".
+Lee and Jason work BOTH shops, so per-barber availability is checked across locations — booking Lee at Argyle also blocks Lee at Lantana for that overlap. Selecting "First available" falls back to the 3-chair capacity rule. No barber photos yet (client has them in GHL).
 - 2026-06: Cody Allen photo added; old bank storefront restored (strong Argyle local-SEO asset) as the Chapter 02 parallax photo and as gallery card 9. Gallery grid is now 3-up on desktop (perfect 3x3); on mobile the odd last card spans full width at 16/11. Old bank served locally as `/old-bank-400.webp` + `/old-bank-800.webp` with srcset
 
 ## Analytics rules (client requirement: nothing internal or test may be reported)

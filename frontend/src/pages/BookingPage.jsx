@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, Loader2, Phone, MapPin } from "lucide-react";
-import { BRAND, LOCATIONS, SERVICES } from "@/data/site";
+import { BRAND, LOCATIONS, SERVICES, barbersFor } from "@/data/site";
 import { useSeo } from "@/hooks/useSeo";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -29,6 +29,7 @@ const DAYS = dayList();
 
 export default function BookingPage() {  const [location, setLocation] = useState(LOCATIONS[0].id);
   const [service, setService] = useState(BOOKABLE[0]);
+  const [barber, setBarber] = useState("");
   const [date, setDate] = useState(DAYS[0].value);
   const [slots, setSlots] = useState([]);
   const [slot, setSlot] = useState(null);
@@ -40,7 +41,6 @@ export default function BookingPage() {  const [location, setLocation] = useStat
     full_name: "",
     phone: "",
     email: "",
-    barber: "",
     notes: "",
   });
 
@@ -58,7 +58,7 @@ export default function BookingPage() {  const [location, setLocation] = useStat
       const res = await fetch(
         `${API}/booking/availability?location=${location}&date=${date}&service=${encodeURIComponent(
           service,
-        )}`,
+        )}&barber=${barber}`,
       );
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Couldn't load times.");
@@ -70,7 +70,7 @@ export default function BookingPage() {  const [location, setLocation] = useStat
     } finally {
       setLoading(false);
     }
-  }, [location, date, service]);
+  }, [location, date, service, barber]);
 
   useEffect(() => {
     loadSlots();
@@ -88,7 +88,7 @@ export default function BookingPage() {  const [location, setLocation] = useStat
       const res = await fetch(`${API}/booking`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, location, service, start: slot }),
+        body: JSON.stringify({ ...form, location, service, barber, start: slot }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Couldn't book that time.");
@@ -119,8 +119,16 @@ export default function BookingPage() {  const [location, setLocation] = useStat
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
             {done.full_name}, you're down for{" "}
-            <span className="text-[#e2cf9e]">{done.service}</span> at our{" "}
-            {shop.label} shop on{" "}
+            <span className="text-[#e2cf9e]">{done.service}</span>
+            {done.barber_name ? (
+              <>
+                {" "}
+                with <span className="text-[#e2cf9e]">{done.barber_name}</span>
+              </>
+            ) : (
+              " with the first available barber"
+            )}{" "}
+            at our {shop.label} shop on{" "}
             <span className="text-[#e2cf9e]">
               {when.toLocaleString("en-US", {
                 weekday: "long",
@@ -206,7 +214,11 @@ export default function BookingPage() {  const [location, setLocation] = useStat
               <button
                 key={l.id}
                 type="button"
-                onClick={() => setLocation(l.id)}
+                onClick={() => {
+                  setLocation(l.id);
+                  if (!barbersFor(l.id).some((b) => b.id === barber))
+                    setBarber("");
+                }}
                 data-testid={`booking-shop-${l.id}`}
                 className={`border p-5 text-left transition-colors ${
                   location === l.id
@@ -251,7 +263,53 @@ export default function BookingPage() {  const [location, setLocation] = useStat
         </fieldset>
 
         <fieldset className="mt-12">
-          <legend className="label">03 · Day</legend>
+          <legend className="label">03 · Your barber</legend>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <button
+              type="button"
+              onClick={() => setBarber("")}
+              data-testid="booking-barber-any"
+              className={`border p-4 text-left transition-colors ${
+                barber === ""
+                  ? "border-[#c5a059] bg-[#c5a059]/[0.08]"
+                  : "border-white/[0.08] bg-white/[0.02] hover:border-[#c5a059]/45"
+              }`}
+            >
+              <p className="font-cond text-base font-bold uppercase tracking-wide text-[#f3ece0]">
+                First available
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                Whoever's open — fastest way into a chair.
+              </p>
+            </button>
+            {barbersFor(location).map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setBarber(b.id)}
+                data-testid={`booking-barber-${b.id}`}
+                className={`border p-4 text-left transition-colors ${
+                  barber === b.id
+                    ? "border-[#c5a059] bg-[#c5a059]/[0.08]"
+                    : "border-white/[0.08] bg-white/[0.02] hover:border-[#c5a059]/45"
+                }`}
+              >
+                <p className="font-cond text-base font-bold uppercase tracking-wide text-[#f3ece0]">
+                  {b.name}
+                </p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-[#c5a059]">
+                  {b.tagline}
+                </p>
+                <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+                  {b.bio}
+                </p>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="mt-12">
+          <legend className="label">04 · Day</legend>
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
             {DAYS.map((d) => (
               <button
@@ -280,7 +338,7 @@ export default function BookingPage() {  const [location, setLocation] = useStat
         </fieldset>
 
         <fieldset className="mt-12">
-          <legend className="label">04 · Open times</legend>
+          <legend className="label">05 · Open times</legend>
           {loading ? (
             <p className="mt-4 flex items-center gap-2 text-sm text-slate-400">
               <Loader2 size={15} className="animate-spin" /> Checking the books...
@@ -321,7 +379,7 @@ export default function BookingPage() {  const [location, setLocation] = useStat
         </fieldset>
 
         <fieldset className="mt-12">
-          <legend className="label">05 · Your details</legend>
+          <legend className="label">06 · Your details</legend>
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
             <input
               required
@@ -341,18 +399,11 @@ export default function BookingPage() {  const [location, setLocation] = useStat
               className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-[#c5a059]"
             />
             <input
-              type="email"
               value={form.email}
+              type="email"
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               placeholder="Email (optional)"
               data-testid="booking-email-input"
-              className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-[#c5a059]"
-            />
-            <input
-              value={form.barber}
-              onChange={(e) => setForm({ ...form, barber: e.target.value })}
-              placeholder="Barber request (or leave blank for first available)"
-              data-testid="booking-barber-input"
               className="h-12 w-full border border-white/10 bg-white/[0.03] px-4 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-[#c5a059]"
             />
             <textarea
