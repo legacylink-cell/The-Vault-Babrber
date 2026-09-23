@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { BookingDialog } from "@/components/BookingDialog";
 import { Reveal, MaskLine } from "@/components/Reveal";
 import { useSeo } from "@/hooks/useSeo";
-import { BRAND, LOCATIONS } from "@/data/site";
+import { BRAND, LOCATIONS, siteUrl } from "@/data/site";
 import { LEGAL_PAGES, LEGAL_UPDATED } from "@/data/legal";
 
 export default function LegalPage({ slug }) {
@@ -19,17 +19,17 @@ export default function LegalPage({ slug }) {
       0,
       300,
     ),
-    canonical: `https://www.vault.mozeid.com/${page.slug}`,
+    canonical: siteUrl(`/${page.slug}`),
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: page.title,
-      url: `https://www.vault.mozeid.com/${page.slug}`,
+      url: siteUrl(`/${page.slug}`),
       dateModified: "2026-06-01",
       isPartOf: {
         "@type": "WebSite",
         name: BRAND.name,
-        url: "https://www.vault.mozeid.com/",
+        url: siteUrl("/"),
       },
       publisher: {
         "@type": "HairSalon",

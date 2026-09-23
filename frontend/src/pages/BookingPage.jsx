@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, Loader2, Phone, MapPin } from "lucide-react";
-import { BRAND, LOCATIONS, SERVICES, barbersFor } from "@/data/site";
+import { BRAND, LOCATIONS, SERVICES, barbersFor, siteUrl } from "@/data/site";
 import { useSeo } from "@/hooks/useSeo";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -58,7 +58,7 @@ export default function BookingPage() {
     title: "Reserve a Chair | The Vault Barber Co. Argyle & Lantana TX",
     description:
       "Pick your shop, service and time at The Vault Barber Co. in Argyle or Lantana, Texas. Open every day 8AM-7PM, walk-ins welcome.",
-    canonical: "https://www.vault.mozeid.com/book",
+    canonical: siteUrl("/book"),
   });
 
   const loadSlots = useCallback(async () => {

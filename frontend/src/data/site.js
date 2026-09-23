@@ -250,7 +250,15 @@ export const HERO_SRCSET_WEBP =
 export const HERO_SRCSET_JPG =
   "/hero-640.jpg 640w, /hero-960.jpg 960w, /hero-1280.jpg 1280w";
 export const HERO_IMG = "/hero-960.jpg";
-export const HERO_OG = "https://www.vault.mozeid.com/og-share.jpg";
+
+// Single source of truth for the public origin. Flip with:
+//   node frontend/scripts/set-domain.js https://thevaultbarberco.com
+export const SITE_URL = (
+  process.env.REACT_APP_SITE_URL || "https://www.vault.mozeid.com"
+).replace(/\/+$/, "");
+export const siteUrl = (path = "/") =>
+  `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+export const HERO_OG = `${SITE_URL}/og-share.jpg`;
 
 export const CHAPTERS = [
   {

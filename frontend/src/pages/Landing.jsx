@@ -14,6 +14,7 @@ import { MobileBookBar } from "@/components/MobileBookBar";
 import { BookingDialog } from "@/components/BookingDialog";
 import { OfferFlyer } from "@/components/OfferFlyer";
 import { useSeo } from "@/hooks/useSeo";
+import { siteUrl } from "@/data/site";
 
 export default function Landing() {
   const [booking, setBooking] = useState(false);
@@ -24,7 +25,7 @@ export default function Landing() {
       "The Vault Barber Co | #1 Barber Shop in Argyle & Lantana, TX",
     description:
       "Argyle & Lantana's top-rated men's barber shop · 4.9★ from 403+ Google reviews. Precision skin fades, beard sculpting, hot towel straight razor shaves & kids cuts. Open every day 8AM-7PM.",
-    canonical: "https://www.vault.mozeid.com/",
+    canonical: siteUrl("/"),
   });
 
   return (

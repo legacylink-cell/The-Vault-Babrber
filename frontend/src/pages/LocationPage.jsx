@@ -34,6 +34,7 @@ import {
   SOCIALS,
   SERVICE_OFFERS,
   SERVICES,
+  siteUrl,
 } from "@/data/site";
 
 export default function LocationPage({ slug }) {
@@ -46,16 +47,16 @@ export default function LocationPage({ slug }) {
   useSeo({
     title: page.seoTitle,
     description: page.seoDescription,
-    canonical: `https://www.vault.mozeid.com/${page.slug}`,
+    canonical: siteUrl(`/${page.slug}`),
     schema: {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "HairSalon",
           additionalType: "https://schema.org/BarberShop",
-          "@id": `https://www.vault.mozeid.com/${page.slug}#shop`,
+          "@id": siteUrl(`/${page.slug}#shop`),
           name: `The Vault Barber Co. · ${loc.city}`,
-          url: `https://www.vault.mozeid.com/${page.slug}`,
+          url: siteUrl(`/${page.slug}`),
           image: HERO_OG,
           telephone: loc.tel,
           priceRange: "$$",
@@ -146,13 +147,13 @@ export default function LocationPage({ slug }) {
               "@type": "ListItem",
               position: 1,
               name: "Home",
-              item: "https://www.vault.mozeid.com/",
+              item: siteUrl("/"),
             },
             {
               "@type": "ListItem",
               position: 2,
               name: loc.city,
-              item: `https://www.vault.mozeid.com/${page.slug}`,
+              item: siteUrl(`/${page.slug}`),
             },
           ],
         },
