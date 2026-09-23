@@ -16,6 +16,7 @@ import bcrypt
 import jwt
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
+import httpx
 
 
 # MongoDB connection
@@ -80,6 +81,10 @@ class BookingCreate(BaseModel):
 
 class BookingStatus(BaseModel):
     status: str = Field(max_length=20)
+
+
+class BookingModePayload(BaseModel):
+    mode: str = Field(max_length=10)
 
 
 class TrackPayload(BaseModel):
@@ -175,6 +180,52 @@ SERVICE_MINUTES = {
     "Women's Cut & Style": 60,
 }
 BOOKING_STATUSES = ("pending", "confirmed", "cancelled")
+BOOKING_MODES = ("auto", "ghl", "direct")
+GHL_BOOKING_URLS = (
+    "https://thevaultbarberco.com/appointmentbooking-5117-8083",
+    "https://thevaultbarberco.com/appointmentbooking-5117-8083-757011",
+)
+_ghl_health = {"checked_at": None, "ok": True}
+
+
+async def ghl_reachable() -> bool:
+    """Cached reachability probe for the GoHighLevel funnel (5 min TTL)."""
+    now = datetime.now(timezone.utc)
+    last = _ghl_health["checked_at"]
+    if last and (now - last).total_seconds() < 300:
+        return _ghl_health["ok"]
+    ok = False
+    try:
+        async with httpx.AsyncClient(timeout=6.0, follow_redirects=True) as client:
+            for url in GHL_BOOKING_URLS:
+                try:
+                    res = await client.get(url)
+                except httpx.HTTPError:
+                    continue
+                if res.status_code < 400:
+                    ok = True
+                    break
+    except Exception:
+        ok = False
+    _ghl_health.update(checked_at=now, ok=ok)
+    return ok
+
+
+async def booking_mode_state() -> dict:
+    row = await db.settings.find_one({"key": "booking_mode"}, {"_id": 0})
+    mode = row["mode"] if row and row.get("mode") in BOOKING_MODES else "auto"
+    ghl_ok = await ghl_reachable() if mode == "auto" else _ghl_health["ok"]
+    effective = mode
+    if mode == "auto":
+        effective = "ghl" if ghl_ok else "direct"
+    return {
+        "mode": mode,
+        "ghl_ok": ghl_ok,
+        "effective": effective,
+        "checked_at": _ghl_health["checked_at"].isoformat()
+        if _ghl_health["checked_at"]
+        else None,
+    }
 
 
 def parse_shop_day(date_str: str) -> datetime:
@@ -692,6 +743,27 @@ async def create_booking(payload: BookingCreate):
     await db.bookings.insert_one(doc)
     doc.pop("_id", None)
     return doc
+
+
+@api_router.get("/booking/mode")
+async def get_booking_mode():
+    return await booking_mode_state()
+
+
+@api_router.put("/admin/booking-mode")
+async def set_booking_mode(
+    payload: BookingModePayload, user: dict = Depends(get_current_user)
+):
+    if payload.mode not in BOOKING_MODES:
+        raise HTTPException(status_code=400, detail="Unknown booking mode.")
+    await db.settings.update_one(
+        {"key": "booking_mode"},
+        {"$set": {"mode": payload.mode, "updated_at": datetime.now(timezone.utc).isoformat()}},
+        upsert=True,
+    )
+    if payload.mode == "auto":
+        _ghl_health["checked_at"] = None
+    return await booking_mode_state()
 
 
 @api_router.get("/admin/bookings")

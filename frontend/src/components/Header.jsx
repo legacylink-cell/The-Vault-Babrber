@@ -3,6 +3,7 @@ import { m, AnimatePresence } from "framer-motion";
 import { Menu, X, Star, Phone } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { BRAND, LOCATIONS } from "../data/site";
+import { useBookingMode } from "../hooks/useBookingMode";
 
 const NAV = [
   { label: "The Shop", href: "#manifesto" },
@@ -16,6 +17,7 @@ export const Header = ({ onBook }) => {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { bookProps } = useBookingMode();
   const href = (hash) => (pathname === "/" ? hash : `/${hash}`);
 
   useEffect(() => {
@@ -123,9 +125,7 @@ export const Header = ({ onBook }) => {
                 {LOCATIONS.map((l) => (
                   <a
                     key={l.id}
-                    href={l.booking}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...bookProps(l)}
                     onClick={() => setOpen(false)}
                     data-testid={`mobile-menu-book-${l.id}`}
                     className="bg-[#c5a059] py-3.5 text-center font-cond text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0d12]"

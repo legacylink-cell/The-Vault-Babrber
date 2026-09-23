@@ -21,6 +21,7 @@ import { BookingDialog } from "@/components/BookingDialog";
 import { OfferFlyer } from "@/components/OfferFlyer";
 import { Reveal, MaskLine, SectionLabel } from "@/components/Reveal";
 import { useSeo } from "@/hooks/useSeo";
+import { useBookingMode } from "@/hooks/useBookingMode";
 import {
   BRAND,
   GALLERY,
@@ -37,6 +38,7 @@ import {
 
 export default function LocationPage({ slug }) {
   const [booking, setBooking] = useState(false);
+  const { bookProps } = useBookingMode();
   const page = LOCATION_PAGES[slug];
   const loc = LOCATIONS.find((l) => l.id === page.locationId);
   const other = LOCATION_PAGES[slug === "argyle" ? "lantana" : "argyle"];
@@ -227,9 +229,7 @@ export default function LocationPage({ slug }) {
             <div className="flex flex-col gap-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <a
-                  href={loc.booking}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookProps(loc)}
                   data-testid={`page-book-${slug}`}
                   className="sheen flex min-h-[58px] items-center justify-center gap-1.5 whitespace-nowrap bg-[#c5a059] px-6 font-cond text-[13px] font-bold uppercase tracking-[0.16em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b]"
                 >
@@ -370,9 +370,7 @@ export default function LocationPage({ slug }) {
             {SERVICES.map((s, i) => (
               <Reveal key={s.no} delay={Math.min(i * 0.06, 0.3)}>
                 <a
-                  href={loc.booking}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookProps(loc)}
                   data-testid={`page-service-${slug}-${s.no}`}
                   className="group flex h-full flex-col justify-between border border-white/[0.08] bg-white/[0.02] p-6 transition-colors duration-500 hover:border-[#c5a059]/45"
                 >

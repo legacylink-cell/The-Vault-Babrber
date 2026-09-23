@@ -27,9 +27,19 @@ const dayList = () => {
 
 const DAYS = dayList();
 
-export default function BookingPage() {  const [location, setLocation] = useState(LOCATIONS[0].id);
+const params = () => new URLSearchParams(window.location.search);
+
+export default function BookingPage() {
+  const [location, setLocation] = useState(() => {
+    const shop = params().get("shop");
+    return LOCATIONS.some((l) => l.id === shop) ? shop : LOCATIONS[0].id;
+  });
   const [service, setService] = useState(BOOKABLE[0]);
-  const [barber, setBarber] = useState("");
+  const [barber, setBarber] = useState(() => {
+    const wanted = params().get("barber") || "";
+    const shop = params().get("shop") || LOCATIONS[0].id;
+    return barbersFor(shop).some((b) => b.id === wanted) ? wanted : "";
+  });
   const [date, setDate] = useState(DAYS[0].value);
   const [slots, setSlots] = useState([]);
   const [slot, setSlot] = useState(null);

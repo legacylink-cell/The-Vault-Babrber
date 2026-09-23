@@ -9,8 +9,12 @@ import {
 import { Link } from "react-router-dom";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { BRAND, LOCATIONS } from "../data/site";
+import { useBookingMode } from "../hooks/useBookingMode";
 
-export const Locations = () => (
+export const Locations = () => {
+  const { bookProps } = useBookingMode();
+
+  return (
   <section
     id="locations"
     data-testid="location-selector-section"
@@ -70,9 +74,7 @@ export const Locations = () => (
 
               <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
                 <a
-                  href={l.booking}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookProps(l)}
                   data-testid={`location-book-${l.id}`}
                   className="sheen flex min-h-[56px] items-center justify-center gap-1.5 whitespace-nowrap bg-[#c5a059] px-7 font-cond text-[13px] font-bold uppercase tracking-[0.16em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d8b46b]"
                 >
@@ -145,4 +147,5 @@ export const Locations = () => (
       </Reveal>
     </div>
   </section>
-);
+  );
+};

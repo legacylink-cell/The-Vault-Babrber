@@ -15,6 +15,7 @@ import { BRAND } from "@/data/site";
 import { Dashboard } from "@/components/admin/Dashboard";
 import { LeadsTable } from "@/components/admin/LeadsTable";
 import { BookingsTable } from "@/components/admin/BookingsTable";
+import { BookingModeSwitch } from "@/components/admin/BookingModeSwitch";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const TOKEN_KEY = "vault_admin_token";
@@ -35,6 +36,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
   const [busy, setBusy] = useState(false);
   const [leads, setLeads] = useState(null);
   const [bookings, setBookings] = useState(null);
+  const [bookingMode, setBookingMode] = useState(null);
   const [stats, setStats] = useState(null);
   const [days, setDays] = useState(30);
 
@@ -43,10 +45,11 @@ export default function AdminPortal({ tab = "dashboard" }) {
       setBusy(true);
       try {
         const opts = { headers: { Authorization: `Bearer ${t}` } };
-        const [leadRes, statRes, bookRes] = await Promise.all([
+        const [leadRes, statRes, bookRes, modeRes] = await Promise.all([
           fetch(`${API}/admin/offer-leads`, opts),
           fetch(`${API}/admin/analytics?days=${range}`, opts),
           fetch(`${API}/admin/bookings`, opts),
+          fetch(`${API}/booking/mode`),
         ]);
         if (leadRes.status === 401 || statRes.status === 401) {
           localStorage.removeItem(TOKEN_KEY);
@@ -64,6 +67,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
         setLeads(leadData.leads);
         setStats(statData);
         setBookings(bookData.bookings);
+        if (modeRes.ok) setBookingMode(await modeRes.json());
         setError("");
       } catch (e) {
         setError(e.message || "Couldn't load data.");
@@ -150,6 +154,25 @@ export default function AdminPortal({ tab = "dashboard" }) {
       return;
     }
     setBookings((prev) => prev.filter((b) => b.id !== id));
+    setError("");
+  };
+
+  const changeBookingMode = async (mode) => {
+    const res = await fetch(`${API}/admin/booking-mode`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ mode }),
+    });
+    if (res.status === 401) return expireSession();
+    if (!res.ok) {
+      setError("Couldn't change the booking mode.");
+      return;
+    }
+    setBookingMode(await res.json());
+    sessionStorage.removeItem("vault_booking_mode");
     setError("");
   };
 
@@ -325,11 +348,19 @@ export default function AdminPortal({ tab = "dashboard" }) {
               <LeadsTable leads={leads} onDelete={removeLead} />
             )}
             {view === "bookings" && bookings && (
-              <BookingsTable
-                bookings={bookings}
-                onStatus={setBookingStatus}
-                onDelete={removeBooking}
-              />
+              <>
+                <BookingModeSwitch
+                  state={bookingMode}
+                  onChange={changeBookingMode}
+                />
+                <div className="mt-6">
+                  <BookingsTable
+                    bookings={bookings}
+                    onStatus={setBookingStatus}
+                    onDelete={removeBooking}
+                  />
+                </div>
+              </>
             )}
           </>
         )}

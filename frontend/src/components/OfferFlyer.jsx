@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { X, Scissors, Check, Loader2 } from "lucide-react";
 import { LOCATIONS } from "../data/site";
+import { useBookingMode } from "../hooks/useBookingMode";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const KEY = "vault_offer_state";
@@ -19,6 +20,7 @@ export const OfferFlyer = () => {
     location: LOCATIONS[0].id,
   });
   const nameRef = useRef(null);
+  const { bookProps } = useBookingMode();
 
   useEffect(() => {
     if (localStorage.getItem(KEY) === "done") return;
@@ -174,12 +176,10 @@ export const OfferFlyer = () => {
                   {claimed}
                 </p>
                 <a
-                  href={
-                    LOCATIONS.find((l) => l.id === form.location)?.booking ||
-                    LOCATIONS[0].booking
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookProps(
+                    LOCATIONS.find((l) => l.id === form.location) ||
+                      LOCATIONS[0],
+                  )}
                   data-testid="offer-flyer-book-now"
                   className="mt-5 flex min-h-[50px] items-center justify-center bg-[#c5a059] font-cond text-[12px] font-bold uppercase tracking-[0.2em] text-[#0a0d12]"
                 >

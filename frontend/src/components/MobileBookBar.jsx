@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Phone } from "lucide-react";
 import { LOCATIONS } from "../data/site";
+import { useBookingMode } from "../hooks/useBookingMode";
 
 export const MobileBookBar = () => {
   const [show, setShow] = useState(false);
+  const { bookProps } = useBookingMode();
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 260);
@@ -37,9 +39,7 @@ export const MobileBookBar = () => {
             {LOCATIONS.map((l, i) => (
               <a
                 key={l.id}
-                href={l.booking}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...bookProps(l)}
                 data-testid={`mobile-bar-book-${l.id}`}
                 className={`flex min-h-[52px] flex-1 items-center justify-center px-2 text-center font-cond text-[13px] font-bold uppercase leading-none tracking-[0.12em] ${
                   i === 0

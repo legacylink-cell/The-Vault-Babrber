@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
 import { Star, ArrowDown, Clock } from "lucide-react";
 import { useDesktop } from "../hooks/useDesktop";
+import { useBookingMode } from "../hooks/useBookingMode";
 import {
   BRAND,
   HERO_IMG,
@@ -15,6 +16,7 @@ const LINES = ["THE", "VAULT", "BARBER CO."];
 export const Hero = ({ onBook }) => {
   const ref = useRef(null);
   const isDesktop = useDesktop();
+  const { bookProps } = useBookingMode();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -118,9 +120,7 @@ export const Hero = ({ onBook }) => {
               {LOCATIONS.map((l) => (
                 <a
                   key={l.id}
-                  href={l.booking}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...bookProps(l)}
                   data-testid={`hero-book-${l.id}`}
                   className={`sheen group flex min-h-[58px] flex-1 items-center justify-center whitespace-nowrap px-5 text-center font-cond text-[13px] font-bold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 sm:px-6 sm:tracking-[0.2em] ${
                     l.id === "argyle"

@@ -2,8 +2,12 @@ import { m, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { X, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { LOCATIONS } from "../data/site";
+import { useBookingMode } from "../hooks/useBookingMode";
 
-export const BookingDialog = ({ open, onClose }) => (
+export const BookingDialog = ({ open, onClose }) => {
+  const { direct, bookProps } = useBookingMode();
+
+  return (
   <AnimatePresence>
     {open && (
       <m.div
@@ -68,9 +72,7 @@ export const BookingDialog = ({ open, onClose }) => (
                     </a>
                   </div>
                   <a
-                    href={l.booking}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...bookProps(l)}
                     data-testid={`dialog-book-${l.id}`}
                     className="flex min-h-[48px] w-full shrink-0 items-center justify-center bg-[#c5a059] px-5 font-cond text-[12px] font-bold uppercase tracking-[0.18em] text-[#0a0d12] transition-all duration-300 group-hover:bg-[#d8b46b] sm:w-auto"
                   >
@@ -85,16 +87,27 @@ export const BookingDialog = ({ open, onClose }) => (
             Walk-ins welcome · Open every day 8AM to 7PM
           </p>
 
-          <Link
-            to="/book"
-            data-testid="dialog-book-direct"
-            className="mt-4 inline-flex items-center gap-2 border-b border-[#c5a059]/40 pb-0.5 text-[11px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:border-[#c5a059] hover:text-[#d8b46b]"
-          >
-            Booking page not loading? Reserve here instead
-            <ArrowUpRight size={11} />
-          </Link>
+          {direct ? (
+            <p
+              data-testid="dialog-direct-note"
+              className="mt-4 border border-[#c5a059]/25 bg-[#c5a059]/[0.07] p-4 text-[11px] leading-relaxed uppercase tracking-[0.14em] text-[#e2cf9e]"
+            >
+              Booking direct with the shop · your chair is confirmed by our front
+              desk
+            </p>
+          ) : (
+            <Link
+              to="/book"
+              data-testid="dialog-book-direct"
+              className="mt-4 inline-flex items-center gap-2 border-b border-[#c5a059]/40 pb-0.5 text-[11px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:border-[#c5a059] hover:text-[#d8b46b]"
+            >
+              Booking page not loading? Reserve here instead
+              <ArrowUpRight size={11} />
+            </Link>
+          )}
         </m.div>
       </m.div>
     )}
   </AnimatePresence>
-);
+  );
+};
