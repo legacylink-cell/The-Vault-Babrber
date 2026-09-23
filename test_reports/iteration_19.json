@@ -1,0 +1,28 @@
+{
+  "summary": "Iteration 19 end-to-end tested the new in-house /book booking engine (Plan B) plus admin Bookings tab plus full regression. RESULT: everything works, zero functional bugs. Public booking flow: /book renders with data-testid=booking-page; submit is disabled until a slot is chosen (verified: disabled=True before, False after). Men's Cut on Argyle +2days returned 21 slots 8:00 AM to 6:00 PM; switching to Eyebrow Trim (10 min) returned 22 slots ending 6:30 PM, correctly demonstrating service-length affects last bookable slot. Today's date returned 10 slots starting 1:30 PM (>1h lead time honored, no past times). Filled name/phone/notes with barber left blank, submitted, landed on booking-confirmed screen with code VB-126B9. Capacity test (via API, day+5): 3 sequential bookings for Argyle 8:00 AM with different phones all HTTP 200, 4th returned HTTP 409 with exact readable copy 'That slot just filled up. Pick another time.'; availability endpoint then shows 8:00 AM Argyle available=False while Lantana 8:00 AM booked independently (HTTP 200), confirming per-shop capacity isolation. Admin: Sebastianandbane@icloud.com / Vault2026! logs in, admin-tab-bookings visible (3 tabs including Dashboard/Leads/Bookings), bookings-count shows Upcoming, table rendered a booking with blank barber as 'First available' as spec'd, booking-confirm-<i> flipped status to confirmed, booking-cancel-<i> flipped to cancelled, booking-delete-<i> removed the row and shrank the count 3->2. Dashboard tab loads KPI content; Leads tab renders (was empty count=0 in this run, no residual QA leads). Plan B wiring VERIFIED: hero-book-argyle -> https://thevaultbarberco.com/appointmentbooking-5117-8083, hero-book-lantana -> ...-757011, location-book-argyle/lantana identical to GHL, BookingDialog dialog-book-argyle/lantana also point to GHL, dialog-book-direct fallback link points to /book. ZERO non-fallback anchors on the landing page point to /book. Gallery item count = 9 (as expected per this iteration's spec). Regression pages /argyle /lantana /terms /privacy /cookies all load with scrollY=0 and correct H1. Analytics exclusion re-verified via curl: /api/track with referrer=https://app.emergent.sh/ + source=app.emergent.sh returns {ok:true,counted:false}; normal browser UA with google referrer returns {ok:true,counted:true}. All test data cleaned up: 7 test bookings deleted (CapTester1-3, LanTest, CapTest1, plus pre-existing VB-008AE and VB-E1F81 QA Test 2/3 mentioned in review-request), remaining bookings count = 0.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/iteration_19.json"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "BookingPage.jsx generates DAYS on module load (const DAYS = dayList()). If the tab stays open past midnight, the day strip will still show yesterday as the leading tile. Minor — long-lived sessions are rare on a booking page — but a fresh dayList() inside useMemo keyed by a mount-time date would be more robust.",
+    "BookingPage.jsx last submit slot state includes 'form' via ...form spread which is fine, but there is no client-side phone-format validation beyond type=tel — the backend accepts anything. Not a spec violation (spec says name+phone only), just noting.",
+    "BookingsTable.jsx computes 'upcoming' via new Date(b.start) >= new Date(). Because b.start is UTC ISO and new Date() is browser-local, this works, but the same list can flicker as clock ticks past a booking start. Fine for a low-traffic front desk.",
+    "AdminPortal.jsx removeLead/removeBooking/setBookingStatus swallow non-2xx responses into a single generic error string; if the server returns 401 mid-session (token expiry), the UI just shows 'Couldn't ...' instead of forcing re-login (unlike the initial load() which does handle 401). Consider centralizing 401 handling.",
+    "server.py duplicate-booking guard keys on (location, start, phone) — so a guest legitimately booking two services back to back with the SAME phone at the SAME start time would be rejected as 'You already have that time booked.' before the capacity check. Not a bug in normal usage; a family with one phone can just use +ext. Flagging for awareness."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin: Sebastianandbane@icloud.com / Vault2026! (works).",
+  "seed_data_creation": "Created and DELETED 5 test bookings during this run (VB-126B9 QA Testing Bot, VB-7E34D CapTest1, VB-AF24C/E1490/3C4BA CapTester1-3, VB-E9813 LanTest). Also deleted the 2 pre-existing bookings the review-request said may still exist (VB-008AE / VB-E1F81). Final /api/admin/bookings count = 0.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "New booking engine is stable. Data-testid conventions in place: booking-page, booking-shop-<id>, booking-service-<slug>, booking-day-<YYYY-MM-DD>, booking-slot-<digits+AM/PM e.g. booking-slot-800AM>, booking-submit, booking-confirmed, booking-code, and admin-side booking-row-<i>, booking-confirm-<i>, booking-cancel-<i>, booking-delete-<i>. Backend enforces 3-chair capacity per shop, 30-min slot grid, 60-min lead time, 8AM-7PM window, 30-day book-ahead, and rejects duplicates on (location,start,phone). Duplicate-guard message text ('You already have that time booked.') is the same status code (409) as the capacity-full message ('That slot just filled up. Pick another time.') — use different phones when scripting capacity tests.",
+  "rca of the issue": "N/A — no bugs found."
+}

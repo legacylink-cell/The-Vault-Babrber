@@ -27,8 +27,7 @@ const dayList = () => {
 
 const DAYS = dayList();
 
-export default function BookingPage() {
-  const [location, setLocation] = useState(LOCATIONS[0].id);
+export default function BookingPage() {  const [location, setLocation] = useState(LOCATIONS[0].id);
   const [service, setService] = useState(BOOKABLE[0]);
   const [date, setDate] = useState(DAYS[0].value);
   const [slots, setSlots] = useState([]);

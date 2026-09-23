@@ -99,11 +99,18 @@ export default function AdminPortal({ tab = "dashboard" }) {
     }
   };
 
+  const expireSession = () => {
+    localStorage.removeItem(TOKEN_KEY);
+    setToken(null);
+    setError("Session expired. Please sign in again.");
+  };
+
   const removeLead = async (id) => {
     const res = await fetch(`${API}/admin/offer-leads/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
+    if (res.status === 401) return expireSession();
     if (!res.ok) {
       setError("Couldn't delete that lead. Try refreshing.");
       return;
@@ -121,6 +128,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
       },
       body: JSON.stringify({ status }),
     });
+    if (res.status === 401) return expireSession();
     if (!res.ok) {
       setError("Couldn't update that booking.");
       return;
@@ -136,6 +144,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
+    if (res.status === 401) return expireSession();
     if (!res.ok) {
       setError("Couldn't delete that booking.");
       return;
