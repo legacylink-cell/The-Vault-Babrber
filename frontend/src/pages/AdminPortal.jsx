@@ -9,10 +9,12 @@ import {
   ArrowLeft,
   BarChart3,
   Inbox,
+  CalendarCheck,
 } from "lucide-react";
 import { BRAND } from "@/data/site";
 import { Dashboard } from "@/components/admin/Dashboard";
 import { LeadsTable } from "@/components/admin/LeadsTable";
+import { BookingsTable } from "@/components/admin/BookingsTable";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const TOKEN_KEY = "vault_admin_token";
@@ -32,6 +34,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [leads, setLeads] = useState(null);
+  const [bookings, setBookings] = useState(null);
   const [stats, setStats] = useState(null);
   const [days, setDays] = useState(30);
 
@@ -40,9 +43,10 @@ export default function AdminPortal({ tab = "dashboard" }) {
       setBusy(true);
       try {
         const opts = { headers: { Authorization: `Bearer ${t}` } };
-        const [leadRes, statRes] = await Promise.all([
+        const [leadRes, statRes, bookRes] = await Promise.all([
           fetch(`${API}/admin/offer-leads`, opts),
           fetch(`${API}/admin/analytics?days=${range}`, opts),
+          fetch(`${API}/admin/bookings`, opts),
         ]);
         if (leadRes.status === 401 || statRes.status === 401) {
           localStorage.removeItem(TOKEN_KEY);
@@ -50,13 +54,16 @@ export default function AdminPortal({ tab = "dashboard" }) {
           setError("Session expired. Please sign in again.");
           return;
         }
-        if (!leadRes.ok || !statRes.ok) throw new Error("Couldn't load data.");
-        const [leadData, statData] = await Promise.all([
+        if (!leadRes.ok || !statRes.ok || !bookRes.ok)
+          throw new Error("Couldn't load data.");
+        const [leadData, statData, bookData] = await Promise.all([
           leadRes.json(),
           statRes.json(),
+          bookRes.json(),
         ]);
         setLeads(leadData.leads);
         setStats(statData);
+        setBookings(bookData.bookings);
         setError("");
       } catch (e) {
         setError(e.message || "Couldn't load data.");
@@ -105,16 +112,50 @@ export default function AdminPortal({ tab = "dashboard" }) {
     setError("");
   };
 
+  const setBookingStatus = async (id, status) => {
+    const res = await fetch(`${API}/admin/bookings/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ status }),
+    });
+    if (!res.ok) {
+      setError("Couldn't update that booking.");
+      return;
+    }
+    setBookings((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, status } : b)),
+    );
+    setError("");
+  };
+
+  const removeBooking = async (id) => {
+    const res = await fetch(`${API}/admin/bookings/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      setError("Couldn't delete that booking.");
+      return;
+    }
+    setBookings((prev) => prev.filter((b) => b.id !== id));
+    setError("");
+  };
+
   const logout = () => {
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
     setLeads(null);
+    setBookings(null);
     setStats(null);
   };
 
   const tabs = [
     { id: "dashboard", label: "Dashboard", Icon: BarChart3 },
     { id: "leads", label: "Leads", Icon: Inbox },
+    { id: "bookings", label: "Bookings", Icon: CalendarCheck },
   ];
 
   return (
@@ -273,6 +314,13 @@ export default function AdminPortal({ tab = "dashboard" }) {
             )}
             {view === "leads" && leads && (
               <LeadsTable leads={leads} onDelete={removeLead} />
+            )}
+            {view === "bookings" && bookings && (
+              <BookingsTable
+                bookings={bookings}
+                onStatus={setBookingStatus}
+                onDelete={removeBooking}
+              />
             )}
           </>
         )}

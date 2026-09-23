@@ -15,6 +15,7 @@ import uuid
 import bcrypt
 import jwt
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 
 
 # MongoDB connection
@@ -62,6 +63,23 @@ class OfferLead(OfferLeadCreate):
 class LoginPayload(BaseModel):
     email: EmailStr
     password: str
+
+
+class BookingCreate(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    location: str = Field(max_length=40)
+    service: str = Field(max_length=60)
+    start: str = Field(max_length=40)
+    full_name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(min_length=7, max_length=25)
+    email: str = Field(default="", max_length=120)
+    barber: str = Field(default="", max_length=60)
+    notes: str = Field(default="", max_length=300)
+
+
+class BookingStatus(BaseModel):
+    status: str = Field(max_length=20)
 
 
 class TrackPayload(BaseModel):
@@ -120,6 +138,89 @@ BOT_MARKERS = (
     "uptime",
 )
 CONVERSION_EVENTS = {"booking_click", "call_click", "offer_claim", "directions_click"}
+
+# ── In-house booking (plan B while GoHighLevel owns the main funnel) ───────
+SHOP_TZ = ZoneInfo("America/Chicago")
+OPEN_HOUR = 8
+CLOSE_HOUR = 19
+SLOT_MINUTES = 30
+LEAD_MINUTES = 60
+BOOK_AHEAD_DAYS = 30
+CHAIRS = {"argyle": 3, "lantana": 3}
+SERVICE_MINUTES = {
+    "Men's Cut": 45,
+    "Beard Trim": 20,
+    "Hot Towel Shave": 30,
+    "Eyebrow Trim": 15,
+    "Kid's Cut": 30,
+    "Shampoo & Style": 30,
+    "Women's Cut & Style": 60,
+}
+BOOKING_STATUSES = ("pending", "confirmed", "cancelled")
+
+
+def parse_shop_day(date_str: str) -> datetime:
+    try:
+        day = datetime.strptime(date_str, "%Y-%m-%d").date()
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Use a YYYY-MM-DD date.")
+    today = datetime.now(SHOP_TZ).date()
+    if day < today or day > today + timedelta(days=BOOK_AHEAD_DAYS):
+        raise HTTPException(
+            status_code=400, detail=f"Pick a date within the next {BOOK_AHEAD_DAYS} days."
+        )
+    return datetime.combine(day, datetime.min.time(), tzinfo=SHOP_TZ)
+
+
+def validate_booking_basics(location: str, service: str) -> int:
+    if location not in CHAIRS:
+        raise HTTPException(status_code=400, detail="Unknown shop.")
+    if service not in SERVICE_MINUTES:
+        raise HTTPException(status_code=400, detail="Unknown service.")
+    return SERVICE_MINUTES[service]
+
+
+async def taken_intervals(location: str, day_start: datetime) -> list:
+    day_end = day_start + timedelta(days=1)
+    rows = await db.bookings.find(
+        {
+            "location": location,
+            "status": {"$ne": "cancelled"},
+            "start": {"$gte": day_start.astimezone(timezone.utc).isoformat(),
+                      "$lt": day_end.astimezone(timezone.utc).isoformat()},
+        },
+        {"_id": 0, "start": 1, "end": 1},
+    ).to_list(500)
+    return [
+        (datetime.fromisoformat(r["start"]), datetime.fromisoformat(r["end"]))
+        for r in rows
+    ]
+
+
+def slot_is_free(start: datetime, minutes: int, taken: list, chairs: int) -> bool:
+    end = start + timedelta(minutes=minutes)
+    overlaps = sum(1 for s, e in taken if s < end and start < e)
+    return overlaps < chairs
+
+
+def build_slots(day_start: datetime, minutes: int, taken: list, chairs: int) -> list:
+    cutoff = datetime.now(timezone.utc) + timedelta(minutes=LEAD_MINUTES)
+    slots = []
+    cursor = day_start.replace(hour=OPEN_HOUR)
+    close = day_start.replace(hour=CLOSE_HOUR)
+    while cursor + timedelta(minutes=minutes) <= close:
+        utc_start = cursor.astimezone(timezone.utc)
+        if utc_start >= cutoff:
+            slots.append(
+                {
+                    "start": utc_start.isoformat(),
+                    "label": cursor.strftime("%-I:%M %p"),
+                    "available": slot_is_free(utc_start, minutes, taken, chairs),
+                }
+            )
+        cursor += timedelta(minutes=SLOT_MINUTES)
+    return slots
+
 
 
 def is_countable(payload: TrackPayload, user_agent: str) -> bool:
@@ -456,6 +557,111 @@ async def delete_offer_lead(lead_id: str, user: dict = Depends(get_current_user)
     return {"deleted": lead_id}
 
 
+@api_router.get("/booking/availability")
+async def booking_availability(location: str, date: str, service: str):
+    minutes = validate_booking_basics(location, service)
+    day_start = parse_shop_day(date)
+    taken = await taken_intervals(location, day_start)
+    slots = build_slots(day_start, minutes, taken, CHAIRS[location])
+    return {
+        "location": location,
+        "service": service,
+        "date": date,
+        "duration": minutes,
+        "hours": f"{OPEN_HOUR}:00 - {CLOSE_HOUR}:00",
+        "slots": slots,
+    }
+
+
+@api_router.post("/booking")
+async def create_booking(payload: BookingCreate):
+    minutes = validate_booking_basics(payload.location, payload.service)
+    try:
+        start = datetime.fromisoformat(payload.start)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid time.")
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=timezone.utc)
+    start = start.astimezone(timezone.utc)
+
+    local = start.astimezone(SHOP_TZ)
+    if local.minute % SLOT_MINUTES or local.second:
+        raise HTTPException(status_code=400, detail="Pick one of the listed times.")
+    if local.hour < OPEN_HOUR or (
+        local + timedelta(minutes=minutes)
+    ) > local.replace(hour=CLOSE_HOUR, minute=0, second=0, microsecond=0):
+        raise HTTPException(status_code=400, detail="That time is outside shop hours.")
+    if start < datetime.now(timezone.utc) + timedelta(minutes=LEAD_MINUTES):
+        raise HTTPException(
+            status_code=400, detail="Please pick a time at least an hour out, or call the shop."
+        )
+
+    day_start = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    taken = await taken_intervals(payload.location, day_start)
+    if not slot_is_free(start, minutes, taken, CHAIRS[payload.location]):
+        raise HTTPException(status_code=409, detail="That slot just filled up. Pick another time.")
+
+    duplicate = await db.bookings.find_one(
+        {
+            "phone": payload.phone,
+            "start": start.isoformat(),
+            "status": {"$ne": "cancelled"},
+        }
+    )
+    if duplicate:
+        raise HTTPException(status_code=409, detail="You already have that time booked.")
+
+    doc = {
+        "id": str(uuid.uuid4()),
+        "code": f"VB-{uuid.uuid4().hex[:5].upper()}",
+        "location": payload.location,
+        "service": payload.service,
+        "barber": payload.barber.strip(),
+        "full_name": payload.full_name.strip(),
+        "phone": payload.phone.strip(),
+        "email": payload.email.strip(),
+        "notes": payload.notes.strip(),
+        "duration": minutes,
+        "start": start.isoformat(),
+        "end": (start + timedelta(minutes=minutes)).isoformat(),
+        "status": "pending",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.bookings.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api_router.get("/admin/bookings")
+async def admin_bookings(user: dict = Depends(get_current_user)):
+    rows = (
+        await db.bookings.find({}, {"_id": 0}).sort("start", -1).to_list(1000)
+    )
+    return {"count": len(rows), "bookings": rows}
+
+
+@api_router.patch("/admin/bookings/{booking_id}")
+async def update_booking_status(
+    booking_id: str, payload: BookingStatus, user: dict = Depends(get_current_user)
+):
+    if payload.status not in BOOKING_STATUSES:
+        raise HTTPException(status_code=400, detail="Unknown status.")
+    result = await db.bookings.update_one(
+        {"id": booking_id}, {"$set": {"status": payload.status}}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Booking not found.")
+    return {"id": booking_id, "status": payload.status}
+
+
+@api_router.delete("/admin/bookings/{booking_id}")
+async def delete_booking(booking_id: str, user: dict = Depends(get_current_user)):
+    result = await db.bookings.delete_one({"id": booking_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Booking not found.")
+    return {"deleted": booking_id}
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -480,6 +686,8 @@ async def startup():
     await db.site_events.create_index("day")
     await db.site_events.create_index("session_id")
     await db.site_events.create_index([("created_at", -1)])
+    await db.bookings.create_index([("location", 1), ("start", 1)])
+    await db.bookings.create_index("id", unique=True)
 
     admin_email = os.environ["ADMIN_EMAIL"].lower()
     admin_password = os.environ["ADMIN_PASSWORD"]

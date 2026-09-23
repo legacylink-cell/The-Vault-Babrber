@@ -8,6 +8,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 const LocationPage = lazy(() => import("@/pages/LocationPage"));
 const LegalPage = lazy(() => import("@/pages/LegalPage"));
 const AdminPortal = lazy(() => import("@/pages/AdminPortal"));
+const BookingPage = lazy(() => import("@/pages/BookingPage"));
 
 const Fallback = () => <div className="min-h-screen bg-[#0a0d12]" />;
 
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/argyle" element={<LocationPage slug="argyle" />} />
             <Route path="/lantana" element={<LocationPage slug="lantana" />} />
+            <Route path="/book" element={<BookingPage />} />
             <Route path="/admin" element={<AdminPortal />} />
             <Route path="/admin/leads" element={<AdminPortal tab="leads" />} />
             <Route path="/terms" element={<LegalPage slug="terms" />} />

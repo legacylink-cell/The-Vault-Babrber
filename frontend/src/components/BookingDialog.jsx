@@ -1,4 +1,5 @@
 import { m, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import { X, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { LOCATIONS } from "../data/site";
 
@@ -83,6 +84,15 @@ export const BookingDialog = ({ open, onClose }) => (
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-slate-500">
             Walk-ins welcome · Open every day 8AM to 7PM
           </p>
+
+          <Link
+            to="/book"
+            data-testid="dialog-book-direct"
+            className="mt-4 inline-flex items-center gap-2 border-b border-[#c5a059]/40 pb-0.5 text-[11px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:border-[#c5a059] hover:text-[#d8b46b]"
+          >
+            Booking page not loading? Reserve here instead
+            <ArrowUpRight size={11} />
+          </Link>
         </m.div>
       </m.div>
     )}
