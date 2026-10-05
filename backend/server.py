@@ -340,9 +340,68 @@ def is_countable(payload: TrackPayload, user_agent: str) -> bool:
     return True
 
 
+SOURCE_ALIASES = {
+    "ig": "Instagram",
+    "insta": "Instagram",
+    "instagram": "Instagram",
+    "instagram.com": "Instagram",
+    "linkinbio": "Instagram",
+    "link-in-bio": "Instagram",
+    "tt": "TikTok",
+    "tiktok": "TikTok",
+    "tiktok.com": "TikTok",
+    "fb": "Facebook",
+    "facebook": "Facebook",
+    "facebook.com": "Facebook",
+    "meta": "Facebook",
+    "google": "Google",
+    "google.com": "Google",
+    "gmb": "Google Business Profile",
+    "gbp": "Google Business Profile",
+    "maps": "Google Maps",
+    "google maps": "Google Maps",
+    "yelp": "Yelp",
+    "nextdoor": "Nextdoor",
+    "x": "X / Twitter",
+    "twitter": "X / Twitter",
+    "t.co": "X / Twitter",
+    "sms": "Text message",
+    "qr": "QR code",
+    "flyer": "Flyer / print",
+    "email": "Email",
+    "direct": "Direct",
+}
+
+PAGE_LABELS = {
+    "/": "Home page",
+    "/argyle": "Argyle shop page",
+    "/lantana": "Lantana / Bartonville shop page",
+    "/book": "Book a chair",
+    "/terms": "Terms of service",
+    "/privacy": "Privacy policy",
+    "/cookies": "Cookie policy",
+}
+
+
+def normalize_source(label: str) -> str:
+    """Merge utm_source values and referrer labels into one name per channel."""
+    raw = (label or "").strip()
+    if not raw:
+        return "Direct"
+    alias = SOURCE_ALIASES.get(raw.lower())
+    if alias:
+        return alias
+    return raw if raw[:1].isupper() else raw.title()
+
+
+def page_label(path: str) -> str:
+    clean = (path or "/").split("?")[0].rstrip("/") or "/"
+    return PAGE_LABELS.get(clean, clean)
+
+
 def classify_source(referrer: str, source: str, host: str) -> str:
     if source:
-        return source[:40]
+        return normalize_source(source[:40])
     if not referrer:
         return "Direct"
     ref = referrer.lower()
@@ -631,8 +690,24 @@ async def admin_analytics(days: int = 30, user: dict = Depends(get_current_user)
             "leads_in_range": leads_recent,
         },
         "timeseries": timeseries,
-        "top_pages": tally("path", pageviews)[:8],
-        "sources": tally("source", [{"source": s["source"]} for s in session_list])[:8],
+        "top_pages": [
+            {
+                "label": page_label(p["label"]),
+                "path": p["label"],
+                "value": p["value"],
+            }
+            for p in tally(
+                "path",
+                [
+                    {"path": (e.get("path") or "/").split("?")[0].rstrip("/") or "/"}
+                    for e in pageviews
+                ],
+            )[:8]
+        ],
+        "sources": tally(
+            "source",
+            [{"source": normalize_source(s["source"])} for s in session_list],
+        )[:8],
         "devices": tally("device", [{"device": s["device"]} for s in session_list]),
         "actions": tally("label", conversions)[:10],
     }

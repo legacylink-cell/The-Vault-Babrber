@@ -61,6 +61,9 @@ Lee and Jason work BOTH shops, so per-barber availability is checked across loca
 ## Analytics rules (client requirement: nothing internal or test may be reported)
 Excluded from all stats: bot/automation/headless user agents, empty user agents, `localhost`/`127.0.0.1`, any `*.emergentagent.com` preview host, **any visit whose referrer or utm_source contains `emergent` / `e1.app` (e.g. `app.emergent.sh`), any view rendered inside an iframe (the Emergent editor preview)**, `/admin*` paths, visitors holding an admin token, and anyone who has visited with `?nt=1`. Exclusion runs client-side (`analytics.js` `optedOut`), at collection (`is_countable`) and again at read time in `/admin/analytics` (whole session dropped if any of its events look internal). `python /app/backend/purge_test_data.py` wipes QA leads and every collected event; `python /app/backend/purge_internal_events.py` removes only internal sessions and keeps real customer traffic.
 
+### Reporting labels (2026-06)
+`SOURCE_ALIASES` + `normalize_source()` merge channel names so one channel is never split across rows — `ig` / `insta` / `instagram` / `linkinbio` all report as **Instagram**, `tt`/`tiktok` as TikTok, `fb`/`meta` as Facebook, `gmb`/`gbp` as Google Business Profile, etc. Normalization is applied both at collection and at read time, so historical rows merge retroactively. `PAGE_LABELS` + `page_label()` give Top Pages human names (`/` → "Home page", `/argyle` → "Argyle shop page", …) while `top_pages` also returns the raw `path` so the exact URL stays visible next to the name; query strings and trailing slashes are stripped so `/argyle/` and `/argyle?utm=x` no longer split rows. Unknown paths fall back to the raw path.
+
 ## Backlog
 - P1: Email/SMS alert to the shop when an offer is claimed
 - P1: Per-barber roster with direct booking links; photos beside each pro athlete

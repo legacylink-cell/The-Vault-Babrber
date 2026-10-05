@@ -72,7 +72,14 @@ const Bars = ({ rows, testId }) => {
       {rows.map((r) => (
         <li key={r.label}>
           <div className="flex items-baseline justify-between gap-4">
-            <span className="truncate text-xs text-slate-300">{r.label}</span>
+            <span className="min-w-0 truncate text-xs text-slate-300">
+              {r.label}
+              {r.path && r.path !== r.label && (
+                <span className="ml-2 font-mono text-[10px] text-slate-500">
+                  {r.path}
+                </span>
+              )}
+            </span>
             <span className="font-cond text-sm font-bold text-[#e2cf9e]">
               {r.value}
             </span>
