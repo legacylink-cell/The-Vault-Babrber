@@ -15,10 +15,7 @@ export default function LegalPage({ slug }) {
 
   useSeo({
     title: `${page.title} | ${BRAND.name} · Argyle & Lantana, TX`,
-    description: `${page.title} for The Vault Barber Co., the men's barber shop serving Argyle, Lantana and Bartonville, Texas. ${page.intro}`.slice(
-      0,
-      300,
-    ),
+    description: `${page.title} for The Vault Barber Co., the barber shop serving Argyle, Lantana & Bartonville, TX. Open daily 8AM-7PM.`,
     canonical: siteUrl(`/${page.slug}`),
     schema: {
       "@context": "https://schema.org",

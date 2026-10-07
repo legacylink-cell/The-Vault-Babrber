@@ -1,0 +1,28 @@
+{
+  "summary": "Iter 21 — tested the new enquiry form flow (public + portal), conversion tracking endpoint, meta descriptions and regression on all 7 pre-rendered routes against the preview URL. Backend pytest suite (12 tests) 100% pass. Frontend flows all pass: hero link scrolls to form, Argyle/Lantana toggle works, submit returns confirmation naming the correct shop with tap-to-call tel:+19404072288 (Argyle) / 6825550077 phone shown for Lantana row, portal 'Call backs' tab shows the enquiry with name/phone/shop/received, delete has confirm+cancel, count updates, empty state copy renders. Meta descriptions: / = 150, /argyle = 143, /lantana = 138 (all within acceptance). No console errors across /, /argyle, /lantana, /book, /terms, /privacy, /cookies. All routes open scrolled to top. Reveal animation guard did not break visibility.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iter21_enquiries.py",
+    "/app/test_reports/pytest/iter21.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Toggle buttons [data-testid=enquiry-shop-argyle|lantana] do not expose aria-pressed; selected state is only visual. Low priority a11y nit — the submission still binds to the correct location (confirmed Argyle text was returned).",
+    "Legal pages (/terms 285, /privacy 267, /cookies 248 chars) have meta descriptions well over the SEO sweet-spot 150-160. Acceptance only called out home/argyle/lantana, so not an action item, just noting if the client extends the rule."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iter21_enquiries.py (new)"
+  ],
+  "success_rate": {"backend": "100% (12/12)", "frontend": "100% (all acceptance flows green)"},
+  "test_credentials": "Sebastianandbane@icloud.com / Vault2026! (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Created and then deleted test enquiries (full_name prefixed TEST_QA). Portal 'Call backs' tab left empty. One tracking session 'sess-qa-21' remains in events; main agent will run purge_test_data.py.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Enquiry endpoints: POST /api/enquiries (public), GET/DELETE /api/admin/enquiries (auth). Conversion events in CONVERSION_EVENTS: enquiry_submit, booking_click, call_click, directions_click. /api/track requires session_id in the body. Portal tab testid admin-tab-enquiries with row testids enquiry-row-<i>, enquiry-call-<i>, enquiry-delete-<i>, enquiry-delete-confirm-<i>, enquiry-delete-cancel-<i>. Empty state testid enquiries-empty.",
+  "rca of the issue": "N/A — no bugs reproduced."
+}

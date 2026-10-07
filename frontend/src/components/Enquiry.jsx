@@ -115,6 +115,7 @@ export const Enquiry = () => {
                   <button
                     key={l.id}
                     type="button"
+                    aria-pressed={form.location === l.id}
                     onClick={() => setForm({ ...form, location: l.id })}
                     data-testid={`enquiry-shop-${l.id}`}
                     className={`border p-4 text-left transition-colors ${
