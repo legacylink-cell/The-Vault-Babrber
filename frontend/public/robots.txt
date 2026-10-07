@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://thevaultbarber.co/sitemap.xml
+Sitemap: https://www.vault.mozeid.com/sitemap.xml

@@ -254,7 +254,7 @@ export const HERO_IMG = "/hero-960.jpg";
 // Single source of truth for the public origin. Flip with:
 //   node frontend/scripts/set-domain.js https://thevaultbarber.co
 export const SITE_URL = (
-  process.env.REACT_APP_SITE_URL || "https://thevaultbarber.co"
+  process.env.REACT_APP_SITE_URL || "https://www.vault.mozeid.com"
 ).replace(/\/+$/, "");
 export const siteUrl = (path = "/") =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
