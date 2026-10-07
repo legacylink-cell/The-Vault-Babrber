@@ -350,7 +350,7 @@ export const LOCATION_PAGES = {
     seoTitle:
       "Barber Shop in Argyle, TX | The Vault Barber Co. · 4.9★ Fades & Beard Trims",
     seoDescription:
-      "The highest-rated barber shop in Argyle, TX. Precision fades, beard sculpting, hot towel shaves and kids cuts at 600 US-377 · 4.9★ from 403+ reviews. Walk-ins welcome, open every day 8AM-7PM. Book online.",
+      "Argyle's highest-rated barber shop at 600 US-377 · 4.9★ from 403+ reviews. Fades, beards, hot towel shaves. Open daily 8AM-7PM — walk in today.",
     intro:
       "We cut hair out of the old bank building on Highway 377 · the one everybody in Argyle knows. Inside it's dark wood, leather chairs and barbers who have been fading heads in Denton County for years. Ten minutes from Lantana, Justin and north Flower Mound, with a complimentary drink waiting on you.",
     landmarks: [
@@ -395,7 +395,7 @@ export const LOCATION_PAGES = {
     seoTitle:
       "Barber Shop near Lantana, TX | The Vault Barber Co. · Fades, Beards & Shaves",
     seoDescription:
-      "Lantana's go-to men's barber shop, right next door to Marty B's at 2648 FM 407 in Bartonville. Precision fades, beard sculpting, hot towel shaves and kids cuts. 5 minutes from Flower Mound. Book online.",
+      "Lantana's go-to barber shop, next door to Marty B's on FM 407. Fades, beards, hot towel shaves · 4.9★. Open daily 8AM-7PM — walk in today.",
     intro:
       "Our FM 407 shop sits right next door to Marty B's, which makes it the closest chair to Lantana, Bartonville and Double Oak, about five minutes from Flower Mound. Same barbers, same standard, same complimentary drink. Grab a fade, then grab dinner next door.",
     landmarks: [

@@ -9,6 +9,7 @@ import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 import { Reviews } from "@/components/Reviews";
 import { Locations } from "@/components/Locations";
+import { Enquiry } from "@/components/Enquiry";
 import { Footer } from "@/components/Footer";
 import { MobileBookBar } from "@/components/MobileBookBar";
 import { BookingDialog } from "@/components/BookingDialog";
@@ -24,7 +25,7 @@ export default function Landing() {
     title:
       "The Vault Barber Co | #1 Barber Shop in Argyle & Lantana, TX",
     description:
-      "Argyle & Lantana's top-rated men's barber shop · 4.9★ from 403+ Google reviews. Precision skin fades, beard sculpting, hot towel straight razor shaves & kids cuts. Open every day 8AM-7PM.",
+      "Top-rated barbers in Argyle & Lantana, TX · 4.9★ from 403+ reviews. Skin fades, beard sculpting, hot towel shaves. Open daily 8AM-7PM — walk in today.",
     canonical: siteUrl("/"),
   });
 
@@ -42,6 +43,7 @@ export default function Landing() {
         <Marquee testId="marquee-secondary" />
         <Reviews />
         <Locations />
+        <Enquiry />
       </main>
       <Footer onBook={open} />
       <MobileBookBar />

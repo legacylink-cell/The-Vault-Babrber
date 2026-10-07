@@ -287,6 +287,17 @@
     transform: none !important;
 }
 
+/* pre-render guard: captured HTML must never be saved invisible */
+html.prerender [data-rv],
+html.prerender [data-rv][data-rv-mask],
+html.prerender .hero-line,
+html.prerender .hero-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
 /* hero entrance runs off CSS keyframes at first paint, no JS needed */
 @keyframes heroLine {
     from {

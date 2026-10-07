@@ -137,14 +137,23 @@ export const Hero = ({ onBook }) => {
               <Clock size={13} className="text-[#c5a059]" />
               {BRAND.hours} · Walk-ins welcome
             </div>
-            <button
-              type="button"
-              onClick={onBook}
-              data-testid="hero-compare-locations"
-              className="self-start font-cond text-[11px] uppercase tracking-[0.24em] text-slate-400 underline decoration-[#c5a059]/40 underline-offset-4 transition-colors hover:text-[#d8b46b]"
-            >
-              Not sure which shop? Compare both
-            </button>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={onBook}
+                data-testid="hero-compare-locations"
+                className="font-cond text-[11px] uppercase tracking-[0.24em] text-slate-400 underline decoration-[#c5a059]/40 underline-offset-4 transition-colors hover:text-[#d8b46b]"
+              >
+                Not sure which shop? Compare both
+              </button>
+              <a
+                href="#enquiry"
+                data-testid="hero-enquiry-link"
+                className="font-cond text-[11px] uppercase tracking-[0.24em] text-[#c5a059] underline decoration-[#c5a059]/40 underline-offset-4 transition-colors hover:text-[#d8b46b]"
+              >
+                Rather not call? Leave your number
+              </a>
+            </div>
           </div>
         </div>
 

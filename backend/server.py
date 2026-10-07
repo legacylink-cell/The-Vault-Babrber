@@ -87,6 +87,14 @@ class BookingModePayload(BaseModel):
     mode: str = Field(max_length=10)
 
 
+class EnquiryCreate(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    full_name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(min_length=7, max_length=25)
+    location: str = Field(max_length=40)
+
+
 class TrackPayload(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -142,7 +150,13 @@ BOT_MARKERS = (
     "pingdom",
     "uptime",
 )
-CONVERSION_EVENTS = {"booking_click", "call_click", "offer_claim", "directions_click"}
+CONVERSION_EVENTS = {
+    "booking_click",
+    "call_click",
+    "offer_claim",
+    "directions_click",
+    "enquiry_submit",
+}
 
 # ── In-house booking (plan B while GoHighLevel owns the main funnel) ───────
 SHOP_TZ = ZoneInfo("America/Chicago")
@@ -869,6 +883,39 @@ async def delete_booking(booking_id: str, user: dict = Depends(get_current_user)
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Booking not found.")
     return {"deleted": booking_id}
+
+
+@api_router.post("/enquiries")
+async def create_enquiry(payload: EnquiryCreate, request: Request):
+    if payload.location not in CHAIRS:
+        raise HTTPException(status_code=400, detail="Pick one of our two shops.")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "full_name": payload.full_name.strip(),
+        "phone": payload.phone.strip(),
+        "location": payload.location,
+        "status": "new",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.enquiries.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api_router.get("/admin/enquiries")
+async def admin_enquiries(user: dict = Depends(get_current_user)):
+    rows = (
+        await db.enquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    )
+    return {"count": len(rows), "enquiries": rows}
+
+
+@api_router.delete("/admin/enquiries/{enquiry_id}")
+async def delete_enquiry(enquiry_id: str, user: dict = Depends(get_current_user)):
+    result = await db.enquiries.delete_one({"id": enquiry_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Enquiry not found.")
+    return {"deleted": enquiry_id}
 
 
 app.include_router(api_router)
