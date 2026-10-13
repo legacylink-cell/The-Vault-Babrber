@@ -1,4 +1,4 @@
-import { PRIVACY, COOKIES } from "./legal2";
+import { PRIVACY, COOKIES } from "./legal2.js";
 
 export const LEGAL_UPDATED = "June 2026";
 

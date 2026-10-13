@@ -63,7 +63,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build && node scripts/prerender.js && node scripts/gen-sitemap.js",
+    "build": "craco build && node scripts/prerender.js && node scripts/seo-shell.mjs && node scripts/gen-sitemap.js",
     "test": "craco test"
   },
   "browserslist": {

@@ -50,9 +50,8 @@ const serve = () =>
   });
 
 const findChrome = () => {
-  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-    return process.env.PUPPETEER_EXECUTABLE_PATH;
-  }
+  const fromEnv = process.env.PUPPETEER_EXECUTABLE_PATH;
+  if (fromEnv) return fs.existsSync(fromEnv) ? fromEnv : undefined;
   const candidates = [
     "/usr/bin/google-chrome",
     "/usr/bin/google-chrome-stable",
@@ -149,13 +148,14 @@ const main = async () => {
   await browser.close();
   server.close();
   if (failed) {
-    console.error(`prerender: ${failed} route(s) had problems`);
-    process.exit(1);
+    console.warn(
+      `prerender: ${failed} route(s) were thin or failed — seo-shell will fill them`,
+    );
+    return;
   }
   console.log(`prerender: ${ROUTES.length} routes written`);
 };
 
 main().catch((e) => {
-  console.error("prerender: fatal —", e.message);
-  process.exit(1);
+  console.warn("prerender: skipped —", e.message);
 });
