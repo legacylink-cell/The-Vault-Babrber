@@ -268,17 +268,12 @@ for (const { path: route } of ROUTES) {
     `$1${canonical}$2`,
   );
 
-  // Swap the minimal paint shell for the full readable page.
-  const block = `<div id="seo-shell">${bodyFor(route)}\n    </div>`;
-  const rootOpen = html.indexOf('<div id="root"');
-  const rootTagEnd = html.indexOf(">", rootOpen) + 1;
-  const rootClose = html.lastIndexOf("</div>", html.indexOf("<script", rootTagEnd));
-  html =
-    html.slice(0, rootTagEnd) +
-    "\n    " +
-    block +
-    "\n  " +
-    html.slice(rootClose);
+  // Crawler-only payload: <noscript> keeps it in the raw HTML (what link
+  // previews and non-JS crawlers read) while browsers never paint it, so the
+  // branded paint shell inside #root stays untouched and there is no flash of
+  // unstyled text before React mounts.
+  const block = `  <noscript id="seo-shell">${bodyFor(route)}\n  </noscript>\n`;
+  html = html.replace("</body>", `${block}</body>`);
 
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
