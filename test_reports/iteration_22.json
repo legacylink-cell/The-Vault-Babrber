@@ -1,0 +1,27 @@
+{
+  "summary": "Verified the no-Chrome fallback 'flash of unstyled text' fix end-to-end. Reproduced the deploy-builder scenario with PUPPETEER_EXECUTABLE_PATH=/nonexistent — prerender correctly skipped, seo-shell generated noscript payload for all 7 routes, hard gate passed (/ 1005, /argyle 864, /lantana 737, /book 744, /terms 634, /privacy 678, /cookies 428 words). check-flash.mjs on 6 sampled frames per route (/, /argyle) showed seoShellPainted=false, noscriptCount=1, firstLine='THE VAULT' throughout — no raw sentence ever paints. Normal `yarn build` produced higher counts (/ 1460, /argyle 1128, /lantana 1126, /book 494, /terms 662, /privacy 706, /cookies 453), seo-shell reported 'nothing to do', and zero noscript#seo-shell elements in the prerendered output (no double-injection). check-build.js hydration test: htmlClass='rv lenis' (prerender class removed), 0 errors, enquiry section visible, hero-enquiry-link present, typing works. Preview regression: all 7 routes load with 0 console errors, scrollY=0 (open at top), content visible. Enquiry hero link scrolls to form (scrollY 0→8714), submission with Lantana shop shows confirmation naming Lantana, entry appears in admin 'Call Backs' tab and was successfully deleted. All 4 admin tabs (Dashboard, Leads, Bookings, Call Backs) load without errors. Final build left in Chrome-prerendered state as requested.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/frontend/scripts/check-flash.mjs",
+    "/app/frontend/scripts/check-build.js",
+    "/app/frontend/scripts/seo-shell.mjs"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "seo-shell.mjs declares MIN_WORDS=320 (local skip threshold) but the hard gate at the bottom uses the magic number 300. These should share a constant to avoid future drift — low priority since both pass today.",
+    "package.json is missing \"type\": \"module\" which triggers MODULE_TYPELESS_PACKAGE_JSON warnings on every build when node reparses site.js. Harmless but noisy — the warning shows twice per build."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (no backend changes)", "frontend": "100%"},
+  "test_credentials": "Admin: Sebastianandbane@icloud.com / Vault2026! (used, cleaned up test enquiry)",
+  "seed_data_creation": "Created one enquiry (QATEST-1792030205, phone 9405559999, Lantana) during the preview enquiry flow test and deleted it from the Call Backs tab.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "The flash-of-unstyled-text fix (seo-shell injecting <noscript id='seo-shell'> before </body> instead of into #root) is verified under both build modes. Use `cd /app/frontend && PUPPETEER_EXECUTABLE_PATH=/nonexistent yarn build` to simulate the deploy builder, then `node scripts/check-flash.mjs` to assert no flash. Final build/ folder is in the Chrome-prerendered state. Admin preview tabs are: admin-tab-dashboard, admin-tab-leads, admin-tab-bookings, admin-tab-enquiries (labelled 'Call Backs').",
+  "rca_of_the_issue": "Confirmed RCA from the request: deploy builder lacks Chrome, so prerender.js skipped silently; the previous fallback injected the SEO payload into #root, which React only replaced after mount — causing 1-2 seconds of unstyled text. Fix (verified): seo-shell now emits the payload inside <noscript id='seo-shell'> before </body>; <noscript> contents are kept in raw HTML (crawlers/link previews still read it, word count still counts it via the gate's regex that strips script/style but not noscript) but never rendered when JS is enabled, so the branded paint shell inside #root remains the first visible paint."
+}

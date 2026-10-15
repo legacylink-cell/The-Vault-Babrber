@@ -17,7 +17,7 @@ import { fileURLToPath } from "url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BUILD = path.resolve(here, "..", "build");
-const MIN_WORDS = 320;
+const MIN_WORDS = 300;
 
 const { ROUTES, SITE_URL } = await import("./routes.js").then((m) => m.default || m);
 const site = await import("../src/data/site.js");
@@ -298,10 +298,10 @@ for (const { path: route } of ROUTES) {
       : path.join(BUILD, route, "index.html");
   const count = fs.existsSync(file) ? words(fs.readFileSync(file, "utf8")) : 0;
   console.log(`seo-check: ${route} ${count} words`);
-  if (count < 300) thin.push(`${route} (${count})`);
+  if (count < MIN_WORDS) thin.push(`${route} (${count})`);
 }
 if (thin.length) {
   console.error(`seo-check: FAILED — thin routes: ${thin.join(", ")}`);
   process.exit(1);
 }
-console.log(`seo-check: all ${ROUTES.length} routes ship 300+ words`);
+console.log(`seo-check: all ${ROUTES.length} routes ship ${MIN_WORDS}+ words`);
