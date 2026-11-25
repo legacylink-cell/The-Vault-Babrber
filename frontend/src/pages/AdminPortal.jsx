@@ -279,7 +279,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
         </div>
 
         {token && (
-          <div className="mx-auto flex max-w-[1280px] gap-1 px-5 lg:px-8">
+          <div className="mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-5 [-ms-overflow-style:none] [scrollbar-width:none] lg:px-8 [&::-webkit-scrollbar]:hidden">
             {tabs.map(({ id, label, Icon }) => (
               <button
                 key={id}

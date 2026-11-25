@@ -3,6 +3,7 @@ import { Loader2, Check, Phone } from "lucide-react";
 import { Reveal, MaskLine, SectionLabel } from "./Reveal";
 import { LOCATIONS } from "../data/site";
 import { trackEvent } from "@/lib/analytics";
+import { readError } from "@/lib/apiError";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -27,8 +28,7 @@ export const Enquiry = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Something went wrong.");
+      if (!res.ok) throw new Error(await readError(res));
       trackEvent("enquiry_submit", `Enquiry · ${shop.label}`);
       setState("done");
     } catch (err) {

@@ -5,6 +5,7 @@ import { BRAND, LOCATIONS, siteUrl } from "@/data/site";
 import { CAREERS } from "@/data/careers";
 import { useSeo } from "@/hooks/useSeo";
 import { trackEvent } from "@/lib/analytics";
+import { readError } from "@/lib/apiError";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -99,8 +100,7 @@ export default function CareersPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Something went wrong.");
+      if (!res.ok) throw new Error(await readError(res));
       trackEvent("application_submit", `Application · ${form.location}`);
       setState("done");
     } catch (err) {

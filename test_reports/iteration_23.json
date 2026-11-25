@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 23: tested the barber hiring feature (careers page, application form, Barbers portal tab, homepage teaser, footer link), the Last 24 hours dashboard strip, application_submit conversion tracking, and regressions across the site and portal. Backend: 12/12 new tests pass in test_iter23_careers.py, and 59/59 pass across the current suites (booking_mode, iter21_enquiries, iter17_credentials, offer_leads, iter23). Frontend: almost everything works. Issues found: (1) MEDIUM - a 1-character name shows the literal text '[object Object]' instead of a readable error. (2) MINOR - Top pages shows '/careers' with no friendly name. (3) MINOR - on a 390px phone the portal tab row is wider than the screen: Call backs and Barbers sit off-screen and the page scrolls sideways. That last one already affected Call backs before this change; the new Barbers tab makes it worse.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/admin/analytics (top_pages)", "issue": "PAGE_LABELS in server.py (~line 405) has no '/careers' entry, so Top pages shows the bare path '/careers' and no friendly name. The other routes show names such as 'Argyle shop page /argyle'. Add '/careers': 'Careers / hiring page'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CareersPage submit() error handling", "issue": "A 1-character name gets a 422 from the API. Pydantic returns `detail` as an array of objects, and `new Error(data.detail)` turns it into the visible text '[object Object]'. The error is no longer silent, but it is not readable. Fix: if Array.isArray(data.detail), map it to a friendly message, e.g. 'Please enter your full name' when loc includes full_name, otherwise a generic message. Also wrap res.json() in a try so a non-JSON response still shows an error. The same pattern may exist in the Enquiry and Offer forms.", "selector": "[data-testid='apply-error']", "priority": "MEDIUM"},
+      {"component": "AdminPortal tab bar (mobile 390px)", "issue": "The tab row div 'mx-auto flex max-w-[1280px] gap-1 px-5' has no overflow handling. Its scrollWidth is 564px against a 390px viewport. Call backs (x 360-453) and Barbers (x 457-564) are off-screen and the whole document becomes 564px wide. Add 'overflow-x-auto' plus 'whitespace-nowrap'/'shrink-0' on the tabs, or shorten/wrap the labels.", "selector": "[data-testid='admin-tab-applications']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Careers JSON-LD", "issues": ["datePosted is new Date() on every render, so it is always 'today'. Google may treat a constantly changing date as stale or spammy. Use a fixed date constant.", "validThrough and baseSalary are missing. Google only recommends them, but without baseSalary the listing may rank lower in Google for Jobs. Not adding pay was the client's choice: report only.", "The Lantana jobLocation addressLocality is 'Bartonville'. This matches the real postal address, so it is only an FYI."]},
+      {"screen": "Careers copy (report only, do not change without the client)", "issues": ["Point 01 says 'Pro athletes': make sure the client stands behind that claim.", "The pay line says 'you won't be disappointed', which is a promise. The client approved the pay wording, so this is FYI only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter23_careers.py", "/app/test_reports/pytest/iter23_current.xml"],
+  "action_items": [
+    "CareersPage.jsx submit(): handle a Pydantic 422 `detail` array so the user sees a readable message, not '[object Object]'.",
+    "AdminPortal.jsx tab bar: make it horizontally scrollable or wrap it on mobile so the Call backs and Barbers tabs can be reached on a phone, and so the page does not widen to 564px.",
+    "server.py PAGE_LABELS: add '/careers'.",
+    "Optional: give the JobPosting a fixed datePosted.",
+    "Housekeeping: the legacy tests test_admin_auth.py, test_analytics_iter15.py, test_iter16_regression.py and test_vault_iter9.py still use shop@thevaultbarberco.com and vault.mozeid.com, so they fail with 429s and wrong-domain asserts. They also leave TEST_ offer_leads and site_events behind with no cleanup. Update their credentials and domain, or delete them."
+  ],
+  "critical_code_review_comments": [
+    "CareersPage.jsx: when a call fails, `res.json()` will throw on an HTML 502 from ingress. That error is caught, but its message is a cryptic JSON parse error.",
+    "POST /api/applications has no rate limit or honeypot. It is public and writes to the DB, so spam applications are possible. The enquiry and offer endpoints have the same exposure.",
+    "No phone format validation beyond length 7-25, so any 7+ characters are accepted, consistent with the enquiry form.",
+    "trackEvent is suppressed while an admin is signed in, which is intended, so the owner testing from his own phone will not see Actions increase."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter23_careers.py"],
+  "success_rate": {"backend": "100% (12/12 new, 59/59 current suites)", "frontend": "~93% (all flows work; 1 readable-error bug, 1 mobile tab-bar overflow)"},
+  "seed_data_creation": "None kept. Created and deleted: TEST_ applications (API + UI 'TEST_Marcus Fade'), TEST_Enq Regress enquiry, TEST_Offer Regress lead, TEST_Book Regress booking (VB-382BF), and TEST_ site_events sessions. The legacy test suites also created 15 TEST_ offer_leads and 17 site_events, all of which I removed by id or session. Final state: offer_leads 0, bookings 0, applications 0, site_events 0, and enquiries 1 (the pre-existing 'QATEST-1792030205' from Oct 15, not mine, left untouched). Booking mode is still 'auto'.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin login: Sebastianandbane@icloud.com (see /app/memory/test_credentials.md). pytest.ini forces xdist, so run with `-n 0` to stop counter-based tests racing each other. Signed-in admin and preview-host traffic is not tracked. To test conversions, POST /api/track with a browser UA, host thevaultbarber.co and a google referrer, then delete those site_events by session_id. Don't run the legacy suites that use the old email: they trigger a 429 lockout on that email and leave data behind. Verified: careers SEO (title, canonical, JobPosting with both addresses), chips aria-pressed, required-field blocks, '@' stripping, portal Barbers tab with call/mailto/instagram links, delete with cancel, empty state, last24 increments (applications/bookings/enquiries/leads/visitors/pageviews/conversions), teaser placed after locations with CTA to /careers at scrollY 0, footer careers link, all 8 routes at top with no console errors, gallery has 9 items, enquiry/offer/booking flows, and portal Leads/Bookings (mode switch, confirm, cancel, delete)/Call backs."
+}

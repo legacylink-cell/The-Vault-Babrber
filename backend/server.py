@@ -407,6 +407,7 @@ PAGE_LABELS = {
     "/argyle": "Argyle shop page",
     "/lantana": "Lantana / Bartonville shop page",
     "/book": "Book a chair",
+    "/careers": "Careers / hiring page",
     "/terms": "Terms of service",
     "/privacy": "Privacy policy",
     "/cookies": "Cookie policy",
