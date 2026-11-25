@@ -108,6 +108,23 @@ const tooltipStyle = {
 
 export const Dashboard = ({ data, days, onDays }) => {
   const k = data.kpis;
+  const l = data.last24;
+
+  const last24 = l
+    ? [
+        { label: "Visitors", value: l.visitors, testId: "last24-visitors" },
+        { label: "Page views", value: l.pageviews, testId: "last24-pageviews" },
+        { label: "Actions", value: l.conversions, testId: "last24-conversions" },
+        { label: "Bookings", value: l.bookings, testId: "last24-bookings" },
+        { label: "Call backs", value: l.enquiries, testId: "last24-enquiries" },
+        { label: "Offers", value: l.leads, testId: "last24-leads" },
+        {
+          label: "Barbers applied",
+          value: l.applications,
+          testId: "last24-applications",
+        },
+      ]
+    : [];
 
   return (
     <div data-testid="analytics-dashboard">
@@ -137,8 +154,30 @@ export const Dashboard = ({ data, days, onDays }) => {
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi
+      {last24.length > 0 && (
+        <div
+          data-testid="last24-strip"
+          className="mt-8 border border-[#c5a059]/25 bg-[#c5a059]/[0.05] p-5"
+        >
+          <p className="font-cond text-[11px] font-bold uppercase tracking-[0.24em] text-[#c5a059]">
+            Last 24 hours
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:grid-cols-7">
+            {last24.map((s) => (
+              <div key={s.label} data-testid={s.testId}>
+                <p className="font-cond text-3xl font-black leading-none text-[#f3ece0]">
+                  {s.value}
+                </p>
+                <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">        <Kpi
           icon={Users}
           label="Visitors"
           value={k.visitors}

@@ -22,6 +22,7 @@ const MIN_WORDS = 300;
 const { ROUTES, SITE_URL } = await import("./routes.js").then((m) => m.default || m);
 const site = await import("../src/data/site.js");
 const { LEGAL_PAGES } = await import("../src/data/legal.js");
+const { CAREERS: careers } = await import("../src/data/careers.js");
 
 const {
   BRAND,
@@ -135,6 +136,24 @@ ${shopList()}
 
   "/argyle": () => locationBody("argyle"),
   "/lantana": () => locationBody("lantana"),
+
+  "/careers": () => `
+      <h1>${esc(careers.h1.join(" "))}</h1>
+      <p>${esc(careers.intro)}</p>
+      <p>${esc(careers.pay)}</p>
+${careers.points
+  .map((p) => `      <h2>${esc(p.title)}</h2>\n      <p>${esc(p.body)}</p>`)
+  .join("\n")}
+      <h2>Who we're looking for</h2>
+      <ul>
+${careers.looking.map((l) => `        <li>${esc(l)}</li>`).join("\n")}
+      </ul>
+      <h2>Apply in sixty seconds</h2>
+      <p>No résumé and no cover letter — send your name, number, Instagram,
+      years behind the chair, license status and availability, and the owner
+      will call you. Chairs are open in both shops today.</p>
+${shopList()}
+${reviewList(2)}`,
 };
 
 function locationBody(id) {
@@ -195,6 +214,11 @@ const META = {
     title: `Book a Chair | ${BRAND.name} · Argyle & Lantana, TX`,
     description:
       "Reserve a barber in Argyle or Lantana, TX. Pick your shop, service, barber and time. Open daily 8AM-7PM — book your chair in under a minute.",
+  },
+  "/careers": {
+    title: `Barber Jobs in Argyle & Lantana, TX | ${BRAND.name} Is Hiring`,
+    description:
+      "Hiring licensed barbers in Argyle & Lantana, TX. Top-of-market pay, a book that fills itself, 4.9★ shop. Apply in 60 seconds — chairs open now.",
   },
 };
 

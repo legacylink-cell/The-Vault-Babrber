@@ -8,6 +8,7 @@ const ROUTES = [
   { path: "/argyle", changefreq: "weekly", priority: "0.9" },
   { path: "/lantana", changefreq: "weekly", priority: "0.9" },
   { path: "/book", changefreq: "weekly", priority: "0.7" },
+  { path: "/careers", changefreq: "weekly", priority: "0.8" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },

@@ -95,6 +95,20 @@ class EnquiryCreate(BaseModel):
     location: str = Field(max_length=40)
 
 
+class ApplicationCreate(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    full_name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(min_length=7, max_length=25)
+    email: str = Field(default="", max_length=120)
+    location: str = Field(max_length=40)
+    experience: str = Field(max_length=40)
+    licensed: str = Field(max_length=40)
+    instagram: str = Field(default="", max_length=80)
+    availability: str = Field(max_length=40)
+    note: str = Field(default="", max_length=400)
+
+
 class TrackPayload(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -156,7 +170,9 @@ CONVERSION_EVENTS = {
     "offer_claim",
     "directions_click",
     "enquiry_submit",
+    "application_submit",
 }
+APPLY_LOCATIONS = {"argyle", "lantana", "either"}
 
 # ── In-house booking (plan B while GoHighLevel owns the main funnel) ───────
 SHOP_TZ = ZoneInfo("America/Chicago")
@@ -686,8 +702,33 @@ async def admin_analytics(days: int = 30, user: dict = Depends(get_current_user)
     )
 
     visitors = len(sessions)
+
+    # "Last 24 hours" strip — everything that happened since yesterday.
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
+    recent_events = [e for e in events if (e.get("created_at") or "") >= cutoff]
+    last24 = {
+        "visitors": len({e.get("session_id") for e in recent_events}),
+        "pageviews": len([e for e in recent_events if e.get("type") == "pageview"]),
+        "conversions": len(
+            [e for e in recent_events if e.get("name") in CONVERSION_EVENTS]
+        ),
+        "bookings": await db.bookings.count_documents(
+            {"created_at": {"$gte": cutoff}}
+        ),
+        "enquiries": await db.enquiries.count_documents(
+            {"created_at": {"$gte": cutoff}}
+        ),
+        "leads": await db.offer_leads.count_documents(
+            {"created_at": {"$gte": cutoff}}
+        ),
+        "applications": await db.applications.count_documents(
+            {"created_at": {"$gte": cutoff}}
+        ),
+    }
+
     return {
         "range_days": days,
+        "last24": last24,
         "kpis": {
             "visitors": visitors,
             "pageviews": len(pageviews),
@@ -916,6 +957,49 @@ async def delete_enquiry(enquiry_id: str, user: dict = Depends(get_current_user)
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Enquiry not found.")
     return {"deleted": enquiry_id}
+
+
+@api_router.post("/applications")
+async def create_application(payload: ApplicationCreate):
+    if payload.location not in APPLY_LOCATIONS:
+        raise HTTPException(status_code=400, detail="Pick a shop, or either shop.")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "full_name": payload.full_name.strip(),
+        "phone": payload.phone.strip(),
+        "email": payload.email.strip(),
+        "location": payload.location,
+        "experience": payload.experience.strip(),
+        "licensed": payload.licensed.strip(),
+        "instagram": payload.instagram.strip().lstrip("@"),
+        "availability": payload.availability.strip(),
+        "note": payload.note.strip(),
+        "status": "new",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.applications.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api_router.get("/admin/applications")
+async def admin_applications(user: dict = Depends(get_current_user)):
+    rows = (
+        await db.applications.find({}, {"_id": 0})
+        .sort("created_at", -1)
+        .to_list(1000)
+    )
+    return {"count": len(rows), "applications": rows}
+
+
+@api_router.delete("/admin/applications/{application_id}")
+async def delete_application(
+    application_id: str, user: dict = Depends(get_current_user)
+):
+    result = await db.applications.delete_one({"id": application_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Application not found.")
+    return {"deleted": application_id}
 
 
 app.include_router(api_router)

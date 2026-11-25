@@ -11,6 +11,7 @@ import {
   Inbox,
   CalendarCheck,
   MessageSquare,
+  Scissors,
 } from "lucide-react";
 import { BRAND } from "@/data/site";
 import { Dashboard } from "@/components/admin/Dashboard";
@@ -18,6 +19,7 @@ import { LeadsTable } from "@/components/admin/LeadsTable";
 import { BookingsTable } from "@/components/admin/BookingsTable";
 import { BookingModeSwitch } from "@/components/admin/BookingModeSwitch";
 import { EnquiriesTable } from "@/components/admin/EnquiriesTable";
+import { ApplicationsTable } from "@/components/admin/ApplicationsTable";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const TOKEN_KEY = "vault_admin_token";
@@ -40,6 +42,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
   const [bookings, setBookings] = useState(null);
   const [bookingMode, setBookingMode] = useState(null);
   const [enquiries, setEnquiries] = useState(null);
+  const [applications, setApplications] = useState(null);
   const [stats, setStats] = useState(null);
   const [days, setDays] = useState(30);
 
@@ -48,13 +51,15 @@ export default function AdminPortal({ tab = "dashboard" }) {
       setBusy(true);
       try {
         const opts = { headers: { Authorization: `Bearer ${t}` } };
-        const [leadRes, statRes, bookRes, modeRes, enqRes] = await Promise.all([
-          fetch(`${API}/admin/offer-leads`, opts),
-          fetch(`${API}/admin/analytics?days=${range}`, opts),
-          fetch(`${API}/admin/bookings`, opts),
-          fetch(`${API}/booking/mode`),
-          fetch(`${API}/admin/enquiries`, opts),
-        ]);
+        const [leadRes, statRes, bookRes, modeRes, enqRes, appRes] =
+          await Promise.all([
+            fetch(`${API}/admin/offer-leads`, opts),
+            fetch(`${API}/admin/analytics?days=${range}`, opts),
+            fetch(`${API}/admin/bookings`, opts),
+            fetch(`${API}/booking/mode`),
+            fetch(`${API}/admin/enquiries`, opts),
+            fetch(`${API}/admin/applications`, opts),
+          ]);
         if (leadRes.status === 401 || statRes.status === 401) {
           localStorage.removeItem(TOKEN_KEY);
           setToken(null);
@@ -73,6 +78,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
         setBookings(bookData.bookings);
         if (modeRes.ok) setBookingMode(await modeRes.json());
         if (enqRes.ok) setEnquiries((await enqRes.json()).enquiries);
+        if (appRes.ok) setApplications((await appRes.json()).applications);
         setError("");
       } catch (e) {
         setError(e.message || "Couldn't load data.");
@@ -176,6 +182,20 @@ export default function AdminPortal({ tab = "dashboard" }) {
     setError("");
   };
 
+  const removeApplication = async (id) => {
+    const res = await fetch(`${API}/admin/applications/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.status === 401) return expireSession();
+    if (!res.ok) {
+      setError("Couldn't delete that application.");
+      return;
+    }
+    setApplications((prev) => prev.filter((a) => a.id !== id));
+    setError("");
+  };
+
   const changeBookingMode = async (mode) => {
     const res = await fetch(`${API}/admin/booking-mode`, {
       method: "PUT",
@@ -208,6 +228,7 @@ export default function AdminPortal({ tab = "dashboard" }) {
     { id: "leads", label: "Leads", Icon: Inbox },
     { id: "bookings", label: "Bookings", Icon: CalendarCheck },
     { id: "enquiries", label: "Call backs", Icon: MessageSquare },
+    { id: "applications", label: "Barbers", Icon: Scissors },
   ];
 
   return (
@@ -384,6 +405,12 @@ export default function AdminPortal({ tab = "dashboard" }) {
             )}
             {view === "enquiries" && enquiries && (
               <EnquiriesTable enquiries={enquiries} onDelete={removeEnquiry} />
+            )}
+            {view === "applications" && applications && (
+              <ApplicationsTable
+                applications={applications}
+                onDelete={removeApplication}
+              />
             )}
           </>
         )}

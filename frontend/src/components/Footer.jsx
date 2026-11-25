@@ -174,6 +174,7 @@ export const Footer = ({ onBook }) => (
         className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
       >
         {[
+          { to: "/careers", label: "Careers · We're Hiring", id: "careers" },
           { to: "/terms", label: "Terms of Use", id: "terms" },
           { to: "/privacy", label: "Privacy Policy", id: "privacy" },
           { to: "/cookies", label: "Cookie Policy", id: "cookies" },

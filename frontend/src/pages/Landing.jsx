@@ -10,6 +10,7 @@ import { Work } from "@/components/Work";
 import { Reviews } from "@/components/Reviews";
 import { Locations } from "@/components/Locations";
 import { Enquiry } from "@/components/Enquiry";
+import { Hiring } from "@/components/Hiring";
 import { Footer } from "@/components/Footer";
 import { MobileBookBar } from "@/components/MobileBookBar";
 import { BookingDialog } from "@/components/BookingDialog";
@@ -43,6 +44,7 @@ export default function Landing() {
         <Marquee testId="marquee-secondary" />
         <Reviews />
         <Locations />
+        <Hiring />
         <Enquiry />
       </main>
       <Footer onBook={open} />
